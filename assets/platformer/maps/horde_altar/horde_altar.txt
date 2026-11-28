@@ -1,0 +1,3 @@
+# The horde altar (draft, assistant's own design): one static mesh, drawn at the level's `altar x y z`.
+mesh horde_altar.mesh
+include bones.txt
