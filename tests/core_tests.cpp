@@ -2590,7 +2590,10 @@ static void testAttackWindup() {
         if (t.swoop || t.meleeRange > 0) CHECK(t.strike >= 0.08f);
         if (t.slashRange > 0) CHECK(t.slashStrike >= 0.08f);
     }
-    CHECK(approx(g->tuning.touchWindup, 0.40f));
+    // A plain touch warns for whatever touch_windup is set to. The number
+    // itself is the owner's to tune, so this only checks that a warning exists.
+    // testCombat times the touch against the loaded value.
+    CHECK(g->tuning.touchWindup > 0);
 
     int bat = g->demonTypeIndex("soul_bat");
     CHECK(bat >= 0);
