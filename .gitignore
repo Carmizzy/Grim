@@ -1,0 +1,12 @@
+# Builds and the packaged game
+/build/
+/out/
+# Visual Studio's own files
+/.vs/
+*.user
+# Python caches
+__pycache__/
+*.pyc
+# Blender backups
+*.blend1
+*.blend2

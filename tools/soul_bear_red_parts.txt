@@ -1,0 +1,36 @@
+# The red Soul Bear (Soul_Bear_Red.blend): the Soul Bear's pieces and bones,
+# and the two launchers on its back its fireballs leave from during its charge.
+# Its fireball (Fireball_*) is the red enemies' shared one (hound_fireball).
+#   python tools/parts_to_grim.py Soul_Bear_Red.blend tools/soul_bear_red_parts.txt assets/platformer/enemies/soul_bear_red/soul_bear_red.mesh assets/platformer/enemies/soul_bear_red/bones.txt
+
+origin SoulBear_Model_Root
+scale  1.0
+prefix bear_
+glow   fissure eyes molten          # the molten fissures and its soul eyes
+skip   Studio_Floor Fireball_*
+
+#    name             parent           pivot                 pieces (first bone that matches wins)
+bone body             -                0,0,0.85              Body_HeavyBearTorsoAndNeck Spine_Dorsal* Lava_Flank* Lava_Hump* Lava_RibFork*
+bone head             body             0,-0.661,1.086        Head_SkullAndUpperJaw Head_AngryBrow.? Head_CentralCrownSpike Head_CheekFlare.? Head_SweptCrownSpike.? Head_NasalCavity Head_PurpleForeheadCrest Ear_* Eye_* Tooth_Upper* Mouth_DeepGullet
+bone jaw              head             0,-0.631,1.042        Head_LowerJaw Mouth_CurvedLining Mouth_Tongue Tooth_Lower*
+bone tail             body             0,0.799,0.757         Tail_*
+bone fore_upper.L     body             0.277,-0.287,0.907    Foreleg_MassiveUpper.L Lava_Shoulder.L_* Lava_ShoulderFork.L_* Lava_Biceps.L_*
+bone fore_lower.L     fore_upper.L     0.417,-0.436,0.511    Foreleg_HeavyForearm.L Forearm_*.L Lava_Forearm.L_* Lava_ForearmFork.L_*
+bone fore_paw.L       fore_lower.L     0.447,-0.587,0.178    Forepaw_*.L
+bone fore_upper.R     body             -0.278,-0.281,0.902   Foreleg_MassiveUpper.R Lava_Shoulder.R_* Lava_ShoulderFork.R_* Lava_Biceps.R_*
+bone fore_lower.R     fore_upper.R     -0.416,-0.436,0.51    Foreleg_HeavyForearm.R Forearm_*.R Lava_Forearm.R_* Lava_ForearmFork.R_*
+bone fore_paw.R       fore_lower.R     -0.451,-0.586,0.177   Forepaw_*.R
+bone hind_upper.L     body             0.216,0.523,0.683     Hindleg_HeavyThigh.L Lava_Haunch.L_* Lava_HaunchFork.L_*
+bone hind_lower.L     hind_upper.L     0.352,0.724,0.354     Hindleg_ShortShinAndHeel.L Lava_RearShin.L_*
+bone hind_paw.L       hind_lower.L     0.378,0.685,0.14      Hindpaw_*.L
+bone hind_upper.R     body             -0.22,0.514,0.693     Hindleg_HeavyThigh.R Lava_Haunch.R_* Lava_HaunchFork.R_*
+bone hind_lower.R     hind_upper.R     -0.347,0.728,0.357    Hindleg_ShortShinAndHeel.R Lava_RearShin.R_*
+bone hind_paw.R       hind_lower.R     -0.381,0.684,0.141    Hindpaw_*.R
+
+# Where its attacks land (the .blend's attack markers): the bite, and each
+# forepaw's slash.
+socket bite     jaw         Attack_Bite_Mouth
+socket claw_l   fore_paw.L  Attack_Slash_Paw.L
+socket claw_r   fore_paw.R  Attack_Slash_Paw.R
+socket back_l   body        Socket_BackFireball.L
+socket back_r   body        Socket_BackFireball.R

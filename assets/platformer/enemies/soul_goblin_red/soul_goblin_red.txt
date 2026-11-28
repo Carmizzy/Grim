@@ -1,0 +1,748 @@
+# The red Soul Goblin (throws fireballs): rig and animations.
+# Made by tools/soul_goblin_anims.py; re-running it overwrites this file.
+
+mesh soul_goblin_red.mesh
+include bones.txt
+
+# Standing, waiting its turn.
+anim idle 1.600 loop
+rot 0.000 gob_chest             5.44    0.00    0.00
+rot 0.000 gob_foot.L           -3.20    0.00    0.00
+rot 0.000 gob_foot.R           -3.20    0.00    0.00
+rot 0.000 gob_forearm.L         0.00    0.00    0.00
+rot 0.000 gob_hand.L            0.00    0.00    3.89
+rot 0.000 gob_head             -2.52   -5.65    0.00
+key 0.000 gob_hips             0.0000   0.5080  -0.0400      0.00    0.00    0.00
+rot 0.000 gob_jaw               6.00    0.00    0.00
+rot 0.000 gob_shin.L           10.00    0.00    0.00
+rot 0.000 gob_shin.R           10.00    0.00    0.00
+rot 0.000 gob_thigh.L          -6.00    0.00    0.00
+rot 0.000 gob_thigh.R          -6.00    0.00   -0.00
+rot 0.000 gob_upperarm.R       -0.00    0.00    0.00
+rot 0.133 gob_chest             6.56    1.04    0.00
+rot 0.133 gob_foot.L           -4.80    0.00    0.00
+rot 0.133 gob_foot.R           -4.80    0.00    0.00
+rot 0.133 gob_forearm.L         0.00    0.00    2.50
+rot 0.133 gob_hand.L            5.20    0.00    9.92
+rot 0.133 gob_head             -3.00   -3.32    0.78
+key 0.133 gob_hips             0.0000   0.5020  -0.0400      0.00    0.00    0.39
+rot 0.133 gob_jaw              12.00    0.00    0.00
+rot 0.133 gob_shin.L           14.00    0.00    0.00
+rot 0.133 gob_shin.R           14.00    0.00    0.00
+rot 0.133 gob_thigh.L          -8.00    0.00    0.00
+rot 0.133 gob_thigh.R          -8.00    0.00   -0.00
+rot 0.133 gob_upperarm.R       -2.00    0.00    0.00
+rot 0.267 gob_chest             7.00    2.00    0.00
+rot 0.267 gob_foot.L           -5.97    0.00    0.00
+rot 0.267 gob_foot.R           -5.97    0.00    0.00
+rot 0.267 gob_forearm.L         0.00    0.00    4.33
+rot 0.267 gob_hand.L            5.20    0.00    6.03
+rot 0.267 gob_head             -2.67   -0.76    1.50
+key 0.267 gob_hips             0.0000   0.4976  -0.0400      0.00    0.00    0.75
+rot 0.267 gob_jaw               6.00    0.00    0.00
+rot 0.267 gob_shin.L           16.93    0.00    0.00
+rot 0.267 gob_shin.R           16.93    0.00    0.00
+rot 0.267 gob_thigh.L          -9.46    0.00    0.00
+rot 0.267 gob_thigh.R          -9.46    0.00   -0.00
+rot 0.267 gob_upperarm.R       -3.46    0.00    0.00
+rot 0.400 gob_chest             6.63    2.83    0.00
+rot 0.400 gob_foot.L           -6.40    0.00    0.00
+rot 0.400 gob_foot.R           -6.40    0.00    0.00
+rot 0.400 gob_forearm.L         0.00    0.00    5.00
+rot 0.400 gob_hand.L            0.00    0.00   -3.89
+rot 0.400 gob_head             -1.62    1.84    2.12
+key 0.400 gob_hips             0.0000   0.4960  -0.0400      0.00    0.00    1.06
+rot 0.400 gob_jaw               6.00    0.00    0.00
+rot 0.400 gob_shin.L           18.00    0.00    0.00
+rot 0.400 gob_shin.R           18.00    0.00    0.00
+rot 0.400 gob_thigh.L         -10.00    0.00    0.00
+rot 0.400 gob_thigh.R         -10.00    0.00   -0.00
+rot 0.400 gob_upperarm.R       -4.00    0.00    0.00
+rot 0.533 gob_chest             5.56    3.46    0.00
+rot 0.533 gob_foot.L           -5.97    0.00    0.00
+rot 0.533 gob_foot.R           -5.97    0.00    0.00
+rot 0.533 gob_forearm.L         0.00    0.00    4.33
+rot 0.533 gob_hand.L           -5.20    0.00   -9.92
+rot 0.533 gob_head             -0.14    4.32    2.60
+key 0.533 gob_hips             0.0000   0.4976  -0.0400      0.00    0.00    1.30
+rot 0.533 gob_jaw               6.00    0.00    0.00
+rot 0.533 gob_shin.L           16.93    0.00    0.00
+rot 0.533 gob_shin.R           16.93    0.00    0.00
+rot 0.533 gob_thigh.L          -9.46    0.00    0.00
+rot 0.533 gob_thigh.R          -9.46    0.00   -0.00
+rot 0.533 gob_upperarm.R       -3.46    0.00    0.00
+rot 0.667 gob_chest             4.07    3.86    0.00
+rot 0.667 gob_foot.L           -4.80    0.00    0.00
+rot 0.667 gob_foot.R           -4.80    0.00    0.00
+rot 0.667 gob_forearm.L         0.00    0.00    2.50
+rot 0.667 gob_hand.L           -5.20    0.00   -6.03
+rot 0.667 gob_head              1.38    6.51    2.90
+key 0.667 gob_hips             0.0000   0.5020  -0.0400      0.00    0.00    1.45
+rot 0.667 gob_jaw              12.00    0.00    0.00
+rot 0.667 gob_shin.L           14.00    0.00    0.00
+rot 0.667 gob_shin.R           14.00    0.00    0.00
+rot 0.667 gob_thigh.L          -8.00    0.00    0.00
+rot 0.667 gob_thigh.R          -8.00    0.00   -0.00
+rot 0.667 gob_upperarm.R       -2.00    0.00    0.00
+rot 0.800 gob_chest             2.56    4.00    0.00
+rot 0.800 gob_foot.L           -3.20    0.00    0.00
+rot 0.800 gob_foot.R           -3.20    0.00    0.00
+rot 0.800 gob_forearm.L         0.00    0.00    0.00
+rot 0.800 gob_hand.L           -0.00    0.00    3.89
+rot 0.800 gob_head              2.52    8.25    3.00
+key 0.800 gob_hips             0.0000   0.5080  -0.0400      0.00    0.00    1.50
+rot 0.800 gob_jaw               6.00    0.00    0.00
+rot 0.800 gob_shin.L           10.00    0.00    0.00
+rot 0.800 gob_shin.R           10.00    0.00    0.00
+rot 0.800 gob_thigh.L          -6.00    0.00    0.00
+rot 0.800 gob_thigh.R          -6.00    0.00   -0.00
+rot 0.800 gob_upperarm.R       -0.00    0.00    0.00
+rot 0.933 gob_chest             1.44    3.86    0.00
+rot 0.933 gob_foot.L           -1.60    0.00    0.00
+rot 0.933 gob_foot.R           -1.60    0.00    0.00
+rot 0.933 gob_forearm.L         0.00    0.00   -2.50
+rot 0.933 gob_hand.L            5.20    0.00    9.92
+rot 0.933 gob_head              3.00    9.43    2.90
+key 0.933 gob_hips             0.0000   0.5140  -0.0400      0.00    0.00    1.45
+rot 0.933 gob_jaw               6.00    0.00    0.00
+rot 0.933 gob_shin.L            6.00    0.00    0.00
+rot 0.933 gob_shin.R            6.00    0.00    0.00
+rot 0.933 gob_thigh.L          -4.00    0.00    0.00
+rot 0.933 gob_thigh.R          -4.00    0.00   -0.00
+rot 0.933 gob_upperarm.R        2.00    0.00    0.00
+rot 1.067 gob_chest             1.00    3.46    0.00
+rot 1.067 gob_foot.L           -0.43    0.00    0.00
+rot 1.067 gob_foot.R           -0.43    0.00    0.00
+rot 1.067 gob_forearm.L         0.00    0.00   -4.33
+rot 1.067 gob_hand.L            5.20    0.00    6.03
+rot 1.067 gob_head              2.67    9.97    2.60
+key 1.067 gob_hips             0.0000   0.5184  -0.0400      0.00    0.00    1.30
+rot 1.067 gob_jaw               6.00    0.00    0.00
+rot 1.067 gob_shin.L            3.07    0.00    0.00
+rot 1.067 gob_shin.R            3.07    0.00    0.00
+rot 1.067 gob_thigh.L          -2.54    0.00    0.00
+rot 1.067 gob_thigh.R          -2.54    0.00   -0.00
+rot 1.067 gob_upperarm.R        3.46    0.00    0.00
+rot 1.200 gob_chest             1.37    2.83    0.00
+rot 1.200 gob_foot.L           -0.00    0.00    0.00
+rot 1.200 gob_foot.R           -0.00    0.00    0.00
+rot 1.200 gob_forearm.L         0.00    0.00   -5.00
+rot 1.200 gob_hand.L            0.00    0.00   -3.89
+rot 1.200 gob_head              1.62    9.83    2.12
+key 1.200 gob_hips             0.0000   0.5200  -0.0400      0.00    0.00    1.06
+rot 1.200 gob_jaw              12.00    0.00    0.00
+rot 1.200 gob_shin.L            2.00    0.00    0.00
+rot 1.200 gob_shin.R            2.00    0.00    0.00
+rot 1.200 gob_thigh.L          -2.00    0.00    0.00
+rot 1.200 gob_thigh.R          -2.00    0.00   -0.00
+rot 1.200 gob_upperarm.R        4.00    0.00    0.00
+rot 1.333 gob_chest             2.44    2.00    0.00
+rot 1.333 gob_foot.L           -0.43    0.00    0.00
+rot 1.333 gob_foot.R           -0.43    0.00    0.00
+rot 1.333 gob_forearm.L         0.00    0.00   -4.33
+rot 1.333 gob_hand.L           -5.20    0.00   -9.92
+rot 1.333 gob_head              0.14    9.02    1.50
+key 1.333 gob_hips             0.0000   0.5184  -0.0400      0.00    0.00    0.75
+rot 1.333 gob_jaw               6.00    0.00    0.00
+rot 1.333 gob_shin.L            3.07    0.00    0.00
+rot 1.333 gob_shin.R            3.07    0.00    0.00
+rot 1.333 gob_thigh.L          -2.54    0.00    0.00
+rot 1.333 gob_thigh.R          -2.54    0.00   -0.00
+rot 1.333 gob_upperarm.R        3.46    0.00    0.00
+rot 1.467 gob_chest             3.93    1.04    0.00
+rot 1.467 gob_foot.L           -1.60    0.00    0.00
+rot 1.467 gob_foot.R           -1.60    0.00    0.00
+rot 1.467 gob_forearm.L         0.00    0.00   -2.50
+rot 1.467 gob_hand.L           -5.20    0.00   -6.03
+rot 1.467 gob_head             -1.38    7.59    0.78
+key 1.467 gob_hips             0.0000   0.5140  -0.0400      0.00    0.00    0.39
+rot 1.467 gob_jaw               6.00    0.00    0.00
+rot 1.467 gob_shin.L            6.00    0.00    0.00
+rot 1.467 gob_shin.R            6.00    0.00    0.00
+rot 1.467 gob_thigh.L          -4.00    0.00    0.00
+rot 1.467 gob_thigh.R          -4.00    0.00   -0.00
+rot 1.467 gob_upperarm.R        2.00    0.00    0.00
+rot 1.600 gob_chest             5.44    0.00    0.00
+rot 1.600 gob_foot.L           -3.20    0.00    0.00
+rot 1.600 gob_foot.R           -3.20    0.00    0.00
+rot 1.600 gob_forearm.L         0.00    0.00   -0.00
+rot 1.600 gob_hand.L           -0.00    0.00    3.89
+rot 1.600 gob_head             -2.52    5.65    0.00
+key 1.600 gob_hips             0.0000   0.5080  -0.0400      0.00    0.00    0.00
+rot 1.600 gob_jaw               6.00    0.00    0.00
+rot 1.600 gob_shin.L           10.00    0.00    0.00
+rot 1.600 gob_shin.R           10.00    0.00    0.00
+rot 1.600 gob_thigh.L          -6.00    0.00    0.00
+rot 1.600 gob_thigh.R          -6.00    0.00   -0.00
+rot 1.600 gob_upperarm.R        0.00    0.00    0.00
+
+# Running: one stride (the game speeds it up with its speed).
+anim run 0.460 loop
+rot 0.000 gob_chest            16.00   -0.00    0.00
+rot 0.000 gob_foot.L          -38.40    0.00    0.00
+rot 0.000 gob_foot.R           -6.40    0.00    0.00
+rot 0.000 gob_forearm.R       -30.00    0.00    0.00
+rot 0.000 gob_hand.L            0.00    0.00    0.00
+rot 0.000 gob_head            -12.00    0.00    0.00
+key 0.000 gob_hips             0.0000   0.4900  -0.0400      4.00    0.00    0.00
+rot 0.000 gob_jaw              14.00    0.00    0.00
+rot 0.000 gob_shin.L           48.00    0.00    0.00
+rot 0.000 gob_shin.R            8.00    0.00    0.00
+rot 0.000 gob_thigh.L          -0.00    0.00    0.00
+rot 0.000 gob_thigh.R          -0.00    0.00   -0.00
+rot 0.000 gob_upperarm.L        0.00    0.00    0.00
+rot 0.000 gob_upperarm.R      -10.00    0.00    0.00
+rot 0.038 gob_chest            16.00   -5.00    0.00
+rot 0.038 gob_foot.L          -18.91    0.00    0.00
+rot 0.038 gob_foot.R          -21.60    0.00    0.00
+rot 0.038 gob_forearm.R       -35.00    0.00    0.00
+rot 0.038 gob_hand.L            0.00    0.00   -5.00
+rot 0.038 gob_head            -12.00    3.00    0.00
+key 0.038 gob_hips             0.0000   0.5100  -0.0400      4.00    4.00    0.00
+rot 0.038 gob_jaw              19.20    0.00    0.00
+rot 0.038 gob_shin.L           42.64    0.00    0.00
+rot 0.038 gob_shin.R            8.00    0.00    0.00
+rot 0.038 gob_thigh.L         -19.00    0.00    0.00
+rot 0.038 gob_thigh.R          19.00    0.00   -0.00
+rot 0.038 gob_upperarm.L        0.00   -9.00    0.00
+rot 0.038 gob_upperarm.R        7.00    0.00    0.00
+rot 0.077 gob_chest            16.00   -8.66    0.00
+rot 0.077 gob_foot.L            3.93    0.00    0.00
+rot 0.077 gob_foot.R          -32.73    0.00    0.00
+rot 0.077 gob_forearm.R       -38.66    0.00    0.00
+rot 0.077 gob_hand.L            0.00    0.00   -8.66
+rot 0.077 gob_head            -12.00    5.20    0.00
+key 0.077 gob_hips             0.0000   0.5246  -0.0400      4.00    6.93    0.00
+rot 0.077 gob_jaw              19.20    0.00    0.00
+rot 0.077 gob_shin.L           28.00    0.00    0.00
+rot 0.077 gob_shin.R            8.00    0.00    0.00
+rot 0.077 gob_thigh.L         -32.91    0.00    0.00
+rot 0.077 gob_thigh.R          32.91    0.00   -0.00
+rot 0.077 gob_upperarm.L        0.00  -15.59    0.00
+rot 0.077 gob_upperarm.R       19.44    0.00    0.00
+rot 0.115 gob_chest            16.00  -10.00    0.00
+rot 0.115 gob_foot.L           24.00    0.00    0.00
+rot 0.115 gob_foot.R          -36.80    0.00    0.00
+rot 0.115 gob_forearm.R       -40.00    0.00    0.00
+rot 0.115 gob_hand.L            0.00    0.00  -10.00
+rot 0.115 gob_head            -12.00    6.00    0.00
+key 0.115 gob_hips             0.0000   0.5300  -0.0400      4.00    8.00    0.00
+rot 0.115 gob_jaw              14.00    0.00    0.00
+rot 0.115 gob_shin.L            8.00    0.00    0.00
+rot 0.115 gob_shin.R            8.00    0.00    0.00
+rot 0.115 gob_thigh.L         -38.00    0.00    0.00
+rot 0.115 gob_thigh.R          38.00    0.00   -0.00
+rot 0.115 gob_upperarm.L        0.00  -18.00    0.00
+rot 0.115 gob_upperarm.R       24.00    0.00    0.00
+rot 0.153 gob_chest            16.00   -8.66    0.00
+rot 0.153 gob_foot.L           19.93    0.00    0.00
+rot 0.153 gob_foot.R          -48.73    0.00    0.00
+rot 0.153 gob_forearm.R       -38.66    0.00    0.00
+rot 0.153 gob_hand.L            0.00    0.00   -8.66
+rot 0.153 gob_head            -12.00    5.20    0.00
+key 0.153 gob_hips             0.0000   0.5246  -0.0400      4.00    6.93    0.00
+rot 0.153 gob_jaw               8.80    0.00    0.00
+rot 0.153 gob_shin.L            8.00    0.00    0.00
+rot 0.153 gob_shin.R           28.00    0.00    0.00
+rot 0.153 gob_thigh.L         -32.91    0.00    0.00
+rot 0.153 gob_thigh.R          32.91    0.00   -0.00
+rot 0.153 gob_upperarm.L        0.00  -15.59    0.00
+rot 0.153 gob_upperarm.R       19.44    0.00    0.00
+rot 0.192 gob_chest            16.00   -5.00    0.00
+rot 0.192 gob_foot.L            8.80    0.00    0.00
+rot 0.192 gob_foot.R          -49.31    0.00    0.00
+rot 0.192 gob_forearm.R       -35.00    0.00    0.00
+rot 0.192 gob_hand.L            0.00    0.00   -5.00
+rot 0.192 gob_head            -12.00    3.00    0.00
+key 0.192 gob_hips             0.0000   0.5100  -0.0400      4.00    4.00    0.00
+rot 0.192 gob_jaw               8.80    0.00    0.00
+rot 0.192 gob_shin.L            8.00    0.00    0.00
+rot 0.192 gob_shin.R           42.64    0.00    0.00
+rot 0.192 gob_thigh.L         -19.00    0.00    0.00
+rot 0.192 gob_thigh.R          19.00    0.00   -0.00
+rot 0.192 gob_upperarm.L        0.00   -9.00    0.00
+rot 0.192 gob_upperarm.R        7.00    0.00    0.00
+rot 0.230 gob_chest            16.00   -0.00    0.00
+rot 0.230 gob_foot.L           -6.40    0.00    0.00
+rot 0.230 gob_foot.R          -38.40    0.00    0.00
+rot 0.230 gob_forearm.R       -30.00    0.00    0.00
+rot 0.230 gob_hand.L            0.00    0.00   -0.00
+rot 0.230 gob_head            -12.00    0.00    0.00
+key 0.230 gob_hips             0.0000   0.4900  -0.0400      4.00    0.00    0.00
+rot 0.230 gob_jaw              14.00    0.00    0.00
+rot 0.230 gob_shin.L            8.00    0.00    0.00
+rot 0.230 gob_shin.R           48.00    0.00    0.00
+rot 0.230 gob_thigh.L          -0.00    0.00    0.00
+rot 0.230 gob_thigh.R           0.00    0.00   -0.00
+rot 0.230 gob_upperarm.L        0.00   -0.00    0.00
+rot 0.230 gob_upperarm.R      -10.00    0.00    0.00
+rot 0.268 gob_chest            16.00    5.00    0.00
+rot 0.268 gob_foot.L          -21.60    0.00    0.00
+rot 0.268 gob_foot.R          -18.91    0.00    0.00
+rot 0.268 gob_forearm.R       -25.00    0.00    0.00
+rot 0.268 gob_hand.L            0.00    0.00    5.00
+rot 0.268 gob_head            -12.00   -3.00    0.00
+key 0.268 gob_hips             0.0000   0.5100  -0.0400      4.00   -4.00    0.00
+rot 0.268 gob_jaw              19.20    0.00    0.00
+rot 0.268 gob_shin.L            8.00    0.00    0.00
+rot 0.268 gob_shin.R           42.64    0.00    0.00
+rot 0.268 gob_thigh.L          19.00    0.00    0.00
+rot 0.268 gob_thigh.R         -19.00    0.00   -0.00
+rot 0.268 gob_upperarm.L        0.00    9.00    0.00
+rot 0.268 gob_upperarm.R      -27.00    0.00    0.00
+rot 0.307 gob_chest            16.00    8.66    0.00
+rot 0.307 gob_foot.L          -32.73    0.00    0.00
+rot 0.307 gob_foot.R            3.93    0.00    0.00
+rot 0.307 gob_forearm.R       -21.34    0.00    0.00
+rot 0.307 gob_hand.L            0.00    0.00    8.66
+rot 0.307 gob_head            -12.00   -5.20    0.00
+key 0.307 gob_hips             0.0000   0.5246  -0.0400      4.00   -6.93    0.00
+rot 0.307 gob_jaw              19.20    0.00    0.00
+rot 0.307 gob_shin.L            8.00    0.00    0.00
+rot 0.307 gob_shin.R           28.00    0.00    0.00
+rot 0.307 gob_thigh.L          32.91    0.00    0.00
+rot 0.307 gob_thigh.R         -32.91    0.00   -0.00
+rot 0.307 gob_upperarm.L        0.00   15.59    0.00
+rot 0.307 gob_upperarm.R      -39.44    0.00    0.00
+rot 0.345 gob_chest            16.00   10.00    0.00
+rot 0.345 gob_foot.L          -36.80    0.00    0.00
+rot 0.345 gob_foot.R           24.00    0.00    0.00
+rot 0.345 gob_forearm.R       -20.00    0.00    0.00
+rot 0.345 gob_hand.L            0.00    0.00   10.00
+rot 0.345 gob_head            -12.00   -6.00    0.00
+key 0.345 gob_hips             0.0000   0.5300  -0.0400      4.00   -8.00    0.00
+rot 0.345 gob_jaw              14.00    0.00    0.00
+rot 0.345 gob_shin.L            8.00    0.00    0.00
+rot 0.345 gob_shin.R            8.00    0.00    0.00
+rot 0.345 gob_thigh.L          38.00    0.00    0.00
+rot 0.345 gob_thigh.R         -38.00    0.00   -0.00
+rot 0.345 gob_upperarm.L        0.00   18.00    0.00
+rot 0.345 gob_upperarm.R      -44.00    0.00    0.00
+rot 0.383 gob_chest            16.00    8.66    0.00
+rot 0.383 gob_foot.L          -48.73    0.00    0.00
+rot 0.383 gob_foot.R           19.93    0.00    0.00
+rot 0.383 gob_forearm.R       -21.34    0.00    0.00
+rot 0.383 gob_hand.L            0.00    0.00    8.66
+rot 0.383 gob_head            -12.00   -5.20    0.00
+key 0.383 gob_hips             0.0000   0.5246  -0.0400      4.00   -6.93    0.00
+rot 0.383 gob_jaw               8.80    0.00    0.00
+rot 0.383 gob_shin.L           28.00    0.00    0.00
+rot 0.383 gob_shin.R            8.00    0.00    0.00
+rot 0.383 gob_thigh.L          32.91    0.00    0.00
+rot 0.383 gob_thigh.R         -32.91    0.00   -0.00
+rot 0.383 gob_upperarm.L        0.00   15.59    0.00
+rot 0.383 gob_upperarm.R      -39.44    0.00    0.00
+rot 0.422 gob_chest            16.00    5.00    0.00
+rot 0.422 gob_foot.L          -49.31    0.00    0.00
+rot 0.422 gob_foot.R            8.80    0.00    0.00
+rot 0.422 gob_forearm.R       -25.00    0.00    0.00
+rot 0.422 gob_hand.L            0.00    0.00    5.00
+rot 0.422 gob_head            -12.00   -3.00    0.00
+key 0.422 gob_hips             0.0000   0.5100  -0.0400      4.00   -4.00    0.00
+rot 0.422 gob_jaw               8.80    0.00    0.00
+rot 0.422 gob_shin.L           42.64    0.00    0.00
+rot 0.422 gob_shin.R            8.00    0.00    0.00
+rot 0.422 gob_thigh.L          19.00    0.00    0.00
+rot 0.422 gob_thigh.R         -19.00    0.00   -0.00
+rot 0.422 gob_upperarm.L        0.00    9.00    0.00
+rot 0.422 gob_upperarm.R      -27.00    0.00    0.00
+rot 0.460 gob_chest            16.00    0.00    0.00
+rot 0.460 gob_foot.L          -38.40    0.00    0.00
+rot 0.460 gob_foot.R           -6.40    0.00    0.00
+rot 0.460 gob_forearm.R       -30.00    0.00    0.00
+rot 0.460 gob_hand.L            0.00    0.00    0.00
+rot 0.460 gob_head            -12.00   -0.00    0.00
+key 0.460 gob_hips             0.0000   0.4900  -0.0400      4.00   -0.00    0.00
+rot 0.460 gob_jaw              14.00    0.00    0.00
+rot 0.460 gob_shin.L           48.00    0.00    0.00
+rot 0.460 gob_shin.R            8.00    0.00    0.00
+rot 0.460 gob_thigh.L           0.00    0.00    0.00
+rot 0.460 gob_thigh.R          -0.00    0.00   -0.00
+rot 0.460 gob_upperarm.L        0.00    0.00    0.00
+rot 0.460 gob_upperarm.R      -10.00    0.00    0.00
+
+# The warning: the claw drawn back (the game holds it here).
+anim windup 0.400 once
+rot 0.000 gob_chest             5.44    0.00    0.00
+rot 0.000 gob_foot.L           -3.20    0.00    0.00
+rot 0.000 gob_foot.R           -3.20    0.00    0.00
+rot 0.000 gob_forearm.L         0.00    0.00    0.00
+rot 0.000 gob_hand.L            0.00    0.00    3.89
+rot 0.000 gob_head             -2.52   -5.65    0.00
+key 0.000 gob_hips             0.0000   0.5080  -0.0400      0.00    0.00    0.00
+rot 0.000 gob_jaw               6.00    0.00    0.00
+rot 0.000 gob_shin.L           10.00    0.00    0.00
+rot 0.000 gob_shin.R           10.00    0.00    0.00
+rot 0.000 gob_thigh.L          -6.00    0.00    0.00
+rot 0.000 gob_thigh.R          -6.00    0.00   -0.00
+rot 0.000 gob_upperarm.R       -0.00    0.00    0.00
+rot 0.280 gob_chest            -8.00  -18.00    0.00
+rot 0.280 gob_foot.L          -16.00    0.00    0.00
+rot 0.280 gob_foot.R          -17.60    0.00    0.00
+rot 0.280 gob_forearm.R       -35.00    0.00    0.00
+rot 0.280 gob_hand.R          -20.00    0.00    0.00
+rot 0.280 gob_head            -10.00   14.00    0.00
+key 0.280 gob_hips             0.0000   0.4500  -0.0400     -4.00  -12.00    0.00
+rot 0.280 gob_jaw              28.00    0.00    0.00
+rot 0.280 gob_shin.L           50.00    0.00    0.00
+rot 0.280 gob_shin.R           40.00    0.00    0.00
+rot 0.280 gob_thigh.L         -30.00    0.00    4.00
+rot 0.280 gob_thigh.R         -18.00    0.00   -4.00
+rot 0.280 gob_upperarm.L        0.00  -20.00    0.00
+rot 0.280 gob_upperarm.R     -150.00    0.00  -15.00
+rot 0.400 gob_chest            -8.00  -18.00    0.00
+rot 0.400 gob_foot.L          -16.00    0.00    0.00
+rot 0.400 gob_foot.R          -17.60    0.00    0.00
+rot 0.400 gob_forearm.R       -35.00    0.00    0.00
+rot 0.400 gob_hand.R          -20.00    0.00    0.00
+rot 0.400 gob_head            -10.00   14.00    0.00
+key 0.400 gob_hips             0.0000   0.4500  -0.0400     -4.00  -12.00    0.00
+rot 0.400 gob_jaw              28.00    0.00    0.00
+rot 0.400 gob_shin.L           50.00    0.00    0.00
+rot 0.400 gob_shin.R           40.00    0.00    0.00
+rot 0.400 gob_thigh.L         -30.00    0.00    4.00
+rot 0.400 gob_thigh.R         -18.00    0.00   -4.00
+rot 0.400 gob_upperarm.L        0.00  -20.00    0.00
+rot 0.400 gob_upperarm.R     -150.00    0.00  -15.00
+
+# The strike: a slash.
+anim lunge 0.300 once
+rot 0.000 gob_chest            -8.00  -18.00    0.00
+rot 0.000 gob_foot.L            8.00    0.00    0.00
+rot 0.000 gob_foot.R          -36.00    0.00    0.00
+rot 0.000 gob_forearm.R       -35.00    0.00    0.00
+rot 0.000 gob_hand.R          -20.00    0.00    0.00
+rot 0.000 gob_head            -10.00   14.00    0.00
+key 0.000 gob_hips             0.0000   0.4900  -0.0400      8.00  -12.00    0.00
+rot 0.000 gob_jaw              28.00    0.00    0.00
+rot 0.000 gob_shin.L           30.00    0.00    0.00
+rot 0.000 gob_shin.R           20.00    0.00    0.00
+rot 0.000 gob_thigh.L         -40.00    0.00    2.00
+rot 0.000 gob_thigh.R          25.00    0.00   -2.00
+rot 0.000 gob_upperarm.L        0.00  -20.00    0.00
+rot 0.000 gob_upperarm.R     -150.00    0.00  -15.00
+rot 0.037 gob_chest            -4.64  -13.52    0.00
+rot 0.037 gob_foot.L            8.00    0.00    0.00
+rot 0.037 gob_foot.R          -36.00    0.00    0.00
+rot 0.037 gob_forearm.R       -32.76    0.00    0.00
+rot 0.037 gob_hand.R          -16.64    0.00    0.00
+rot 0.037 gob_head             -9.55   11.31    0.00
+key 0.037 gob_hips             0.0000   0.4900  -0.0400      8.00   -8.64    0.00
+rot 0.037 gob_jaw              29.12    0.00    0.00
+rot 0.037 gob_shin.L           30.00    0.00    0.00
+rot 0.037 gob_shin.R           20.00    0.00    0.00
+rot 0.037 gob_thigh.L         -40.00    0.00    2.00
+rot 0.037 gob_thigh.R          25.00    0.00   -2.00
+rot 0.037 gob_upperarm.L        0.00  -16.64    0.00
+rot 0.037 gob_upperarm.R     -128.70    0.00  -12.20
+rot 0.075 gob_chest             3.28   -2.95    0.00
+rot 0.075 gob_foot.L            8.00    0.00    0.00
+rot 0.075 gob_foot.R          -36.00    0.00    0.00
+rot 0.075 gob_forearm.R       -27.48    0.00    0.00
+rot 0.075 gob_hand.R           -8.72    0.00    0.00
+rot 0.075 gob_head             -8.50    4.97    0.00
+key 0.075 gob_hips             0.0000   0.4900  -0.0400      8.00   -0.72    0.00
+rot 0.075 gob_jaw              31.76    0.00    0.00
+rot 0.075 gob_shin.L           30.00    0.00    0.00
+rot 0.075 gob_shin.R           20.00    0.00    0.00
+rot 0.075 gob_thigh.L         -40.00    0.00    2.00
+rot 0.075 gob_thigh.R          25.00    0.00   -2.00
+rot 0.075 gob_upperarm.L        0.00   -8.72    0.00
+rot 0.075 gob_upperarm.R      -78.53    0.00   -5.60
+rot 0.112 gob_chest            12.51    9.34    0.00
+rot 0.112 gob_foot.L            8.00    0.00    0.00
+rot 0.112 gob_foot.R          -36.00    0.00    0.00
+rot 0.112 gob_forearm.R       -21.33    0.00    0.00
+rot 0.112 gob_hand.R            0.51    0.00    0.00
+rot 0.112 gob_head             -7.27   -2.41    0.00
+key 0.112 gob_hips             0.0000   0.4900  -0.0400      8.00    8.51    0.00
+rot 0.112 gob_jaw              34.84    0.00    0.00
+rot 0.112 gob_shin.L           30.00    0.00    0.00
+rot 0.112 gob_shin.R           20.00    0.00    0.00
+rot 0.112 gob_thigh.L         -40.00    0.00    2.00
+rot 0.112 gob_thigh.R          25.00    0.00   -2.00
+rot 0.112 gob_upperarm.L        0.00    0.51    0.00
+rot 0.112 gob_upperarm.R      -20.12    0.00    2.09
+rot 0.150 gob_chest            19.78   19.04    0.00
+rot 0.150 gob_foot.L            8.00    0.00    0.00
+rot 0.150 gob_foot.R          -36.00    0.00    0.00
+rot 0.150 gob_forearm.R       -16.48    0.00    0.00
+rot 0.150 gob_hand.R            7.78    0.00    0.00
+rot 0.150 gob_head             -6.30   -8.22    0.00
+key 0.150 gob_hips             0.0000   0.4900  -0.0400      8.00   15.78    0.00
+rot 0.150 gob_jaw              37.26    0.00    0.00
+rot 0.150 gob_shin.L           30.00    0.00    0.00
+rot 0.150 gob_shin.R           20.00    0.00    0.00
+rot 0.150 gob_thigh.L         -40.00    0.00    2.00
+rot 0.150 gob_thigh.R          25.00    0.00   -2.00
+rot 0.150 gob_upperarm.L        0.00    7.78    0.00
+rot 0.150 gob_upperarm.R       25.93    0.00    8.15
+rot 0.188 gob_chest            22.00   22.00    0.00
+rot 0.188 gob_foot.L            8.00    0.00    0.00
+rot 0.188 gob_foot.R          -36.00    0.00    0.00
+rot 0.188 gob_forearm.R       -15.00    0.00    0.00
+rot 0.188 gob_hand.R           10.00    0.00    0.00
+rot 0.188 gob_head             -6.00  -10.00    0.00
+key 0.188 gob_hips             0.0000   0.4900  -0.0400      8.00   18.00    0.00
+rot 0.188 gob_jaw              38.00    0.00    0.00
+rot 0.188 gob_shin.L           30.00    0.00    0.00
+rot 0.188 gob_shin.R           20.00    0.00    0.00
+rot 0.188 gob_thigh.L         -40.00    0.00    2.00
+rot 0.188 gob_thigh.R          25.00    0.00   -2.00
+rot 0.188 gob_upperarm.L        0.00   10.00    0.00
+rot 0.188 gob_upperarm.R       40.00    0.00   10.00
+rot 0.225 gob_chest            22.00   22.00    0.00
+rot 0.225 gob_foot.L            8.00    0.00    0.00
+rot 0.225 gob_foot.R          -36.00    0.00    0.00
+rot 0.225 gob_forearm.R       -15.00    0.00    0.00
+rot 0.225 gob_hand.R           10.00    0.00    0.00
+rot 0.225 gob_head             -6.00  -10.00    0.00
+key 0.225 gob_hips             0.0000   0.4900  -0.0400      8.00   18.00    0.00
+rot 0.225 gob_jaw              38.00    0.00    0.00
+rot 0.225 gob_shin.L           30.00    0.00    0.00
+rot 0.225 gob_shin.R           20.00    0.00    0.00
+rot 0.225 gob_thigh.L         -40.00    0.00    2.00
+rot 0.225 gob_thigh.R          25.00    0.00   -2.00
+rot 0.225 gob_upperarm.L        0.00   10.00    0.00
+rot 0.225 gob_upperarm.R       40.00    0.00   10.00
+rot 0.263 gob_chest            22.00   22.00    0.00
+rot 0.263 gob_foot.L            8.00    0.00    0.00
+rot 0.263 gob_foot.R          -36.00    0.00    0.00
+rot 0.263 gob_forearm.R       -15.00    0.00    0.00
+rot 0.263 gob_hand.R           10.00    0.00    0.00
+rot 0.263 gob_head             -6.00  -10.00    0.00
+key 0.263 gob_hips             0.0000   0.4900  -0.0400      8.00   18.00    0.00
+rot 0.263 gob_jaw              38.00    0.00    0.00
+rot 0.263 gob_shin.L           30.00    0.00    0.00
+rot 0.263 gob_shin.R           20.00    0.00    0.00
+rot 0.263 gob_thigh.L         -40.00    0.00    2.00
+rot 0.263 gob_thigh.R          25.00    0.00   -2.00
+rot 0.263 gob_upperarm.L        0.00   10.00    0.00
+rot 0.263 gob_upperarm.R       40.00    0.00   10.00
+rot 0.300 gob_chest            22.00   22.00    0.00
+rot 0.300 gob_foot.L            8.00    0.00    0.00
+rot 0.300 gob_foot.R          -36.00    0.00    0.00
+rot 0.300 gob_forearm.R       -15.00    0.00    0.00
+rot 0.300 gob_hand.R           10.00    0.00    0.00
+rot 0.300 gob_head             -6.00  -10.00    0.00
+key 0.300 gob_hips             0.0000   0.4900  -0.0400      8.00   18.00    0.00
+rot 0.300 gob_jaw              38.00    0.00    0.00
+rot 0.300 gob_shin.L           30.00    0.00    0.00
+rot 0.300 gob_shin.R           20.00    0.00    0.00
+rot 0.300 gob_thigh.L         -40.00    0.00    2.00
+rot 0.300 gob_thigh.R          25.00    0.00   -2.00
+rot 0.300 gob_upperarm.L        0.00   10.00    0.00
+rot 0.300 gob_upperarm.R       40.00    0.00   10.00
+
+# Hit by Grim.
+anim hurt 0.300 once
+rot 0.000 gob_chest            -8.00    8.00    4.00
+rot 0.000 gob_foot.L           -6.40    0.00    0.00
+rot 0.000 gob_foot.R          -14.40    0.00    0.00
+rot 0.000 gob_head             -8.00  -12.00    8.00
+key 0.000 gob_hips             0.0000   0.4900  -0.0400     -5.00    0.00    6.00
+rot 0.000 gob_jaw              30.00    0.00    0.00
+rot 0.000 gob_shin.L           16.00    0.00    0.00
+rot 0.000 gob_shin.R           12.00    0.00    0.00
+rot 0.000 gob_thigh.L          -8.00    0.00    4.00
+rot 0.000 gob_thigh.R           6.00    0.00   -4.00
+rot 0.000 gob_upperarm.L        0.00   15.00    0.00
+rot 0.000 gob_upperarm.R      -30.00    0.00  -20.00
+rot 0.120 gob_chest            -8.00    8.00    4.00
+rot 0.120 gob_foot.L           -6.40    0.00    0.00
+rot 0.120 gob_foot.R          -14.40    0.00    0.00
+rot 0.120 gob_head             -8.00  -12.00    8.00
+key 0.120 gob_hips             0.0000   0.4900  -0.0400     -5.00    0.00    6.00
+rot 0.120 gob_jaw              30.00    0.00    0.00
+rot 0.120 gob_shin.L           16.00    0.00    0.00
+rot 0.120 gob_shin.R           12.00    0.00    0.00
+rot 0.120 gob_thigh.L          -8.00    0.00    4.00
+rot 0.120 gob_thigh.R           6.00    0.00   -4.00
+rot 0.120 gob_upperarm.L        0.00   15.00    0.00
+rot 0.120 gob_upperarm.R      -30.00    0.00  -20.00
+rot 0.300 gob_chest             5.44    0.00    0.00
+rot 0.300 gob_foot.L           -3.20    0.00    0.00
+rot 0.300 gob_foot.R           -3.20    0.00    0.00
+rot 0.300 gob_forearm.L         0.00    0.00    0.00
+rot 0.300 gob_hand.L            0.00    0.00    3.89
+rot 0.300 gob_head             -2.52   -5.65    0.00
+key 0.300 gob_hips             0.0000   0.5080  -0.0400      0.00    0.00    0.00
+rot 0.300 gob_jaw               6.00    0.00    0.00
+rot 0.300 gob_shin.L           10.00    0.00    0.00
+rot 0.300 gob_shin.R           10.00    0.00    0.00
+rot 0.300 gob_thigh.L          -6.00    0.00    0.00
+rot 0.300 gob_thigh.R          -6.00    0.00   -0.00
+rot 0.300 gob_upperarm.R       -0.00    0.00    0.00
+
+# Raising the palm to throw a fireball: the warning (the game holds it here).
+anim aim 0.480 once
+rot 0.000 gob_chest             5.44    0.00    0.00
+rot 0.000 gob_foot.L           -3.20    0.00    0.00
+rot 0.000 gob_foot.R           -3.20    0.00    0.00
+rot 0.000 gob_forearm.L         0.00    0.00    0.00
+rot 0.000 gob_hand.L            0.00    0.00    3.89
+rot 0.000 gob_head             -2.52   -5.65    0.00
+key 0.000 gob_hips             0.0000   0.5080  -0.0400      0.00    0.00    0.00
+rot 0.000 gob_jaw               6.00    0.00    0.00
+rot 0.000 gob_shin.L           10.00    0.00    0.00
+rot 0.000 gob_shin.R           10.00    0.00    0.00
+rot 0.000 gob_thigh.L          -6.00    0.00    0.00
+rot 0.000 gob_thigh.R          -6.00    0.00   -0.00
+rot 0.000 gob_upperarm.R       -0.00    0.00    0.00
+rot 0.288 gob_chest            -4.00   20.00    0.00
+rot 0.288 gob_foot.L           -8.00    0.00    0.00
+rot 0.288 gob_foot.R          -17.60    0.00    0.00
+rot 0.288 gob_forearm.L       -20.00    0.00    0.00
+rot 0.288 gob_hand.L          -25.00    0.00    0.00
+rot 0.288 gob_head             -6.00  -16.00    0.00
+key 0.288 gob_hips             0.0000   0.4800  -0.0400      0.00   14.00    0.00
+rot 0.288 gob_jaw              18.00    0.00    0.00
+rot 0.288 gob_shin.L           34.00    0.00    0.00
+rot 0.288 gob_shin.R           14.00    0.00    0.00
+rot 0.288 gob_thigh.L         -24.00    0.00    6.00
+rot 0.288 gob_thigh.R           8.00    0.00   -6.00
+rot 0.288 gob_upperarm.L      -70.00   10.00    0.00
+rot 0.288 gob_upperarm.R       20.00    0.00  -10.00
+rot 0.480 gob_chest            -4.00   20.00    0.00
+rot 0.480 gob_foot.L           -8.00    0.00    0.00
+rot 0.480 gob_foot.R          -17.60    0.00    0.00
+rot 0.480 gob_forearm.L       -20.00    0.00    0.00
+rot 0.480 gob_hand.L          -25.00    0.00    0.00
+rot 0.480 gob_head             -6.00  -16.00    0.00
+key 0.480 gob_hips             0.0000   0.4800  -0.0400      0.00   14.00    0.00
+rot 0.480 gob_jaw              18.00    0.00    0.00
+rot 0.480 gob_shin.L           34.00    0.00    0.00
+rot 0.480 gob_shin.R           14.00    0.00    0.00
+rot 0.480 gob_thigh.L         -24.00    0.00    6.00
+rot 0.480 gob_thigh.R           8.00    0.00   -6.00
+rot 0.480 gob_upperarm.L      -70.00   10.00    0.00
+rot 0.480 gob_upperarm.R       20.00    0.00  -10.00
+
+# Throwing it (the fireball leaves the palm).
+anim spit 0.360 once
+rot 0.000 gob_chest            -4.00   20.00    0.00
+rot 0.000 gob_foot.L           -8.00    0.00    0.00
+rot 0.000 gob_foot.R          -17.60    0.00    0.00
+rot 0.000 gob_forearm.L       -20.00    0.00    0.00
+rot 0.000 gob_hand.L          -25.00    0.00    0.00
+rot 0.000 gob_head             -6.00  -16.00    0.00
+key 0.000 gob_hips             0.0000   0.4800  -0.0400      0.00   14.00    0.00
+rot 0.000 gob_jaw              18.00    0.00    0.00
+rot 0.000 gob_shin.L           34.00    0.00    0.00
+rot 0.000 gob_shin.R           14.00    0.00    0.00
+rot 0.000 gob_thigh.L         -24.00    0.00    6.00
+rot 0.000 gob_thigh.R           8.00    0.00   -6.00
+rot 0.000 gob_upperarm.L      -70.00   10.00    0.00
+rot 0.000 gob_upperarm.R       20.00    0.00  -10.00
+rot 0.045 gob_chest             2.49    0.52    0.00
+rot 0.045 gob_foot.L           -3.84    0.00    0.00
+rot 0.045 gob_foot.R          -20.72    0.00    0.00
+rot 0.045 gob_forearm.L        -7.01    0.00    0.00
+rot 0.045 gob_hand.L          -18.51    0.00    0.00
+rot 0.045 gob_head             -6.00   -6.91    0.00
+key 0.045 gob_hips             0.0000   0.4800  -0.0400      0.00   -0.29    0.00
+rot 0.045 gob_jaw              25.79    0.00    0.00
+rot 0.045 gob_shin.L           34.00    0.00    0.00
+rot 0.045 gob_shin.R           14.00    0.00    0.00
+rot 0.045 gob_thigh.L         -29.20    0.00    6.00
+rot 0.045 gob_thigh.R          11.90    0.00   -6.00
+rot 0.045 gob_upperarm.L      -79.74    3.51    0.00
+rot 0.045 gob_upperarm.R       26.49    0.00  -10.00
+rot 0.090 gob_chest             5.88   -9.63    0.00
+rot 0.090 gob_foot.L           -1.68    0.00    0.00
+rot 0.090 gob_foot.R          -22.34    0.00    0.00
+rot 0.090 gob_forearm.L        -0.25    0.00    0.00
+rot 0.090 gob_hand.L          -15.12    0.00    0.00
+rot 0.090 gob_head             -6.00   -2.17    0.00
+key 0.090 gob_hips             0.0000   0.4800  -0.0400      0.00   -7.73    0.00
+rot 0.090 gob_jaw              29.85    0.00    0.00
+rot 0.090 gob_shin.L           34.00    0.00    0.00
+rot 0.090 gob_shin.R           14.00    0.00    0.00
+rot 0.090 gob_thigh.L         -31.90    0.00    6.00
+rot 0.090 gob_thigh.R          13.93    0.00   -6.00
+rot 0.090 gob_upperarm.L      -84.82    0.12    0.00
+rot 0.090 gob_upperarm.R       29.88    0.00  -10.00
+rot 0.135 gob_chest             4.53   -5.58    0.00
+rot 0.135 gob_foot.L           -2.54    0.00    0.00
+rot 0.135 gob_foot.R          -21.69    0.00    0.00
+rot 0.135 gob_forearm.L        -2.95    0.00    0.00
+rot 0.135 gob_hand.L          -16.47    0.00    0.00
+rot 0.135 gob_head             -6.00   -4.06    0.00
+key 0.135 gob_hips             0.0000   0.4800  -0.0400      0.00   -4.76    0.00
+rot 0.135 gob_jaw              28.23    0.00    0.00
+rot 0.135 gob_shin.L           34.00    0.00    0.00
+rot 0.135 gob_shin.R           14.00    0.00    0.00
+rot 0.135 gob_thigh.L         -30.82    0.00    6.00
+rot 0.135 gob_thigh.R          13.12    0.00   -6.00
+rot 0.135 gob_upperarm.L      -82.79    1.47    0.00
+rot 0.135 gob_upperarm.R       28.53    0.00  -10.00
+rot 0.180 gob_chest            -0.91   10.73    0.00
+rot 0.180 gob_foot.L           -6.02    0.00    0.00
+rot 0.180 gob_foot.R          -19.08    0.00    0.00
+rot 0.180 gob_forearm.L       -13.82    0.00    0.00
+rot 0.180 gob_hand.L          -21.91    0.00    0.00
+rot 0.180 gob_head             -6.00  -11.67    0.00
+key 0.180 gob_hips             0.0000   0.4800  -0.0400      0.00    7.20    0.00
+rot 0.180 gob_jaw              21.71    0.00    0.00
+rot 0.180 gob_shin.L           34.00    0.00    0.00
+rot 0.180 gob_shin.R           14.00    0.00    0.00
+rot 0.180 gob_thigh.L         -26.47    0.00    6.00
+rot 0.180 gob_thigh.R           9.85    0.00   -6.00
+rot 0.180 gob_upperarm.L      -74.64    6.91    0.00
+rot 0.180 gob_upperarm.R       23.09    0.00  -10.00
+rot 0.225 gob_chest            -4.00   20.00    0.00
+rot 0.225 gob_foot.L           -8.00    0.00    0.00
+rot 0.225 gob_foot.R          -17.60    0.00    0.00
+rot 0.225 gob_forearm.L       -20.00    0.00    0.00
+rot 0.225 gob_hand.L          -25.00    0.00    0.00
+rot 0.225 gob_head             -6.00  -16.00    0.00
+key 0.225 gob_hips             0.0000   0.4800  -0.0400      0.00   14.00    0.00
+rot 0.225 gob_jaw              18.00    0.00    0.00
+rot 0.225 gob_shin.L           34.00    0.00    0.00
+rot 0.225 gob_shin.R           14.00    0.00    0.00
+rot 0.225 gob_thigh.L         -24.00    0.00    6.00
+rot 0.225 gob_thigh.R           8.00    0.00   -6.00
+rot 0.225 gob_upperarm.L      -65.00   10.00    0.00
+rot 0.225 gob_upperarm.R       20.00    0.00  -10.00
+rot 0.270 gob_chest            -4.00   20.00    0.00
+rot 0.270 gob_foot.L           -8.00    0.00    0.00
+rot 0.270 gob_foot.R          -17.60    0.00    0.00
+rot 0.270 gob_forearm.L       -20.00    0.00    0.00
+rot 0.270 gob_hand.L          -25.00    0.00    0.00
+rot 0.270 gob_head             -6.00  -16.00    0.00
+key 0.270 gob_hips             0.0000   0.4800  -0.0400      0.00   14.00    0.00
+rot 0.270 gob_jaw              18.00    0.00    0.00
+rot 0.270 gob_shin.L           34.00    0.00    0.00
+rot 0.270 gob_shin.R           14.00    0.00    0.00
+rot 0.270 gob_thigh.L         -24.00    0.00    6.00
+rot 0.270 gob_thigh.R           8.00    0.00   -6.00
+rot 0.270 gob_upperarm.L      -56.67   10.00    0.00
+rot 0.270 gob_upperarm.R       20.00    0.00  -10.00
+rot 0.315 gob_chest            -4.00   20.00    0.00
+rot 0.315 gob_foot.L           -8.00    0.00    0.00
+rot 0.315 gob_foot.R          -17.60    0.00    0.00
+rot 0.315 gob_forearm.L       -20.00    0.00    0.00
+rot 0.315 gob_hand.L          -25.00    0.00    0.00
+rot 0.315 gob_head             -6.00  -16.00    0.00
+key 0.315 gob_hips             0.0000   0.4800  -0.0400      0.00   14.00    0.00
+rot 0.315 gob_jaw              18.00    0.00    0.00
+rot 0.315 gob_shin.L           34.00    0.00    0.00
+rot 0.315 gob_shin.R           14.00    0.00    0.00
+rot 0.315 gob_thigh.L         -24.00    0.00    6.00
+rot 0.315 gob_thigh.R           8.00    0.00   -6.00
+rot 0.315 gob_upperarm.L      -48.33   10.00    0.00
+rot 0.315 gob_upperarm.R       20.00    0.00  -10.00
+rot 0.360 gob_chest            -4.00   20.00    0.00
+rot 0.360 gob_foot.L           -8.00    0.00    0.00
+rot 0.360 gob_foot.R          -17.60    0.00    0.00
+rot 0.360 gob_forearm.L       -20.00    0.00    0.00
+rot 0.360 gob_hand.L          -25.00    0.00    0.00
+rot 0.360 gob_head             -6.00  -16.00    0.00
+key 0.360 gob_hips             0.0000   0.4800  -0.0400      0.00   14.00    0.00
+rot 0.360 gob_jaw              18.00    0.00    0.00
+rot 0.360 gob_shin.L           34.00    0.00    0.00
+rot 0.360 gob_shin.R           14.00    0.00    0.00
+rot 0.360 gob_thigh.L         -24.00    0.00    6.00
+rot 0.360 gob_thigh.R           8.00    0.00   -6.00
+rot 0.360 gob_upperarm.L      -40.00   10.00    0.00
+rot 0.360 gob_upperarm.R       20.00    0.00  -10.00

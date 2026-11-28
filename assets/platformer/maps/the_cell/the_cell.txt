@@ -1,0 +1,4 @@
+# The Cell's look: one static model (tools/parts_to_grim.py with
+# tools/the_cell_parts.txt makes the mesh and bones.txt).
+mesh the_cell.mesh
+include bones.txt

@@ -1,0 +1,39 @@
+# Horde mode: the rounds fought in the training area (the_cell.txt), started
+# at the altar in the middle. Save and the running game picks it up (it
+# applies from the next horde started).
+#
+# After every `checkpoint` rounds the game stops and Grim chooses: keep going
+# (A / Space) or end the horde (B / Shift). After round `rounds` it is won.
+# Falling ends it. Souls collected are kept either way.
+
+rounds          100
+checkpoint      10     # a choice after rounds 10, 20, ... 90
+first_break     3      # seconds before round 1
+break           4      # seconds between rounds
+spawn_gap       0.35   # seconds between enemies coming in
+max_alive       14     # most horde enemies on the floor at once; the rest wait their turn
+spawn_distance  12     # spawn points nearer Grim than this are not used
+health_up       0.03   # each round after the first: enemies have 3% more health (round 100: about 4x)
+damage_up       0.01   # ... and hit 1% harder (round 100: about 2x)
+boss_health     3      # a boss has three times its kind's health (on top of the rounds')
+
+# Who comes in. How many of a kind come in a round is
+#   COUNT + PER_ROUND x (rounds since FROM), rounded down.
+# A boss comes only on checkpoint rounds (10, 20, ...), and PER_ROUND counts
+# checkpoint rounds instead. The boss is the red Soul Bear (it also comes in
+# as an ordinary enemy from round 22), with boss_health times the health.
+#
+#        kind          from  count  per_round  souls
+enemy   soul_bat         1    3      0.30       1
+enemy   soul_hound       3    1      0.15       1
+enemy   soul_bat_red     5    1      0.08       1
+enemy   soul_hound_red   7    1      0.08       1
+enemy   soul_goblin      6    1      0.10       2
+enemy   soul_goblin_red  9    1      0.06       2
+enemy   soul_cat        10    1      0.06       2
+enemy   soul_hobgoblin  12    1      0.05       4
+enemy   soul_cat_red    14    1      0.04       2
+enemy   soul_bear       18    1      0.04       5
+enemy   soul_bear_red   22    1      0.03       5
+enemy   soul_hobgoblin_red 16 1      0.04       4
+boss    soul_bear_red   10    1      0.34       8

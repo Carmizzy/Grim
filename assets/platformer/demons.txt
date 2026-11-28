@@ -1,0 +1,95 @@
+# Kinds of demon. Save a change and the running game picks it up.
+# Levels place them by name: demon <type> x y z [souls]
+#
+# After the colours, optional name=value settings:
+#   model=FILE        its own model. Every kind in the game has one; a new kind
+#                     without one is drawn as the stand-in (demon.txt),
+#                     recoloured with the colours above, until its model arrives
+#   attack=swoop      flies round Grim at head height, rears back as a warning,
+#                     then lunges to bite: only the bite hurts. Without it the
+#                     demon hurts Grim by touching him.
+#   windup= lunge_speed= lunge_time= range= hover= recover= bite=
+#                     the swoop's timing (seconds), speed (metres per second),
+#                     distances (metres) and how close the bite must come
+#   hop=              how high a ground kind leaves the floor as it lunges
+#   sense=            how far off it notices Grim (others: demon_aggro_range in
+#                     tuning.txt); it also hears a fight near it
+#   behind=1          once it has found him it sneaks round, wide and out of
+#                     sight, to get behind him, and only strikes from there
+#   sneak=            how much harder a hit on his back is
+#   slash_range=      nearer than this it slashes with a forepaw instead (left
+#                     and right in turn): slash_windup=, slash_time=,
+#                     slash_damage=; its lunge is then a charge
+#   charge_shots=     fireballs from its back sockets partway into the charge
+#                     (charge_shot_at= seconds in), aimed charge_shot_spread=
+#                     metres to each side of Grim, charge_shot_damage= each
+#   breath=           its shot is a breath of fire this many seconds long
+#                     (breath_range= metres, breath_cone= degrees either side)
+#   ground=1 middle=  runs on the ground (walls stop it, it pounces, it gallops),
+#                     its model standing on its feet; middle is the height of
+#                     its middle in the model's units. Flyers and ground kinds
+#                     do not crowd each other, so it can run under bats.
+#   attack=ranged     shoots from the back. Every ranged kind follows the same
+#                     rules: it hangs back (keep= metres, and always behind the
+#                     melee enemies), spreads out from other shooters, warns
+#                     before each shot (aim= seconds), fires straight at where
+#                     Grim is (so moving or rolling dodges it), only a couple
+#                     aim at once (max_ranged_attackers in tuning.txt), and a
+#                     hit breaks off its aim. Its damage column is per shot.
+#   keep= aim= shot_speed= shot_life= shot_radius= shot_cooldown= shot_size=
+#   projectile=FILE   the shot: distance, timing, speed, how long it lasts,
+#                     its size for hitting and for drawing, and its model
+#   spit_at=          how far into its spit the shot leaves (seconds; 0: at
+#                     once). Its fireball grows in its mouth while it aims.
+#   melee_range=      a ranged kind that fights up close: nearer than this it
+#                     bites like attack=swoop (windup= lunge_*= range= bite=
+#                     recover=), back to shooting 3 m further out
+#
+#      name      health damage speed size   body colour    wing colour    eye colour
+#                (damage it takes) (Grim's health per bite or touch)
+# The Soul Bat: the weakest. 2 health: two light hits or one heavy kill it.
+type   soul_bat  2      8      3.2   0.8    36 25 44       220 15 34      254 136 15     model=enemies/soul_bat/soul_bat.txt attack=swoop windup=0.45 lunge_speed=9 lunge_time=0.35 range=3 hover=0.7 recover=0.8 bite=0.45
+# The red Soul Bat: the fireball variant. Hangs back and spits fireballs
+# (one every 5 s), and bites like a Soul Bat if Grim gets close.
+type   soul_bat_red  2  10     2.6   0.8    157 21 31      246 21 3       254 136 15     model=enemies/soul_bat_red/soul_bat_red.txt attack=ranged keep=8 hover=1.4 aim=0.6 shot_speed=11 shot_life=2.5 shot_radius=0.3 shot_cooldown=5 spit_at=0.08 melee_range=3.5 windup=0.4 lunge_speed=8 lunge_time=0.35 range=2.4 bite=0.45 recover=0.9 shot_size=2.5 projectile=enemies/fireball/fireball.txt
+# The Soul Hound: on the ground, the same attack as the Soul Bat (circle,
+# flank, crouch, pounce and bite), but harder hitting. 3 health: three light
+# hits or two heavy ones kill it. It runs under bats.
+type   soul_hound  3    14     4.2   0.7    50 12 61       254 72 3       254 159 9      model=enemies/soul_hound/soul_hound.txt attack=swoop ground=1 middle=0.8 windup=0.5 lunge_speed=10 lunge_time=0.35 range=3.2 recover=0.9 bite=0.55
+# The red Soul Hound: the ranged Soul Hound. On the ground, it follows the
+# rules every ranged enemy follows (hangs back behind the melee ones, backs
+# off, spreads out, warns before each shot, spits fireballs straight at
+# Grim). Its fireballs hit as hard as its brother's bite. 3 health, like the
+# Soul Hound.
+type   soul_hound_red  3  14   3.6   0.7    40 10 30       240 40 20      255 150 40     model=enemies/soul_hound_red/soul_hound_red.txt attack=ranged ground=1 middle=0.8 keep=9 aim=0.7 shot_speed=12 shot_life=2.5 shot_radius=0.32 shot_cooldown=2.6 shot_size=2.6 recover=0.6 projectile=enemies/hound_fireball/hound_fireball.txt
+# The Soul Goblin and the Soul Hobgoblin (a bigger goblin, moving the same
+# way): ground melee, with the Soul Bat's pack rules (flank, take turns). The
+# warning is the claw drawn back; then it springs and slashes. 15 and 30
+# health, 5 and 10 per hit (owner's numbers).
+type   soul_goblin     15   5    4.0   1.0    88 40 120      200 30 60      255 170 40     model=enemies/soul_goblin/soul_goblin.txt attack=swoop ground=1 middle=0.55 hop=0.25 windup=0.4 lunge_speed=7 lunge_time=0.3 range=2.2 recover=0.8 bite=0.6
+type   soul_hobgoblin  30  10   3.0   0.85   130 20 50      220 40 40      255 170 40     model=enemies/soul_hobgoblin/soul_hobgoblin.txt attack=swoop ground=1 middle=1.0 hop=0.15 windup=0.6 lunge_speed=6 lunge_time=0.4 range=2.8 recover=1.1 bite=0.9
+# The red Soul Goblin and red Soul Hobgoblin: the goblins' fire-throwing
+# variants. On the ground, they follow the rules every ranged enemy follows
+# (hang back behind the melee ones, back off, spread out, warn, throw
+# straight at Grim). The warning is the left palm raised at Grim, then the
+# fireball leaves it. Health and damage per fireball as the goblins'.
+type   soul_goblin_red     15   5    3.6   1.0    170 30 40      230 60 30      255 180 50     model=enemies/soul_goblin_red/soul_goblin_red.txt attack=ranged ground=1 middle=0.55 keep=8 aim=0.55 shot_speed=12 shot_life=2.5 shot_radius=0.3 shot_cooldown=2.4 shot_size=2.6 recover=0.6 projectile=enemies/hound_fireball/hound_fireball.txt
+type   soul_hobgoblin_red  30  10    2.8   0.85   190 45 25      240 80 20      255 190 60     model=enemies/soul_hobgoblin_red/soul_hobgoblin_red.txt attack=ranged ground=1 middle=1.0 keep=10 aim=0.8 shot_speed=10 shot_life=3 shot_radius=0.5 shot_cooldown=3.0 shot_size=0.8 recover=0.8 projectile=enemies/hob_fireball/hob_fireball.txt
+# The Soul Cat: a stalker. It notices Grim from twice as far as the others
+# (and hears a fight near it); then it sneaks round, wide and out of his
+# sight, to get behind him, and pounces on his back: a sneak attack does
+# half as much again. If he turns to face it, it circles round again.
+type   soul_cat        8    8    5.2   0.95   70 30 100      190 40 60      255 170 40     model=enemies/soul_cat/soul_cat.txt attack=swoop ground=1 middle=0.7 hop=0.6 sense=18 behind=1 sneak=1.5 windup=0.35 lunge_speed=11 lunge_time=0.4 range=3.4 recover=0.9 bite=0.55
+# The red Soul Cat: sneaks behind Grim the same way, then breathes fire on
+# his back (the warning: it draws breath). The breath reaches 5 m; he can
+# step out of it.
+type   soul_cat_red    8    6    4.8   0.95   180 30 40      240 70 20      255 190 60     model=enemies/soul_cat_red/soul_cat_red.txt attack=ranged ground=1 middle=0.7 sense=18 behind=1 keep=4 aim=0.5 breath=0.9 breath_range=5 breath_cone=20 shot_cooldown=3.0 recover=0.6 projectile=enemies/cat_breath/cat_breath.txt
+# The Soul Bear: a heavy brawler. It circles Grim at a distance, rears and
+# roars (the warning), then charges him in a straight line and bites; up
+# close it slashes with its forepaws instead, left and right in turn (it
+# raises the paw first: the warning).
+type   soul_bear       20   12   3.2   1.15   90 35 110      200 50 50      255 170 40     model=enemies/soul_bear/soul_bear.txt attack=swoop ground=1 middle=0.85 hop=0.05 windup=0.6 lunge_speed=9 lunge_time=0.9 range=6.5 recover=1.2 bite=0.6 slash_range=2.6 slash_damage=9 slash_windup=0.45 slash_time=0.3
+# The red Soul Bear: the same, and exactly two fireballs leave its back as it
+# charges, aimed to either side of Grim, so stepping out of the charge's
+# way is no escape.
+type   soul_bear_red   20   12   3.2   1.15   190 40 30      240 80 20      255 190 60     model=enemies/soul_bear_red/soul_bear_red.txt attack=swoop ground=1 middle=0.85 hop=0.05 windup=0.6 lunge_speed=9 lunge_time=0.9 range=6.5 recover=1.2 bite=0.6 slash_range=2.6 slash_damage=9 slash_windup=0.45 slash_time=0.3 charge_shots=2 charge_shot_at=0.33 charge_shot_spread=1.3 charge_shot_damage=8 shot_speed=13 shot_life=2.0 shot_radius=0.32 shot_size=2.2 projectile=enemies/hound_fireball/hound_fireball.txt

@@ -1,0 +1,62 @@
+# Which of Hara's pieces ride on which bone, for tools/parts_to_grim.py.
+# Hara.blend has no armature: every piece is its own object under
+# Hara_Model_Root, so the bones are made here. Pivots are where each bone
+# turns. Re-run after changing this file or the .blend:
+#   python tools/parts_to_grim.py Hara.blend tools/hara_parts.txt \
+#       assets/platformer/hara/hara.mesh assets/platformer/hara/bones.txt
+
+origin Socket_Perch_Anchor     # where she sits on Grim's shoulder
+scale  1.0
+prefix hara_
+glow   ember fire gold catchlight
+skip   Hara_NameMark_HARA STUDIO_*
+
+#    name           parent        pivot                    pieces
+bone body           -             Socket_Perch_Anchor      Thorax_* RibCage_* FireCore_*
+bone pelvis         body          Pelvis_Bone              Pelvis_Bone
+bone neck_1         body          Neck_Vertebra_01         Neck_*_01
+bone neck_2         neck_1        Neck_Vertebra_02         Neck_*_02
+bone neck_3         neck_2        Neck_Vertebra_03         Neck_*_03
+bone neck_4         neck_3        Neck_Vertebra_04         Neck_*_04
+bone neck_5         neck_4        Neck_Vertebra_05         Neck_*_05
+bone head           neck_5        0,-0.165,0.09            Head_Skull Head_*.? Head_RoundedCheekFrill* Eye_*
+bone jaw            head          0,-0.15,0.075            Head_LowerJaw Mouth_*
+bone tail_1         pelvis        Tail_Vertebra_01         Tail_*_01
+bone tail_2         tail_1        Tail_Vertebra_02         Tail_*_02
+bone tail_3         tail_2        Tail_Vertebra_03         Tail_*_03
+bone tail_4         tail_3        Tail_Vertebra_04         Tail_*_04
+bone tail_5         tail_4        Tail_Vertebra_05         Tail_*_05
+bone tail_6         tail_5        Tail_Vertebra_06         Tail_*_06
+bone tail_7         tail_6        Tail_Vertebra_07         Tail_*_07
+bone tail_8         tail_7        Tail_Vertebra_08         Tail_*_08
+bone tail_9         tail_8        Tail_Vertebra_09         Tail_*_09
+bone tail_10        tail_9        Tail_Vertebra_10         Tail_*_10
+bone tail_11        tail_10       Tail_Vertebra_11         Tail_*_11
+bone tail_12        tail_11       Tail_Vertebra_12         Tail_*_12
+bone tail_13        tail_12       Tail_Vertebra_13         Tail_*_13
+bone tail_14        tail_13       Tail_Vertebra_14         Tail_*_14
+bone tail_15        tail_14       Tail_Vertebra_15         Tail_*_15
+bone tail_16        tail_15       Tail_Vertebra_16         Tail_*_16
+bone tail_17        tail_16       Tail_Vertebra_17         Tail_*_17
+bone tail_18        tail_17       Tail_Vertebra_18         Tail_*_18
+bone tail_19        tail_18       Tail_Vertebra_19         Tail_*_19
+bone tail_20        tail_19       Tail_Vertebra_20         Tail_*_20
+bone tail_21        tail_20       Tail_Vertebra_21         Tail_*_21
+bone tail_22        tail_21       Tail_Vertebra_22         Tail_*_22
+bone tail_23        tail_22       Tail_Vertebra_23         Tail_*_23
+bone tail_24        tail_23       Tail_Vertebra_24         Tail_*_24 Tail_CrimsonTuft_*
+bone front_upper.L     body          Leg_frontUpperJoint.L      Leg_frontUpperJoint.L Leg_frontUpper.L
+bone front_lower.L     front_upper.L Leg_frontElbow.L           Leg_frontElbow.L Leg_frontLower.L
+bone front_paw.L       front_lower.L Paw_frontPalm.L            Paw_front*.L
+bone front_upper.R     body          Leg_frontUpperJoint.R      Leg_frontUpperJoint.R Leg_frontUpper.R
+bone front_lower.R     front_upper.R Leg_frontElbow.R           Leg_frontElbow.R Leg_frontLower.R
+bone front_paw.R       front_lower.R Paw_frontPalm.R            Paw_front*.R
+bone hind_upper.L     pelvis        Leg_hindUpperJoint.L      Leg_hindUpperJoint.L Leg_hindUpper.L
+bone hind_lower.L     hind_upper.L  Leg_hindElbow.L           Leg_hindElbow.L Leg_hindLower.L
+bone hind_paw.L       hind_lower.L  Paw_hindPalm.L            Paw_hind*.L
+bone hind_upper.R     pelvis        Leg_hindUpperJoint.R      Leg_hindUpperJoint.R Leg_hindUpper.R
+bone hind_lower.R     hind_upper.R  Leg_hindElbow.R           Leg_hindElbow.R Leg_hindLower.R
+bone hind_paw.R       hind_lower.R  Paw_hindPalm.R            Paw_hind*.R
+
+# Where fireballs leave her mouth.
+socket muzzle  head  Socket_Fireball_Muzzle

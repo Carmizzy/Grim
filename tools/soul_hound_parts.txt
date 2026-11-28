@@ -1,0 +1,77 @@
+# Which of the Soul Hound's pieces ride on which bone, for tools/parts_to_grim.py.
+# Soul_Hound.blend has no armature (every piece is its own object), so the
+# bones are made here. Its origin is between its feet, on the ground.
+# 31 bones: hips (body), chest, neck, head, brows, jaw, tongue, a tail in three;
+# each leg upper / lower / wrist or hock / paw / toes.
+# Re-run after changing this file or the .blend:
+#   python tools/parts_to_grim.py Soul_Hound.blend tools/soul_hound_parts.txt \
+#       assets/platformer/enemies/soul_hound/soul_hound.mesh assets/platformer/enemies/soul_hound/bones.txt
+
+origin SoulHound_Model_Root
+scale  1.0
+prefix hound_
+glow   fissure eyes          # the molten fissures and its soul eyes
+skip   Studio_Floor
+
+# Pivots are x,y,z in Blender coordinates (x to its left, -y forward, z up).
+#    name             parent           pivot                pieces (first bone that matches wins)
+bone body             -                0,0,0.85             -
+bone chest            body             0,-0.12,0.86         -
+bone neck             chest            0,-0.4,0.92          -
+bone head             neck             Head_Assembly        Head_SkullAndUpperJaw Head_BoneBrowHorn.? Head_CheekFlare.? Head_CrescentHorn.? Head_NasalCavity Head_PlumForeheadCrest Eye_* Tooth_Upper*
+bone brow.L           head             Head_AngryBrow.L     Head_AngryBrow.L
+bone brow.R           head             Head_AngryBrow.R     Head_AngryBrow.R
+bone jaw              head             0,-0.6,0.95          Head_LowerJaw Mouth_CurvedLowerLining Mouth_DeepGullet Tooth_Lower*
+bone tongue           jaw              0,-0.68,0.84         Mouth_Tongue
+bone tail             body             0,0.6,0.72           -
+bone tail2            tail             0,0.9,0.76           -
+bone tail3            tail2            0,1.15,1.12          -
+bone fore_upper.L     chest            0.25,-0.3,0.95      Foreleg_Upper.L Lava_Shoulder_*.L_*
+bone fore_lower.L     fore_upper.L     0.31,-0.4,0.5       -
+bone fore_wrist.L     fore_lower.L     0.3,-0.47,0.2       -
+bone fore_paw.L       fore_wrist.L     0.3,-0.47,0.08      -
+bone fore_toes.L      fore_paw.L       0.3,-0.57,0.05      Forepaw_Claw?.L
+bone hind_upper.L     body             0.22,0.38,0.8       Hindleg_Thigh.L Lava_Haunch_*.L_*
+bone hind_lower.L     hind_upper.L     0.26,0.45,0.42      -
+bone hind_hock.L      hind_lower.L     0.27,0.57,0.27      -
+bone hind_paw.L       hind_hock.L      0.27,0.48,0.07      -
+bone hind_toes.L      hind_paw.L       0.27,0.38,0.05      Hindpaw_Claw?.L
+bone fore_upper.R     chest            -0.25,-0.3,0.95      Foreleg_Upper.R Lava_Shoulder_*.R_*
+bone fore_lower.R     fore_upper.R     -0.31,-0.4,0.5       -
+bone fore_wrist.R     fore_lower.R     -0.3,-0.47,0.2       -
+bone fore_paw.R       fore_wrist.R     -0.3,-0.47,0.08      -
+bone fore_toes.R      fore_paw.R       -0.3,-0.57,0.05      Forepaw_Claw?.R
+bone hind_upper.R     body             -0.22,0.38,0.8       Hindleg_Thigh.R Lava_Haunch_*.R_*
+bone hind_lower.R     hind_upper.R     -0.26,0.45,0.42      -
+bone hind_hock.R      hind_lower.R     -0.27,0.57,0.27      -
+bone hind_paw.R       hind_hock.R      -0.27,0.48,0.07      -
+bone hind_toes.R      hind_paw.R       -0.27,0.38,0.05      Hindpaw_Claw?.R
+
+# The one-piece meshes, cut into sections that bend (with a little overlap at
+# each cut, so the joint overlaps rather than cracks when it bends).
+#     name   overlap  bone  plane point / normal (Blender)  bone ...
+split torso  0.03   body   0,-0.05,0.85 0,-1,0   chest   0,-0.42,0.9 0,-0.8,0.6   neck
+split tail   0.03   tail   0,0.85,0.8 0,0.87,0.5   tail2   0,1.1,1.15 0,-0.7,0.7   tail3
+cut   torso  Body_TorsoAndNeck Lava_Flank_*
+place torso  Spine_Dorsal*
+cut   tail   Tail_CurledBody Lava_Tail_*
+place tail   Tail_BoneSpike*
+split fore.L  0.05   fore_lower.L 0.3,-0.47,0.2 0,0,-1 fore_wrist.L
+split fpaw.L  0.015  fore_paw.L   0.3,-0.57,0.05 0,-1,0 fore_toes.L
+split hind.L  0.05   hind_lower.L 0.27,0.57,0.27 0,0,-1 hind_hock.L
+split hpaw.L  0.015  hind_paw.L   0.27,0.38,0.05 0,-1,0 hind_toes.L
+cut   fore.L  Foreleg_Lower.L Lava_Forearm_*.L_*
+cut   fpaw.L  Forepaw_PadAndToes.L
+cut   hind.L  Hindleg_HockAndShin.L Lava_Hock_*.L_*
+cut   hpaw.L  Hindpaw_PadAndToes.L
+split fore.R  0.05   fore_lower.R -0.3,-0.47,0.2 0,0,-1 fore_wrist.R
+split fpaw.R  0.015  fore_paw.R   -0.3,-0.57,0.05 0,-1,0 fore_toes.R
+split hind.R  0.05   hind_lower.R -0.27,0.57,0.27 0,0,-1 hind_hock.R
+split hpaw.R  0.015  hind_paw.R   -0.27,0.38,0.05 0,-1,0 hind_toes.R
+cut   fore.R  Foreleg_Lower.R Lava_Forearm_*.R_*
+cut   fpaw.R  Forepaw_PadAndToes.R
+cut   hind.R  Hindleg_HockAndShin.R Lava_Hock_*.R_*
+cut   hpaw.R  Hindpaw_PadAndToes.R
+
+# The front of its mouth: what hurts Grim.
+socket bite   jaw   0,-0.98,0.85

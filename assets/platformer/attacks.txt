@@ -1,0 +1,42 @@
+# Grim's attacks and combos. Save a change and the running game picks it up.
+#
+#   attack <name> <animation> <time> <hit_from> <hit_to> <next_from> <damage> <reach> <arc> <lunge> <launch>
+#      time        seconds the attack lasts (its animation stretches to fit)
+#      hit_from    part of the attack (0 = start, 1 = end) when the blade can start hitting
+#      hit_to      ...and when it stops
+#      next_from   from this point a remembered press starts the next attack of the combo
+#      damage      hits taken off a demon
+#      reach       metres from Grim
+#      arc         degrees either side of straight ahead the blade covers (180 = all round)
+#      lunge       metres per second Grim steps forward at the start
+#      launch      upward speed given to demons that survive the hit (0 = none)
+#
+#   start <light|heavy> <attack>            what a press does when no combo is going
+#   combo <attack> <light|heavy> <attack>   what a press during (or just after) an attack does next
+#   combo_window <seconds>                  how long after an attack ends a press still continues the combo
+
+#      name         animation       time  hit_from hit_to next_from damage reach arc lunge launch
+attack light_1      light_1         0.36  0.28     0.62   0.55      1      2.5   75  2.5   0
+attack light_2      light_2         0.36  0.28     0.62   0.55      1      2.5   75  2.5   0
+attack light_3      light_3         0.56  0.22     0.78   0.90      1      2.6   180 3.0   0
+attack light_heavy  light_heavy     0.56  0.32     0.62   0.90      2      2.5   70  3.5   9
+attack heavy_1      heavy_1         0.60  0.40     0.72   0.72      2      2.7   80  2.0   0
+attack heavy_2      heavy_2         0.66  0.52     0.70   0.90      3      2.7   45  4.0   0
+
+# Light, light, light: forehand sweep, backhand sweep, spinning sweep.
+start light  light_1
+combo light_1 light light_2
+combo light_2 light light_3
+
+# Light, light, heavy: two sweeps, then a rising launcher.
+combo light_2 heavy light_heavy
+
+# Heavy, heavy: the great descending arc, then up and over into a chop.
+start heavy  heavy_1
+combo heavy_1 heavy heavy_2
+
+# Switching partway: a heavy after the first light, or a light after the first heavy.
+combo light_1 heavy heavy_1
+combo heavy_1 light light_1
+
+combo_window 0.30

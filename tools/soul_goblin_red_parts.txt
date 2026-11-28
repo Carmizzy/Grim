@@ -1,0 +1,33 @@
+# The red Soul Goblin (Soul_Goblin_Red.blend): the Soul Goblin's pieces and
+# bones, and the palm its fireballs leave from (it casts from its raised left
+# hand). Its fireball (Fireball_*) is the one the red Soul Hound uses.
+#   python tools/parts_to_grim.py Soul_Goblin_Red.blend tools/soul_goblin_red_parts.txt assets/platformer/enemies/soul_goblin_red/soul_goblin_red.mesh assets/platformer/enemies/soul_goblin_red/bones.txt
+
+origin SoulGoblin_Model_Root
+scale  1.0
+prefix gob_
+glow   molten core fissure eyes    # its soul eyes and the molten fissures
+skip   Studio_Floor Fireball_*
+
+bone hips        -           0,0.04,0.52        Body_Pelvis Clothing_* Belt_*
+bone chest       hips        0,0.032,0.561      Body_TorsoAndNeck Body_NeckMane Body_ShoulderMane.? Lava_*
+bone head        chest       0,-0.065,0.963     Head_SkullAndUpperJaw Head_AngryBrow.? Head_CentralCrownHorn Head_CheekFlare.? Head_NasalCavity Head_PurpleForeheadCrest Head_SweptCrownHorn.? Ear_* Eye_* Mouth_DeepGullet Mouth_CurvedLining Tooth_Upper*
+bone jaw         head        0,-0.1,0.981       Head_LowerJaw Tooth_Lower* Mouth_Tongue
+bone upperarm.L  chest       0.131,0.006,0.813  Arm_Upper.L
+bone forearm.L   upperarm.L  0.306,0.013,0.725  Arm_Forearm.L Arm_ElbowSpur.L Wrap_*.L
+bone hand.L      forearm.L   0.393,-0.059,0.829 Hand_*.L Claw_*.L
+bone upperarm.R  chest       -0.132,0.006,0.807 Arm_Upper.R
+bone forearm.R   upperarm.R  -0.287,0.027,0.585 Arm_Forearm.R Arm_ElbowSpur.R Wrap_*.R
+bone hand.R      forearm.R   -0.356,-0.017,0.4  Hand_*.R Claw_*.R
+bone thigh.L     hips        0.115,0.054,0.481  Leg_Thigh.L
+bone shin.L      thigh.L     0.311,-0.009,0.394 Leg_Shin.L
+bone foot.L      shin.L      0.298,0.028,0.087  Foot_*.L
+bone thigh.R     hips        -0.112,0.047,0.483 Leg_Thigh.R
+bone shin.R      thigh.R     -0.266,0.002,0.245 Leg_Shin.R
+bone foot.R      shin.R      -0.281,0.021,0.09  Foot_*.R
+
+# Where its claws strike (the middle of its right hand's claws, the one it
+# leads with) and its left hand's.
+socket bite      hand.R      -0.45,-0.17,0.17
+socket claw_l    hand.L      0.56,-0.23,0.97
+socket muzzle    hand.L      Socket_Fireball_Palm.L

@@ -1,0 +1,72 @@
+# How the game feels. Change a number, save, and the running game picks it up.
+# Distances are metres, times are seconds.
+
+# Which level the game starts in (a file in this folder). deaths_bungalow.txt
+# is the main hub; its portal leads to the_cell.txt, the training arena (with
+# horde mode). level1.txt is the old graveyard, with its climb.
+level deaths_bungalow.txt
+
+# --- The reaper
+run_speed          9      # top running speed
+accel              60     # how fast he reaches top speed on the ground
+decel              50     # how fast he stops on the ground
+air_accel          30     # steering while in the air
+air_decel          8      # slowing in the air with no input
+gravity            38
+max_fall_speed     40
+jump_speed         15     # higher = higher jump (about 3 m at 15)
+double_jump_speed  13
+jump_cut           0.45   # let go of jump early and keep this much upward speed
+air_jumps          1      # 1 = double jump, 2 = triple jump, 0 = none
+coyote_time        0.10   # can still jump this long after running off a ledge
+jump_buffer        0.12   # a jump pressed this soon before landing still counts
+turn_speed         14
+
+# --- Grim's health and being hit
+grim_health           100
+hurt_invulnerable     0.9    # seconds he cannot be hurt again after a hit
+hurt_stun             0.3    # seconds he flinches and cannot act
+respawn_delay         2      # seconds after dying before he is back at the start
+demon_attack_cooldown 1.2    # seconds a demon waits between touches that hurt
+max_attackers         2      # Soul Bats (swooping enemies) that may wind up or lunge at once; the rest circle
+max_ranged_attackers  2      # ranged enemies (red Soul Bats) that may be aiming at once
+demon_spacing         1.3    # swooping enemies in a pack keep about this far apart (metres)
+hit_stop              0.07   # seconds the action freezes when Grim is hit
+hit_stop_deal         0.04   # ...and when he lands a hit (heavy hits freeze longer)
+
+# --- Dodge roll
+roll_speed            12.5   # metres per second
+roll_time             0.38   # seconds: ends as his feet land (the animation is fitted to it)
+roll_safe_from        0.05   # part of the roll (0 = start, 1 = end) when he cannot be hurt...
+roll_safe_to          0.85   # ...until here (his feet land at about 0.84)
+roll_cooldown         0.2    # seconds before the next roll
+
+# --- Hara, Grim's sidekick (her model and animations: hara/)
+hara_perch          0.28 0.44 -0.20   # where she sits: from Grim's torso joint, x (positive = his left) y up, z ahead
+hara_size           1.7      # her size on his shoulder
+hara_upright        0.5      # 0 = she leans fully with his torso, 1 = stays upright
+hara_hop_height     0.9      # how high she hops while he rolls
+fireball_speed      18       # metres per second
+fireball_damage     1
+fireball_cooldown   0.4      # seconds between fireballs; hold RT to keep firing
+fireball_delay      0.10     # seconds from the press to the fireball leaving her mouth
+fireball_life       1.2      # seconds before it fizzles out
+fireball_radius     0.25     # its size for hitting demons
+fireball_range      16       # demons nearer than this...
+fireball_aim_cone   75       # ...and within this many degrees of straight ahead are aimed at
+fireball_homing     5        # how hard it steers towards its demon
+
+# --- Scythe: see attacks.txt. Demon kinds: see demons.txt
+
+# --- The demons
+demon_aggro_range  9      # demons chase Grim inside this distance
+hunt_rush_range    14     # horde enemies further than this from Grim...
+hunt_rush          1.5    # ...hurry in: this much of their speed again, on top
+demon_touch_radius 1.1    # touching a demon knocks Grim back
+knockback          9      # sideways speed of that knock
+knockback_up       7      # upward speed of that knock
+
+# --- Souls
+soul_speed         14     # freed souls fly to Grim at up to this speed
+collect_radius     1.0
+kill_plane_y       -25    # fall below this and Grim returns to the start

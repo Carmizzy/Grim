@@ -1,0 +1,15 @@
+# The red Soul Hound's fireball, for tools/parts_to_grim.py. It is kept in
+# Soul_Hound_Red.blend under Fireball_Asset_Root (a hidden collection); its
+# front is Blender -Y, which the converter turns into the engine's +Z, so it
+# flies nose first along +Z. Re-run after changing it:
+#   python tools/parts_to_grim.py Soul_Hound_Red.blend tools/hound_fireball_parts.txt \
+#       assets/platformer/enemies/hound_fireball/hound_fireball.mesh assets/platformer/enemies/hound_fireball/bones.txt
+
+origin Fireball_Asset_Root
+scale  1.0
+prefix shot_
+glow   flame core             # all of it burns
+vertex_colors vertex
+skip   Body_* Eye_* Fore* Hind* Head_* Lava_* Mouth_* Spine_* Tail_* Tooth_* Studio_Floor
+
+bone fireball  -  Fireball_Asset_Root  Fireball_*

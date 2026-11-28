@@ -1,0 +1,12 @@
+# The red Soul Hobgoblin's fireball. Made by tools/soul_goblin_anims.py.
+# It flies nose first along +z; the game turns it to face where it goes.
+
+mesh hob_fireball.mesh
+include bones.txt
+
+# Turning about its line of flight.
+anim spin 0.5 loop
+rot 0.000 shot_fireball  0 0 0
+rot 0.167 shot_fireball  0 0 120
+rot 0.333 shot_fireball  0 0 240
+rot 0.500 shot_fireball  0 0 360

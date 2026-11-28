@@ -1,0 +1,4 @@
+# Death's Bungalow's look: one static model (tools/parts_to_grim.py with
+# tools/deaths_bungalow_parts.txt makes the mesh and bones.txt).
+mesh deaths_bungalow.mesh
+include bones.txt

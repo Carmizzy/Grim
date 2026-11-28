@@ -1,0 +1,47 @@
+# The Cell: a round arena, 72 m across, walls 8.7 m high under a vaulted roof
+# (the owner's map, the_cell.blend). The test level.
+#
+#   map        FILE                  what the level looks like (a model, drawn as made)
+#   collision  FILE                  what is solid (from tools/blend_collision.py)
+#   spawn  x y z  [facing]           where Grim starts (y is his middle), and which
+#                                    way he faces in degrees (0 = +z, 180 = -z)
+#   sky    r g b                     sky colour (also the colour far things fade to)
+#   box    x y z   sx sy sz   r g b  a solid block, as in level1.txt
+#   demon  type x y z  [souls]       a demon: its kind (see demons.txt), where
+#                                    it hovers, and how many souls it holds
+#   altar  x y z                     the horde altar, standing on the floor
+#                                    (use it to start horde mode; horde.txt)
+#   horde_spawn x y z                a point horde enemies come in at
+#   portal x y z radius LEVEL        walk into it to go to that level
+#   arrive FROM x y z [facing]       where Grim appears coming from FROM
+#                                    (otherwise at the spawn)
+#
+# y is up, metres. The floor is at 0. The arena's markers (from the .blend)
+# are listed in maps/the_cell/markers.txt: Grim starts on player_start
+# (0 0 19) facing the middle (the seal, training_center 0 0 0); the
+# enemy_00..07 markers ring the arena 33 m out, and the groups below are set
+# are where horde enemies come in.
+
+map       maps/the_cell/the_cell.txt
+collision maps/the_cell/collision.txt
+sky   26 22 38
+spawn 0 1 19 180
+
+# The entry gate (entry_gate, 0 0 35.7) leads back to Death's Bungalow; Grim
+# arrives from there on player_start (the spawn).
+portal 0 1 34.8 1.8 deaths_bungalow.txt
+
+# Horde mode: the altar on the seal in the middle (training_center), and the
+# enemies come in at the eight enemy markers round the arena.
+altar 0 0 0
+horde_spawn  33     0   0
+horde_spawn  23.33  0 -23.33
+horde_spawn   0     0 -33
+horde_spawn -23.33  0 -23.33
+horde_spawn -33     0   0
+horde_spawn -23.33  0  23.33
+horde_spawn   0     0  33
+horde_spawn  23.33  0  23.33
+
+# No enemies wait in the arena: it stays empty until Grim uses the altar, and
+# empty again when the horde ends. (A `demon` line here would place one.)

@@ -1,0 +1,16 @@
+# The red Soul Cat's fire breath, for tools/parts_to_grim.py: the flame jet
+# and its curling tongues, which start at FireBreath_Root (its base, at the
+# cat's mouth) and reach forward along Blender -Y, which the converter turns
+# into the engine's +Z. The game draws it from the cat's mouth, stretched to
+# the breath's reach.
+#   python tools/parts_to_grim.py Soul_Cat_Red.blend tools/cat_breath_parts.txt \
+#       assets/platformer/enemies/cat_breath/cat_breath.mesh assets/platformer/enemies/cat_breath/bones.txt
+
+origin FireBreath_Root
+scale  1.0
+prefix shot_
+glow   flame                       # all of it burns
+vertex_colors vertex               # its colours are painted on (white core to red tips)
+skip   Body_* Cuff_* Ear_* Eye_* Foreleg_* Forepaw_* Head_* Hindleg_* Hindpaw_* Lava_* Mouth_* Spine_* Studio_* Tail_* Tooth_*
+
+bone flame  -  FireBreath_Root  Flame_*

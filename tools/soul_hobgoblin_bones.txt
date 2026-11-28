@@ -1,0 +1,21 @@
+# The Soul Hobgoblin is a bigger Soul Goblin: its armature's bones folded
+# into the goblin's bone names, so the two share their animations
+# (tools/soul_goblin_anims.py), for tools/blend_to_grim.py --merge.
+#   python tools/blend_to_grim.py soul-hobgoblin.blend assets/platformer/enemies/soul_hobgoblin/soul_hobgoblin.mesh \
+#       assets/platformer/enemies/soul_hobgoblin/bones.txt --prefix hob_ --merge tools/soul_hobgoblin_bones.txt --overlap 0.2
+# TARGET      SOURCES (the first one's head is the pivot)
+hips          pelvis root
+chest         spine chest neck clavicle_L clavicle_R
+head          head
+upperarm.L    upperarm_L
+forearm.L     forearm_L
+hand.L        hand_L finger0_L finger1_L finger2_L finger3_L
+upperarm.R    upperarm_R
+forearm.R     forearm_R
+hand.R        hand_R finger0_R finger1_R finger2_R finger3_R
+thigh.L       thigh_L
+shin.L        shin_L
+foot.L        foot_L
+thigh.R       thigh_R
+shin.R        shin_R
+foot.R        foot_R

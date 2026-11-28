@@ -1,0 +1,15 @@
+# The red Soul Bat's fireball, for tools/parts_to_grim.py. It is kept in
+# Soul_Bat_Red.blend under Fireball_Asset_Root (a hidden collection); its
+# front is Blender -Y, which the converter turns into the engine's +Z, so it
+# flies nose first along +Z. Re-run after changing it:
+#   python tools/parts_to_grim.py Soul_Bat_Red.blend tools/fireball_parts.txt \
+#       assets/platformer/enemies/fireball/fireball.mesh assets/platformer/enemies/fireball/bones.txt
+
+origin Fireball_Asset_Root
+scale  1.0
+prefix shot_
+glow   flame core             # all of it burns
+vertex_colors vertex
+skip   Body_* Eye_* Foot_* Head_* Leg_* Mouth_* Tooth_* Wing_* Studio_Floor
+
+bone fireball  -  Fireball_Asset_Root  Fireball_*

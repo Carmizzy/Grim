@@ -1,0 +1,86 @@
+# Level 1: the graveyard.
+#
+#   spawn  x y z                     where Grim starts (y is his middle)
+#   sky    r g b                     sky colour
+#   box    x y z   sx sy sz   r g b  a solid block: centre, size, colour
+#   demon  type x y z  [souls]       a demon: its kind (see demons.txt), where
+#                                    it hovers, and how many souls it holds
+#
+# y is up. One unit is one metre. Grim is 1.8 tall, jumps about 3 high
+# and double-jumps about 5 high. He clears a gap of about 6 with a running jump.
+
+sky   62 52 104
+spawn 0 1.5 10
+
+# Ground
+box   0 -0.5 0     44 1 44     74 96 78
+
+# Tombstones on the ground
+box  -6 0.7 4      1.4 1.4 0.4   150 150 160
+box  -9 0.7 0      1.4 1.4 0.4   150 150 160
+box  -5 0.7 -5     1.4 1.4 0.4   150 150 160
+box   4 0.7 6      1.4 1.4 0.4   150 150 160
+
+# A crypt to jump on (single jump) and a tall pillar (double jump)
+box  -12 1.25 -8   5 2.5 4       118 110 128
+box  -15 2.25 6    2.5 4.5 2.5   118 110 128
+
+# The climb: stone steps, then floating slabs
+box   6 0.75 -4    4 1.5 4       132 122 112
+box  11 1.75 -4    3 3.5 3       132 122 112
+box  16 2.5 -8     4 1 4         104 98 140
+box  16 3.5 -15    4 1 4         104 98 140
+box   9 4.5 -18    3 1 3         104 98 140
+box   2 5.5 -18    3 1 3         104 98 140
+box  -6 6 -16      6 1 6         150 132 96
+
+# Demons on the ground: the weakest kind near the start, tougher ones further out
+demon soul_bat   0 1.2 0
+demon soul_bat  -7 1.2 2
+demon soul_bat_red   8 1.6 8      2
+demon soul_bat -10 1.2 -15
+demon soul_bat    14 1.3 4      3
+
+# Demons on the crypt and the pillar
+demon soul_bat_red  -12 4.1 -8    2
+demon soul_bat    -15 5.8 6     3
+
+# Demons up the climb
+demon soul_bat   6 2.7 -4
+demon soul_bat_red  11 5.1 -4     2
+demon soul_bat    16 5.3 -15    3
+demon soul_bat_red   2 7.6 -18    2
+demon soul_bear  -6 7.48 -16   5     # the big one at the top, on the platform (20 health)
+
+# Packs of Soul Bats, for fighting groups. Only a couple of a pack lunge at
+# once (max_attackers in tuning.txt); the rest circle and wait their turn.
+# A pack of four in the open past the first bat
+demon soul_bat  -2 1.7 -8
+demon soul_bat   0 1.9 -9.5
+demon soul_bat   2 1.7 -8
+demon soul_bat   0 1.5 -7
+# Three with a red Soul Bat on the right
+demon soul_bat   7 1.8 1
+demon soul_bat   9 1.6 0
+demon soul_bat   8 1.9 -0.5
+# A swarm of six at the back, below the climb
+demon soul_bat   1 1.8 -12
+demon soul_bat   3 1.9 -13
+demon soul_bat   5 1.8 -12
+demon soul_bat   2 1.5 -11
+demon soul_bat   4 1.5 -11
+demon soul_bat   3 1.95 -11.5
+
+# Red Soul Bats: they hang back behind the packs and spit fireballs
+demon soul_bat_red  -3 2.4 -13     # behind the pack of four
+demon soul_bat_red   3 2.4 -14
+demon soul_bat_red  11 2.4 -1      # with the three on the right
+demon soul_bat_red   0 2.6 -16     # behind the swarm
+demon soul_bat_red   6 2.6 -16
+
+# Soul Hounds: on the ground with the packs (they run under the bats)
+demon soul_hound  -1.5 0.56 -6      # with the pack of four
+demon soul_hound   1.5 0.56 -6.5
+demon soul_hound   2   0.56 -10     # with the swarm
+demon soul_hound   4   0.56 -10
+demon soul_hound   8.5 0.56 2.5     # with the three on the right

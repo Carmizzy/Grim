@@ -1,0 +1,12 @@
+# The red Soul Cat's fire breath. Made by tools/soul_hound_anims.py.
+# It pours from its base (the mouth) along +z; the game stretches it to the breath's reach.
+
+mesh cat_breath.mesh
+include bones.txt
+
+# Turning about its length, so the tongues of flame curl.
+anim spin 0.4 loop
+rot 0.000 shot_flame  0 0 0
+rot 0.133 shot_flame  0 0 120
+rot 0.267 shot_flame  0 0 240
+rot 0.400 shot_flame  0 0 360

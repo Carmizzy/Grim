@@ -1,0 +1,29 @@
+# Death's Bungalow: the main hub (the owner's map, deaths-bungalow.blend).
+# A tropical island at sunset with five areas: the rest bungalow, soul
+# restoration, the vendor, the memory wall and the portal dock. Only the
+# portal works so far: walking into it goes to The Cell (the training area,
+# with horde mode). The game starts here.
+#
+#   map     FILE                    what it looks like (a model, drawn as made)
+#   ground  FILE                    what is solid: a height map from
+#                                   tools/blend_heightfield.py (the island has no
+#                                   collision mesh)
+#   spawn   x y z [facing]          where Grim starts (y is his middle; facing in
+#                                   degrees, 0 = +z)
+#   sky     r g b                   sky colour (also the colour far things fade to)
+#   portal  x y z radius LEVEL      walk into it to go to that level
+#   arrive  FROM x y z [facing]     where Grim appears coming back from FROM
+#
+# y is up, metres. The island's markers are in maps/deaths_bungalow/markers.txt:
+# hub_arrival 0 0.7 0.5, rest_bungalow -2 1.25 -5, soul_restoration -17 0.74 -6,
+# vendor 15 1 -6, memory_wall -16 0.65 8, mission_portal 23 1.02 23.4.
+
+map     maps/deaths_bungalow/deaths_bungalow.txt
+ground  maps/deaths_bungalow/ground.hf
+sky     255 176 128
+spawn   2 1.7 0.5 180                     # by hub_arrival (2 m aside, so the soul fire is not between him and the camera), facing the bungalow
+
+# The portal at the end of the dock ("THE OTHER SIDE"): its ring stands
+# across the platform at z 22.
+portal  23 1.2 22.1 1.7 the_cell.txt
+arrive  the_cell.txt  21.5 1.9 19.3 229   # back from The Cell: in front of it, facing the island

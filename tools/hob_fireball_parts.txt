@@ -1,0 +1,17 @@
+# The red Soul Hobgoblin's fireball, for tools/parts_to_grim.py. It is kept
+# in red-soul-hobgoblin.blend at the moment it leaves the hand (around
+# Fireball_Projectile); its tail trails towards Blender +Y, so it flies along
+# Blender -Y, which the converter turns into the engine's +Z: nose first.
+#   python tools/parts_to_grim.py red-soul-hobgoblin.blend tools/hob_fireball_parts.txt \
+#       assets/platformer/enemies/hob_fireball/hob_fireball.mesh assets/platformer/enemies/hob_fireball/bones.txt
+
+origin Fireball_Projectile
+scale  1.0
+prefix shot_
+glow   flame fire                 # all of it burns
+skip   Back_Spines* Belt* Body* Bone_Clasp* Bone_Mask* Cheek_Horns* Chest_Fissures* Crimson_Mane* Ears*
+skip   Elbow_Spur_* Eye_* Foot_Claws_* Forearm_Wraps_* Hand_Claws_* Hand_Fissures_* Head_Horns* Heel_Spurs_*
+skip   Hip_Leather* Leg_Fissures_* Nose_Mouth* Rib_Fissures* Shoulder_Fissures* Soul_Eyes* Studio_ground*
+skip   Tattered_Loincloth* Teeth*
+
+bone fireball  -  Fireball_Projectile  Fireball_*

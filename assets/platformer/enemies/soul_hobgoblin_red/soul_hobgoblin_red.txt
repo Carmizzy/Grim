@@ -1,0 +1,701 @@
+# The red Soul Hobgoblin (throws fireballs): rig and animations.
+# Made by tools/soul_goblin_anims.py; re-running it overwrites this file.
+
+mesh soul_hobgoblin_red.mesh
+include bones.txt
+
+# Where its right claws strike (from the .blend).
+bone hob_bite -0.0800 -0.6700 0.3400 parent hob_hand.R
+
+# Where its fireballs leave its left hand (Fireball_Socket in the .blend).
+bone hob_muzzle 0 0 0 parent hob_Fireball_Socket
+
+# Standing, waiting its turn.
+anim idle 2.000 loop
+rot 0.000 hob_chest             5.44    0.00    0.00
+rot 0.000 hob_foot.L           -3.20    0.00    0.00
+rot 0.000 hob_foot.R           -3.20    0.00    0.00
+rot 0.000 hob_forearm.L         0.00    0.00    0.00
+rot 0.000 hob_hand.L            0.00    0.00    3.89
+rot 0.000 hob_head             -2.52   -5.65    0.00
+key 0.000 hob_hips             0.0000   0.9772  -0.1200      0.00    0.00    0.00
+rot 0.000 hob_shin.L           10.00    0.00    0.00
+rot 0.000 hob_shin.R           10.00    0.00    0.00
+rot 0.000 hob_thigh.L          -6.00    0.00    0.00
+rot 0.000 hob_thigh.R          -6.00    0.00   -0.00
+rot 0.000 hob_upperarm.R       -0.00    0.00    0.00
+rot 0.167 hob_chest             6.56    1.04    0.00
+rot 0.167 hob_foot.L           -4.80    0.00    0.00
+rot 0.167 hob_foot.R           -4.80    0.00    0.00
+rot 0.167 hob_forearm.L         0.00    0.00    2.50
+rot 0.167 hob_hand.L            5.20    0.00    9.92
+rot 0.167 hob_head             -3.00   -3.32    0.78
+key 0.167 hob_hips             0.0000   0.9658  -0.1200      0.00    0.00    0.39
+rot 0.167 hob_shin.L           14.00    0.00    0.00
+rot 0.167 hob_shin.R           14.00    0.00    0.00
+rot 0.167 hob_thigh.L          -8.00    0.00    0.00
+rot 0.167 hob_thigh.R          -8.00    0.00   -0.00
+rot 0.167 hob_upperarm.R       -2.00    0.00    0.00
+rot 0.333 hob_chest             7.00    2.00    0.00
+rot 0.333 hob_foot.L           -5.97    0.00    0.00
+rot 0.333 hob_foot.R           -5.97    0.00    0.00
+rot 0.333 hob_forearm.L         0.00    0.00    4.33
+rot 0.333 hob_hand.L            5.20    0.00    6.03
+rot 0.333 hob_head             -2.67   -0.76    1.50
+key 0.333 hob_hips             0.0000   0.9575  -0.1200      0.00    0.00    0.75
+rot 0.333 hob_shin.L           16.93    0.00    0.00
+rot 0.333 hob_shin.R           16.93    0.00    0.00
+rot 0.333 hob_thigh.L          -9.46    0.00    0.00
+rot 0.333 hob_thigh.R          -9.46    0.00   -0.00
+rot 0.333 hob_upperarm.R       -3.46    0.00    0.00
+rot 0.500 hob_chest             6.63    2.83    0.00
+rot 0.500 hob_foot.L           -6.40    0.00    0.00
+rot 0.500 hob_foot.R           -6.40    0.00    0.00
+rot 0.500 hob_forearm.L         0.00    0.00    5.00
+rot 0.500 hob_hand.L            0.00    0.00   -3.89
+rot 0.500 hob_head             -1.62    1.84    2.12
+key 0.500 hob_hips             0.0000   0.9545  -0.1200      0.00    0.00    1.06
+rot 0.500 hob_shin.L           18.00    0.00    0.00
+rot 0.500 hob_shin.R           18.00    0.00    0.00
+rot 0.500 hob_thigh.L         -10.00    0.00    0.00
+rot 0.500 hob_thigh.R         -10.00    0.00   -0.00
+rot 0.500 hob_upperarm.R       -4.00    0.00    0.00
+rot 0.667 hob_chest             5.56    3.46    0.00
+rot 0.667 hob_foot.L           -5.97    0.00    0.00
+rot 0.667 hob_foot.R           -5.97    0.00    0.00
+rot 0.667 hob_forearm.L         0.00    0.00    4.33
+rot 0.667 hob_hand.L           -5.20    0.00   -9.92
+rot 0.667 hob_head             -0.14    4.32    2.60
+key 0.667 hob_hips             0.0000   0.9575  -0.1200      0.00    0.00    1.30
+rot 0.667 hob_shin.L           16.93    0.00    0.00
+rot 0.667 hob_shin.R           16.93    0.00    0.00
+rot 0.667 hob_thigh.L          -9.46    0.00    0.00
+rot 0.667 hob_thigh.R          -9.46    0.00   -0.00
+rot 0.667 hob_upperarm.R       -3.46    0.00    0.00
+rot 0.833 hob_chest             4.07    3.86    0.00
+rot 0.833 hob_foot.L           -4.80    0.00    0.00
+rot 0.833 hob_foot.R           -4.80    0.00    0.00
+rot 0.833 hob_forearm.L         0.00    0.00    2.50
+rot 0.833 hob_hand.L           -5.20    0.00   -6.03
+rot 0.833 hob_head              1.38    6.51    2.90
+key 0.833 hob_hips             0.0000   0.9658  -0.1200      0.00    0.00    1.45
+rot 0.833 hob_shin.L           14.00    0.00    0.00
+rot 0.833 hob_shin.R           14.00    0.00    0.00
+rot 0.833 hob_thigh.L          -8.00    0.00    0.00
+rot 0.833 hob_thigh.R          -8.00    0.00   -0.00
+rot 0.833 hob_upperarm.R       -2.00    0.00    0.00
+rot 1.000 hob_chest             2.56    4.00    0.00
+rot 1.000 hob_foot.L           -3.20    0.00    0.00
+rot 1.000 hob_foot.R           -3.20    0.00    0.00
+rot 1.000 hob_forearm.L         0.00    0.00    0.00
+rot 1.000 hob_hand.L           -0.00    0.00    3.89
+rot 1.000 hob_head              2.52    8.25    3.00
+key 1.000 hob_hips             0.0000   0.9772  -0.1200      0.00    0.00    1.50
+rot 1.000 hob_shin.L           10.00    0.00    0.00
+rot 1.000 hob_shin.R           10.00    0.00    0.00
+rot 1.000 hob_thigh.L          -6.00    0.00    0.00
+rot 1.000 hob_thigh.R          -6.00    0.00   -0.00
+rot 1.000 hob_upperarm.R       -0.00    0.00    0.00
+rot 1.167 hob_chest             1.44    3.86    0.00
+rot 1.167 hob_foot.L           -1.60    0.00    0.00
+rot 1.167 hob_foot.R           -1.60    0.00    0.00
+rot 1.167 hob_forearm.L         0.00    0.00   -2.50
+rot 1.167 hob_hand.L            5.20    0.00    9.92
+rot 1.167 hob_head              3.00    9.43    2.90
+key 1.167 hob_hips             0.0000   0.9886  -0.1200      0.00    0.00    1.45
+rot 1.167 hob_shin.L            6.00    0.00    0.00
+rot 1.167 hob_shin.R            6.00    0.00    0.00
+rot 1.167 hob_thigh.L          -4.00    0.00    0.00
+rot 1.167 hob_thigh.R          -4.00    0.00   -0.00
+rot 1.167 hob_upperarm.R        2.00    0.00    0.00
+rot 1.333 hob_chest             1.00    3.46    0.00
+rot 1.333 hob_foot.L           -0.43    0.00    0.00
+rot 1.333 hob_foot.R           -0.43    0.00    0.00
+rot 1.333 hob_forearm.L         0.00    0.00   -4.33
+rot 1.333 hob_hand.L            5.20    0.00    6.03
+rot 1.333 hob_head              2.67    9.97    2.60
+key 1.333 hob_hips             0.0000   0.9969  -0.1200      0.00    0.00    1.30
+rot 1.333 hob_shin.L            3.07    0.00    0.00
+rot 1.333 hob_shin.R            3.07    0.00    0.00
+rot 1.333 hob_thigh.L          -2.54    0.00    0.00
+rot 1.333 hob_thigh.R          -2.54    0.00   -0.00
+rot 1.333 hob_upperarm.R        3.46    0.00    0.00
+rot 1.500 hob_chest             1.37    2.83    0.00
+rot 1.500 hob_foot.L           -0.00    0.00    0.00
+rot 1.500 hob_foot.R           -0.00    0.00    0.00
+rot 1.500 hob_forearm.L         0.00    0.00   -5.00
+rot 1.500 hob_hand.L            0.00    0.00   -3.89
+rot 1.500 hob_head              1.62    9.83    2.12
+key 1.500 hob_hips             0.0000   1.0000  -0.1200      0.00    0.00    1.06
+rot 1.500 hob_shin.L            2.00    0.00    0.00
+rot 1.500 hob_shin.R            2.00    0.00    0.00
+rot 1.500 hob_thigh.L          -2.00    0.00    0.00
+rot 1.500 hob_thigh.R          -2.00    0.00   -0.00
+rot 1.500 hob_upperarm.R        4.00    0.00    0.00
+rot 1.667 hob_chest             2.44    2.00    0.00
+rot 1.667 hob_foot.L           -0.43    0.00    0.00
+rot 1.667 hob_foot.R           -0.43    0.00    0.00
+rot 1.667 hob_forearm.L         0.00    0.00   -4.33
+rot 1.667 hob_hand.L           -5.20    0.00   -9.92
+rot 1.667 hob_head              0.14    9.02    1.50
+key 1.667 hob_hips             0.0000   0.9969  -0.1200      0.00    0.00    0.75
+rot 1.667 hob_shin.L            3.07    0.00    0.00
+rot 1.667 hob_shin.R            3.07    0.00    0.00
+rot 1.667 hob_thigh.L          -2.54    0.00    0.00
+rot 1.667 hob_thigh.R          -2.54    0.00   -0.00
+rot 1.667 hob_upperarm.R        3.46    0.00    0.00
+rot 1.833 hob_chest             3.93    1.04    0.00
+rot 1.833 hob_foot.L           -1.60    0.00    0.00
+rot 1.833 hob_foot.R           -1.60    0.00    0.00
+rot 1.833 hob_forearm.L         0.00    0.00   -2.50
+rot 1.833 hob_hand.L           -5.20    0.00   -6.03
+rot 1.833 hob_head             -1.38    7.59    0.78
+key 1.833 hob_hips             0.0000   0.9886  -0.1200      0.00    0.00    0.39
+rot 1.833 hob_shin.L            6.00    0.00    0.00
+rot 1.833 hob_shin.R            6.00    0.00    0.00
+rot 1.833 hob_thigh.L          -4.00    0.00    0.00
+rot 1.833 hob_thigh.R          -4.00    0.00   -0.00
+rot 1.833 hob_upperarm.R        2.00    0.00    0.00
+rot 2.000 hob_chest             5.44    0.00    0.00
+rot 2.000 hob_foot.L           -3.20    0.00    0.00
+rot 2.000 hob_foot.R           -3.20    0.00    0.00
+rot 2.000 hob_forearm.L         0.00    0.00   -0.00
+rot 2.000 hob_hand.L           -0.00    0.00    3.89
+rot 2.000 hob_head             -2.52    5.65    0.00
+key 2.000 hob_hips             0.0000   0.9772  -0.1200      0.00    0.00    0.00
+rot 2.000 hob_shin.L           10.00    0.00    0.00
+rot 2.000 hob_shin.R           10.00    0.00    0.00
+rot 2.000 hob_thigh.L          -6.00    0.00    0.00
+rot 2.000 hob_thigh.R          -6.00    0.00   -0.00
+rot 2.000 hob_upperarm.R        0.00    0.00    0.00
+
+# Running: one stride (the game speeds it up with its speed).
+anim run 0.620 loop
+rot 0.000 hob_chest            16.00   -0.00    0.00
+rot 0.000 hob_foot.L          -38.40    0.00    0.00
+rot 0.000 hob_foot.R           -6.40    0.00    0.00
+rot 0.000 hob_forearm.R       -30.00    0.00    0.00
+rot 0.000 hob_hand.L            0.00    0.00    0.00
+rot 0.000 hob_head            -12.00    0.00    0.00
+key 0.000 hob_hips             0.0000   0.9431  -0.1200      4.00    0.00    0.00
+rot 0.000 hob_shin.L           48.00    0.00    0.00
+rot 0.000 hob_shin.R            8.00    0.00    0.00
+rot 0.000 hob_thigh.L          -0.00    0.00    0.00
+rot 0.000 hob_thigh.R          -0.00    0.00   -0.00
+rot 0.000 hob_upperarm.L        0.00    0.00    0.00
+rot 0.000 hob_upperarm.R      -10.00    0.00    0.00
+rot 0.052 hob_chest            16.00   -5.00    0.00
+rot 0.052 hob_foot.L          -18.91    0.00    0.00
+rot 0.052 hob_foot.R          -21.60    0.00    0.00
+rot 0.052 hob_forearm.R       -35.00    0.00    0.00
+rot 0.052 hob_hand.L            0.00    0.00   -5.00
+rot 0.052 hob_head            -12.00    3.00    0.00
+key 0.052 hob_hips             0.0000   0.9810  -0.1200      4.00    4.00    0.00
+rot 0.052 hob_shin.L           42.64    0.00    0.00
+rot 0.052 hob_shin.R            8.00    0.00    0.00
+rot 0.052 hob_thigh.L         -19.00    0.00    0.00
+rot 0.052 hob_thigh.R          19.00    0.00   -0.00
+rot 0.052 hob_upperarm.L        0.00   -9.00    0.00
+rot 0.052 hob_upperarm.R        7.00    0.00    0.00
+rot 0.103 hob_chest            16.00   -8.66    0.00
+rot 0.103 hob_foot.L            3.93    0.00    0.00
+rot 0.103 hob_foot.R          -32.73    0.00    0.00
+rot 0.103 hob_forearm.R       -38.66    0.00    0.00
+rot 0.103 hob_hand.L            0.00    0.00   -8.66
+rot 0.103 hob_head            -12.00    5.20    0.00
+key 0.103 hob_hips             0.0000   1.0088  -0.1200      4.00    6.93    0.00
+rot 0.103 hob_shin.L           28.00    0.00    0.00
+rot 0.103 hob_shin.R            8.00    0.00    0.00
+rot 0.103 hob_thigh.L         -32.91    0.00    0.00
+rot 0.103 hob_thigh.R          32.91    0.00   -0.00
+rot 0.103 hob_upperarm.L        0.00  -15.59    0.00
+rot 0.103 hob_upperarm.R       19.44    0.00    0.00
+rot 0.155 hob_chest            16.00  -10.00    0.00
+rot 0.155 hob_foot.L           24.00    0.00    0.00
+rot 0.155 hob_foot.R          -36.80    0.00    0.00
+rot 0.155 hob_forearm.R       -40.00    0.00    0.00
+rot 0.155 hob_hand.L            0.00    0.00  -10.00
+rot 0.155 hob_head            -12.00    6.00    0.00
+key 0.155 hob_hips             0.0000   1.0190  -0.1200      4.00    8.00    0.00
+rot 0.155 hob_shin.L            8.00    0.00    0.00
+rot 0.155 hob_shin.R            8.00    0.00    0.00
+rot 0.155 hob_thigh.L         -38.00    0.00    0.00
+rot 0.155 hob_thigh.R          38.00    0.00   -0.00
+rot 0.155 hob_upperarm.L        0.00  -18.00    0.00
+rot 0.155 hob_upperarm.R       24.00    0.00    0.00
+rot 0.207 hob_chest            16.00   -8.66    0.00
+rot 0.207 hob_foot.L           19.93    0.00    0.00
+rot 0.207 hob_foot.R          -48.73    0.00    0.00
+rot 0.207 hob_forearm.R       -38.66    0.00    0.00
+rot 0.207 hob_hand.L            0.00    0.00   -8.66
+rot 0.207 hob_head            -12.00    5.20    0.00
+key 0.207 hob_hips             0.0000   1.0088  -0.1200      4.00    6.93    0.00
+rot 0.207 hob_shin.L            8.00    0.00    0.00
+rot 0.207 hob_shin.R           28.00    0.00    0.00
+rot 0.207 hob_thigh.L         -32.91    0.00    0.00
+rot 0.207 hob_thigh.R          32.91    0.00   -0.00
+rot 0.207 hob_upperarm.L        0.00  -15.59    0.00
+rot 0.207 hob_upperarm.R       19.44    0.00    0.00
+rot 0.258 hob_chest            16.00   -5.00    0.00
+rot 0.258 hob_foot.L            8.80    0.00    0.00
+rot 0.258 hob_foot.R          -49.31    0.00    0.00
+rot 0.258 hob_forearm.R       -35.00    0.00    0.00
+rot 0.258 hob_hand.L            0.00    0.00   -5.00
+rot 0.258 hob_head            -12.00    3.00    0.00
+key 0.258 hob_hips             0.0000   0.9810  -0.1200      4.00    4.00    0.00
+rot 0.258 hob_shin.L            8.00    0.00    0.00
+rot 0.258 hob_shin.R           42.64    0.00    0.00
+rot 0.258 hob_thigh.L         -19.00    0.00    0.00
+rot 0.258 hob_thigh.R          19.00    0.00   -0.00
+rot 0.258 hob_upperarm.L        0.00   -9.00    0.00
+rot 0.258 hob_upperarm.R        7.00    0.00    0.00
+rot 0.310 hob_chest            16.00   -0.00    0.00
+rot 0.310 hob_foot.L           -6.40    0.00    0.00
+rot 0.310 hob_foot.R          -38.40    0.00    0.00
+rot 0.310 hob_forearm.R       -30.00    0.00    0.00
+rot 0.310 hob_hand.L            0.00    0.00   -0.00
+rot 0.310 hob_head            -12.00    0.00    0.00
+key 0.310 hob_hips             0.0000   0.9431  -0.1200      4.00    0.00    0.00
+rot 0.310 hob_shin.L            8.00    0.00    0.00
+rot 0.310 hob_shin.R           48.00    0.00    0.00
+rot 0.310 hob_thigh.L          -0.00    0.00    0.00
+rot 0.310 hob_thigh.R           0.00    0.00   -0.00
+rot 0.310 hob_upperarm.L        0.00   -0.00    0.00
+rot 0.310 hob_upperarm.R      -10.00    0.00    0.00
+rot 0.362 hob_chest            16.00    5.00    0.00
+rot 0.362 hob_foot.L          -21.60    0.00    0.00
+rot 0.362 hob_foot.R          -18.91    0.00    0.00
+rot 0.362 hob_forearm.R       -25.00    0.00    0.00
+rot 0.362 hob_hand.L            0.00    0.00    5.00
+rot 0.362 hob_head            -12.00   -3.00    0.00
+key 0.362 hob_hips             0.0000   0.9810  -0.1200      4.00   -4.00    0.00
+rot 0.362 hob_shin.L            8.00    0.00    0.00
+rot 0.362 hob_shin.R           42.64    0.00    0.00
+rot 0.362 hob_thigh.L          19.00    0.00    0.00
+rot 0.362 hob_thigh.R         -19.00    0.00   -0.00
+rot 0.362 hob_upperarm.L        0.00    9.00    0.00
+rot 0.362 hob_upperarm.R      -27.00    0.00    0.00
+rot 0.413 hob_chest            16.00    8.66    0.00
+rot 0.413 hob_foot.L          -32.73    0.00    0.00
+rot 0.413 hob_foot.R            3.93    0.00    0.00
+rot 0.413 hob_forearm.R       -21.34    0.00    0.00
+rot 0.413 hob_hand.L            0.00    0.00    8.66
+rot 0.413 hob_head            -12.00   -5.20    0.00
+key 0.413 hob_hips             0.0000   1.0088  -0.1200      4.00   -6.93    0.00
+rot 0.413 hob_shin.L            8.00    0.00    0.00
+rot 0.413 hob_shin.R           28.00    0.00    0.00
+rot 0.413 hob_thigh.L          32.91    0.00    0.00
+rot 0.413 hob_thigh.R         -32.91    0.00   -0.00
+rot 0.413 hob_upperarm.L        0.00   15.59    0.00
+rot 0.413 hob_upperarm.R      -39.44    0.00    0.00
+rot 0.465 hob_chest            16.00   10.00    0.00
+rot 0.465 hob_foot.L          -36.80    0.00    0.00
+rot 0.465 hob_foot.R           24.00    0.00    0.00
+rot 0.465 hob_forearm.R       -20.00    0.00    0.00
+rot 0.465 hob_hand.L            0.00    0.00   10.00
+rot 0.465 hob_head            -12.00   -6.00    0.00
+key 0.465 hob_hips             0.0000   1.0190  -0.1200      4.00   -8.00    0.00
+rot 0.465 hob_shin.L            8.00    0.00    0.00
+rot 0.465 hob_shin.R            8.00    0.00    0.00
+rot 0.465 hob_thigh.L          38.00    0.00    0.00
+rot 0.465 hob_thigh.R         -38.00    0.00   -0.00
+rot 0.465 hob_upperarm.L        0.00   18.00    0.00
+rot 0.465 hob_upperarm.R      -44.00    0.00    0.00
+rot 0.517 hob_chest            16.00    8.66    0.00
+rot 0.517 hob_foot.L          -48.73    0.00    0.00
+rot 0.517 hob_foot.R           19.93    0.00    0.00
+rot 0.517 hob_forearm.R       -21.34    0.00    0.00
+rot 0.517 hob_hand.L            0.00    0.00    8.66
+rot 0.517 hob_head            -12.00   -5.20    0.00
+key 0.517 hob_hips             0.0000   1.0088  -0.1200      4.00   -6.93    0.00
+rot 0.517 hob_shin.L           28.00    0.00    0.00
+rot 0.517 hob_shin.R            8.00    0.00    0.00
+rot 0.517 hob_thigh.L          32.91    0.00    0.00
+rot 0.517 hob_thigh.R         -32.91    0.00   -0.00
+rot 0.517 hob_upperarm.L        0.00   15.59    0.00
+rot 0.517 hob_upperarm.R      -39.44    0.00    0.00
+rot 0.568 hob_chest            16.00    5.00    0.00
+rot 0.568 hob_foot.L          -49.31    0.00    0.00
+rot 0.568 hob_foot.R            8.80    0.00    0.00
+rot 0.568 hob_forearm.R       -25.00    0.00    0.00
+rot 0.568 hob_hand.L            0.00    0.00    5.00
+rot 0.568 hob_head            -12.00   -3.00    0.00
+key 0.568 hob_hips             0.0000   0.9810  -0.1200      4.00   -4.00    0.00
+rot 0.568 hob_shin.L           42.64    0.00    0.00
+rot 0.568 hob_shin.R            8.00    0.00    0.00
+rot 0.568 hob_thigh.L          19.00    0.00    0.00
+rot 0.568 hob_thigh.R         -19.00    0.00   -0.00
+rot 0.568 hob_upperarm.L        0.00    9.00    0.00
+rot 0.568 hob_upperarm.R      -27.00    0.00    0.00
+rot 0.620 hob_chest            16.00    0.00    0.00
+rot 0.620 hob_foot.L          -38.40    0.00    0.00
+rot 0.620 hob_foot.R           -6.40    0.00    0.00
+rot 0.620 hob_forearm.R       -30.00    0.00    0.00
+rot 0.620 hob_hand.L            0.00    0.00    0.00
+rot 0.620 hob_head            -12.00   -0.00    0.00
+key 0.620 hob_hips             0.0000   0.9431  -0.1200      4.00   -0.00    0.00
+rot 0.620 hob_shin.L           48.00    0.00    0.00
+rot 0.620 hob_shin.R            8.00    0.00    0.00
+rot 0.620 hob_thigh.L           0.00    0.00    0.00
+rot 0.620 hob_thigh.R          -0.00    0.00   -0.00
+rot 0.620 hob_upperarm.L        0.00    0.00    0.00
+rot 0.620 hob_upperarm.R      -10.00    0.00    0.00
+
+# The warning: the claw drawn back (the game holds it here).
+anim windup 0.600 once
+rot 0.000 hob_chest             5.44    0.00    0.00
+rot 0.000 hob_foot.L           -3.20    0.00    0.00
+rot 0.000 hob_foot.R           -3.20    0.00    0.00
+rot 0.000 hob_forearm.L         0.00    0.00    0.00
+rot 0.000 hob_hand.L            0.00    0.00    3.89
+rot 0.000 hob_head             -2.52   -5.65    0.00
+key 0.000 hob_hips             0.0000   0.9772  -0.1200      0.00    0.00    0.00
+rot 0.000 hob_shin.L           10.00    0.00    0.00
+rot 0.000 hob_shin.R           10.00    0.00    0.00
+rot 0.000 hob_thigh.L          -6.00    0.00    0.00
+rot 0.000 hob_thigh.R          -6.00    0.00   -0.00
+rot 0.000 hob_upperarm.R       -0.00    0.00    0.00
+rot 0.420 hob_chest            -8.00  -18.00    0.00
+rot 0.420 hob_foot.L          -16.00    0.00    0.00
+rot 0.420 hob_foot.R          -17.60    0.00    0.00
+rot 0.420 hob_forearm.R       -35.00    0.00    0.00
+rot 0.420 hob_hand.R          -20.00    0.00    0.00
+rot 0.420 hob_head            -10.00   14.00    0.00
+key 0.420 hob_hips             0.0000   0.8672  -0.1200     -4.00  -12.00    0.00
+rot 0.420 hob_shin.L           50.00    0.00    0.00
+rot 0.420 hob_shin.R           40.00    0.00    0.00
+rot 0.420 hob_thigh.L         -30.00    0.00    4.00
+rot 0.420 hob_thigh.R         -18.00    0.00   -4.00
+rot 0.420 hob_upperarm.L        0.00  -20.00    0.00
+rot 0.420 hob_upperarm.R     -150.00    0.00  -15.00
+rot 0.600 hob_chest            -8.00  -18.00    0.00
+rot 0.600 hob_foot.L          -16.00    0.00    0.00
+rot 0.600 hob_foot.R          -17.60    0.00    0.00
+rot 0.600 hob_forearm.R       -35.00    0.00    0.00
+rot 0.600 hob_hand.R          -20.00    0.00    0.00
+rot 0.600 hob_head            -10.00   14.00    0.00
+key 0.600 hob_hips             0.0000   0.8672  -0.1200     -4.00  -12.00    0.00
+rot 0.600 hob_shin.L           50.00    0.00    0.00
+rot 0.600 hob_shin.R           40.00    0.00    0.00
+rot 0.600 hob_thigh.L         -30.00    0.00    4.00
+rot 0.600 hob_thigh.R         -18.00    0.00   -4.00
+rot 0.600 hob_upperarm.L        0.00  -20.00    0.00
+rot 0.600 hob_upperarm.R     -150.00    0.00  -15.00
+
+# The strike: a slash.
+anim lunge 0.400 once
+rot 0.000 hob_chest            -8.00  -18.00    0.00
+rot 0.000 hob_foot.L            8.00    0.00    0.00
+rot 0.000 hob_foot.R          -36.00    0.00    0.00
+rot 0.000 hob_forearm.R       -35.00    0.00    0.00
+rot 0.000 hob_hand.R          -20.00    0.00    0.00
+rot 0.000 hob_head            -10.00   14.00    0.00
+key 0.000 hob_hips             0.0000   0.9431  -0.1200      8.00  -12.00    0.00
+rot 0.000 hob_shin.L           30.00    0.00    0.00
+rot 0.000 hob_shin.R           20.00    0.00    0.00
+rot 0.000 hob_thigh.L         -40.00    0.00    2.00
+rot 0.000 hob_thigh.R          25.00    0.00   -2.00
+rot 0.000 hob_upperarm.L        0.00  -20.00    0.00
+rot 0.000 hob_upperarm.R     -150.00    0.00  -15.00
+rot 0.050 hob_chest            -4.64  -13.52    0.00
+rot 0.050 hob_foot.L            8.00    0.00    0.00
+rot 0.050 hob_foot.R          -36.00    0.00    0.00
+rot 0.050 hob_forearm.R       -32.76    0.00    0.00
+rot 0.050 hob_hand.R          -16.64    0.00    0.00
+rot 0.050 hob_head             -9.55   11.31    0.00
+key 0.050 hob_hips             0.0000   0.9431  -0.1200      8.00   -8.64    0.00
+rot 0.050 hob_shin.L           30.00    0.00    0.00
+rot 0.050 hob_shin.R           20.00    0.00    0.00
+rot 0.050 hob_thigh.L         -40.00    0.00    2.00
+rot 0.050 hob_thigh.R          25.00    0.00   -2.00
+rot 0.050 hob_upperarm.L        0.00  -16.64    0.00
+rot 0.050 hob_upperarm.R     -128.70    0.00  -12.20
+rot 0.100 hob_chest             3.28   -2.95    0.00
+rot 0.100 hob_foot.L            8.00    0.00    0.00
+rot 0.100 hob_foot.R          -36.00    0.00    0.00
+rot 0.100 hob_forearm.R       -27.48    0.00    0.00
+rot 0.100 hob_hand.R           -8.72    0.00    0.00
+rot 0.100 hob_head             -8.50    4.97    0.00
+key 0.100 hob_hips             0.0000   0.9431  -0.1200      8.00   -0.72    0.00
+rot 0.100 hob_shin.L           30.00    0.00    0.00
+rot 0.100 hob_shin.R           20.00    0.00    0.00
+rot 0.100 hob_thigh.L         -40.00    0.00    2.00
+rot 0.100 hob_thigh.R          25.00    0.00   -2.00
+rot 0.100 hob_upperarm.L        0.00   -8.72    0.00
+rot 0.100 hob_upperarm.R      -78.53    0.00   -5.60
+rot 0.150 hob_chest            12.51    9.34    0.00
+rot 0.150 hob_foot.L            8.00    0.00    0.00
+rot 0.150 hob_foot.R          -36.00    0.00    0.00
+rot 0.150 hob_forearm.R       -21.33    0.00    0.00
+rot 0.150 hob_hand.R            0.51    0.00    0.00
+rot 0.150 hob_head             -7.27   -2.41    0.00
+key 0.150 hob_hips             0.0000   0.9431  -0.1200      8.00    8.51    0.00
+rot 0.150 hob_shin.L           30.00    0.00    0.00
+rot 0.150 hob_shin.R           20.00    0.00    0.00
+rot 0.150 hob_thigh.L         -40.00    0.00    2.00
+rot 0.150 hob_thigh.R          25.00    0.00   -2.00
+rot 0.150 hob_upperarm.L        0.00    0.51    0.00
+rot 0.150 hob_upperarm.R      -20.12    0.00    2.09
+rot 0.200 hob_chest            19.78   19.04    0.00
+rot 0.200 hob_foot.L            8.00    0.00    0.00
+rot 0.200 hob_foot.R          -36.00    0.00    0.00
+rot 0.200 hob_forearm.R       -16.48    0.00    0.00
+rot 0.200 hob_hand.R            7.78    0.00    0.00
+rot 0.200 hob_head             -6.30   -8.22    0.00
+key 0.200 hob_hips             0.0000   0.9431  -0.1200      8.00   15.78    0.00
+rot 0.200 hob_shin.L           30.00    0.00    0.00
+rot 0.200 hob_shin.R           20.00    0.00    0.00
+rot 0.200 hob_thigh.L         -40.00    0.00    2.00
+rot 0.200 hob_thigh.R          25.00    0.00   -2.00
+rot 0.200 hob_upperarm.L        0.00    7.78    0.00
+rot 0.200 hob_upperarm.R       25.93    0.00    8.15
+rot 0.250 hob_chest            22.00   22.00    0.00
+rot 0.250 hob_foot.L            8.00    0.00    0.00
+rot 0.250 hob_foot.R          -36.00    0.00    0.00
+rot 0.250 hob_forearm.R       -15.00    0.00    0.00
+rot 0.250 hob_hand.R           10.00    0.00    0.00
+rot 0.250 hob_head             -6.00  -10.00    0.00
+key 0.250 hob_hips             0.0000   0.9431  -0.1200      8.00   18.00    0.00
+rot 0.250 hob_shin.L           30.00    0.00    0.00
+rot 0.250 hob_shin.R           20.00    0.00    0.00
+rot 0.250 hob_thigh.L         -40.00    0.00    2.00
+rot 0.250 hob_thigh.R          25.00    0.00   -2.00
+rot 0.250 hob_upperarm.L        0.00   10.00    0.00
+rot 0.250 hob_upperarm.R       40.00    0.00   10.00
+rot 0.300 hob_chest            22.00   22.00    0.00
+rot 0.300 hob_foot.L            8.00    0.00    0.00
+rot 0.300 hob_foot.R          -36.00    0.00    0.00
+rot 0.300 hob_forearm.R       -15.00    0.00    0.00
+rot 0.300 hob_hand.R           10.00    0.00    0.00
+rot 0.300 hob_head             -6.00  -10.00    0.00
+key 0.300 hob_hips             0.0000   0.9431  -0.1200      8.00   18.00    0.00
+rot 0.300 hob_shin.L           30.00    0.00    0.00
+rot 0.300 hob_shin.R           20.00    0.00    0.00
+rot 0.300 hob_thigh.L         -40.00    0.00    2.00
+rot 0.300 hob_thigh.R          25.00    0.00   -2.00
+rot 0.300 hob_upperarm.L        0.00   10.00    0.00
+rot 0.300 hob_upperarm.R       40.00    0.00   10.00
+rot 0.350 hob_chest            22.00   22.00    0.00
+rot 0.350 hob_foot.L            8.00    0.00    0.00
+rot 0.350 hob_foot.R          -36.00    0.00    0.00
+rot 0.350 hob_forearm.R       -15.00    0.00    0.00
+rot 0.350 hob_hand.R           10.00    0.00    0.00
+rot 0.350 hob_head             -6.00  -10.00    0.00
+key 0.350 hob_hips             0.0000   0.9431  -0.1200      8.00   18.00    0.00
+rot 0.350 hob_shin.L           30.00    0.00    0.00
+rot 0.350 hob_shin.R           20.00    0.00    0.00
+rot 0.350 hob_thigh.L         -40.00    0.00    2.00
+rot 0.350 hob_thigh.R          25.00    0.00   -2.00
+rot 0.350 hob_upperarm.L        0.00   10.00    0.00
+rot 0.350 hob_upperarm.R       40.00    0.00   10.00
+rot 0.400 hob_chest            22.00   22.00    0.00
+rot 0.400 hob_foot.L            8.00    0.00    0.00
+rot 0.400 hob_foot.R          -36.00    0.00    0.00
+rot 0.400 hob_forearm.R       -15.00    0.00    0.00
+rot 0.400 hob_hand.R           10.00    0.00    0.00
+rot 0.400 hob_head             -6.00  -10.00    0.00
+key 0.400 hob_hips             0.0000   0.9431  -0.1200      8.00   18.00    0.00
+rot 0.400 hob_shin.L           30.00    0.00    0.00
+rot 0.400 hob_shin.R           20.00    0.00    0.00
+rot 0.400 hob_thigh.L         -40.00    0.00    2.00
+rot 0.400 hob_thigh.R          25.00    0.00   -2.00
+rot 0.400 hob_upperarm.L        0.00   10.00    0.00
+rot 0.400 hob_upperarm.R       40.00    0.00   10.00
+
+# Hit by Grim.
+anim hurt 0.300 once
+rot 0.000 hob_chest            -8.00    8.00    4.00
+rot 0.000 hob_foot.L           -6.40    0.00    0.00
+rot 0.000 hob_foot.R          -14.40    0.00    0.00
+rot 0.000 hob_head             -8.00  -12.00    8.00
+key 0.000 hob_hips             0.0000   0.9431  -0.1200     -5.00    0.00    6.00
+rot 0.000 hob_shin.L           16.00    0.00    0.00
+rot 0.000 hob_shin.R           12.00    0.00    0.00
+rot 0.000 hob_thigh.L          -8.00    0.00    4.00
+rot 0.000 hob_thigh.R           6.00    0.00   -4.00
+rot 0.000 hob_upperarm.L        0.00   15.00    0.00
+rot 0.000 hob_upperarm.R      -30.00    0.00  -20.00
+rot 0.120 hob_chest            -8.00    8.00    4.00
+rot 0.120 hob_foot.L           -6.40    0.00    0.00
+rot 0.120 hob_foot.R          -14.40    0.00    0.00
+rot 0.120 hob_head             -8.00  -12.00    8.00
+key 0.120 hob_hips             0.0000   0.9431  -0.1200     -5.00    0.00    6.00
+rot 0.120 hob_shin.L           16.00    0.00    0.00
+rot 0.120 hob_shin.R           12.00    0.00    0.00
+rot 0.120 hob_thigh.L          -8.00    0.00    4.00
+rot 0.120 hob_thigh.R           6.00    0.00   -4.00
+rot 0.120 hob_upperarm.L        0.00   15.00    0.00
+rot 0.120 hob_upperarm.R      -30.00    0.00  -20.00
+rot 0.300 hob_chest             5.44    0.00    0.00
+rot 0.300 hob_foot.L           -3.20    0.00    0.00
+rot 0.300 hob_foot.R           -3.20    0.00    0.00
+rot 0.300 hob_forearm.L         0.00    0.00    0.00
+rot 0.300 hob_hand.L            0.00    0.00    3.89
+rot 0.300 hob_head             -2.52   -5.65    0.00
+key 0.300 hob_hips             0.0000   0.9772  -0.1200      0.00    0.00    0.00
+rot 0.300 hob_shin.L           10.00    0.00    0.00
+rot 0.300 hob_shin.R           10.00    0.00    0.00
+rot 0.300 hob_thigh.L          -6.00    0.00    0.00
+rot 0.300 hob_thigh.R          -6.00    0.00   -0.00
+rot 0.300 hob_upperarm.R       -0.00    0.00    0.00
+
+# Raising the palm to throw a fireball: the warning (the game holds it here).
+anim aim 0.720 once
+rot 0.000 hob_chest             5.44    0.00    0.00
+rot 0.000 hob_foot.L           -3.20    0.00    0.00
+rot 0.000 hob_foot.R           -3.20    0.00    0.00
+rot 0.000 hob_forearm.L         0.00    0.00    0.00
+rot 0.000 hob_hand.L            0.00    0.00    3.89
+rot 0.000 hob_head             -2.52   -5.65    0.00
+key 0.000 hob_hips             0.0000   0.9772  -0.1200      0.00    0.00    0.00
+rot 0.000 hob_shin.L           10.00    0.00    0.00
+rot 0.000 hob_shin.R           10.00    0.00    0.00
+rot 0.000 hob_thigh.L          -6.00    0.00    0.00
+rot 0.000 hob_thigh.R          -6.00    0.00   -0.00
+rot 0.000 hob_upperarm.R       -0.00    0.00    0.00
+rot 0.432 hob_chest            -4.00   20.00    0.00
+rot 0.432 hob_foot.L           -8.00    0.00    0.00
+rot 0.432 hob_foot.R          -17.60    0.00    0.00
+rot 0.432 hob_forearm.L       -20.00    0.00    0.00
+rot 0.432 hob_hand.L          -25.00    0.00    0.00
+rot 0.432 hob_head             -6.00  -16.00    0.00
+key 0.432 hob_hips             0.0000   0.9241  -0.1200      0.00   14.00    0.00
+rot 0.432 hob_shin.L           34.00    0.00    0.00
+rot 0.432 hob_shin.R           14.00    0.00    0.00
+rot 0.432 hob_thigh.L         -24.00    0.00    6.00
+rot 0.432 hob_thigh.R           8.00    0.00   -6.00
+rot 0.432 hob_upperarm.L      -70.00   10.00    0.00
+rot 0.432 hob_upperarm.R       20.00    0.00  -10.00
+rot 0.720 hob_chest            -4.00   20.00    0.00
+rot 0.720 hob_foot.L           -8.00    0.00    0.00
+rot 0.720 hob_foot.R          -17.60    0.00    0.00
+rot 0.720 hob_forearm.L       -20.00    0.00    0.00
+rot 0.720 hob_hand.L          -25.00    0.00    0.00
+rot 0.720 hob_head             -6.00  -16.00    0.00
+key 0.720 hob_hips             0.0000   0.9241  -0.1200      0.00   14.00    0.00
+rot 0.720 hob_shin.L           34.00    0.00    0.00
+rot 0.720 hob_shin.R           14.00    0.00    0.00
+rot 0.720 hob_thigh.L         -24.00    0.00    6.00
+rot 0.720 hob_thigh.R           8.00    0.00   -6.00
+rot 0.720 hob_upperarm.L      -70.00   10.00    0.00
+rot 0.720 hob_upperarm.R       20.00    0.00  -10.00
+
+# Throwing it (the fireball leaves the palm).
+anim spit 0.480 once
+rot 0.000 hob_chest            -4.00   20.00    0.00
+rot 0.000 hob_foot.L           -8.00    0.00    0.00
+rot 0.000 hob_foot.R          -17.60    0.00    0.00
+rot 0.000 hob_forearm.L       -20.00    0.00    0.00
+rot 0.000 hob_hand.L          -25.00    0.00    0.00
+rot 0.000 hob_head             -6.00  -16.00    0.00
+key 0.000 hob_hips             0.0000   0.9241  -0.1200      0.00   14.00    0.00
+rot 0.000 hob_shin.L           34.00    0.00    0.00
+rot 0.000 hob_shin.R           14.00    0.00    0.00
+rot 0.000 hob_thigh.L         -24.00    0.00    6.00
+rot 0.000 hob_thigh.R           8.00    0.00   -6.00
+rot 0.000 hob_upperarm.L      -70.00   10.00    0.00
+rot 0.000 hob_upperarm.R       20.00    0.00  -10.00
+rot 0.060 hob_chest             2.49    0.52    0.00
+rot 0.060 hob_foot.L           -3.84    0.00    0.00
+rot 0.060 hob_foot.R          -20.72    0.00    0.00
+rot 0.060 hob_forearm.L        -7.01    0.00    0.00
+rot 0.060 hob_hand.L          -18.51    0.00    0.00
+rot 0.060 hob_head             -6.00   -6.91    0.00
+key 0.060 hob_hips             0.0000   0.9241  -0.1200      0.00   -0.29    0.00
+rot 0.060 hob_shin.L           34.00    0.00    0.00
+rot 0.060 hob_shin.R           14.00    0.00    0.00
+rot 0.060 hob_thigh.L         -29.20    0.00    6.00
+rot 0.060 hob_thigh.R          11.90    0.00   -6.00
+rot 0.060 hob_upperarm.L      -79.74    3.51    0.00
+rot 0.060 hob_upperarm.R       26.49    0.00  -10.00
+rot 0.120 hob_chest             5.88   -9.63    0.00
+rot 0.120 hob_foot.L           -1.68    0.00    0.00
+rot 0.120 hob_foot.R          -22.34    0.00    0.00
+rot 0.120 hob_forearm.L        -0.25    0.00    0.00
+rot 0.120 hob_hand.L          -15.12    0.00    0.00
+rot 0.120 hob_head             -6.00   -2.17    0.00
+key 0.120 hob_hips             0.0000   0.9241  -0.1200      0.00   -7.73    0.00
+rot 0.120 hob_shin.L           34.00    0.00    0.00
+rot 0.120 hob_shin.R           14.00    0.00    0.00
+rot 0.120 hob_thigh.L         -31.90    0.00    6.00
+rot 0.120 hob_thigh.R          13.93    0.00   -6.00
+rot 0.120 hob_upperarm.L      -84.82    0.12    0.00
+rot 0.120 hob_upperarm.R       29.88    0.00  -10.00
+rot 0.180 hob_chest             4.53   -5.58    0.00
+rot 0.180 hob_foot.L           -2.54    0.00    0.00
+rot 0.180 hob_foot.R          -21.69    0.00    0.00
+rot 0.180 hob_forearm.L        -2.95    0.00    0.00
+rot 0.180 hob_hand.L          -16.47    0.00    0.00
+rot 0.180 hob_head             -6.00   -4.06    0.00
+key 0.180 hob_hips             0.0000   0.9241  -0.1200      0.00   -4.76    0.00
+rot 0.180 hob_shin.L           34.00    0.00    0.00
+rot 0.180 hob_shin.R           14.00    0.00    0.00
+rot 0.180 hob_thigh.L         -30.82    0.00    6.00
+rot 0.180 hob_thigh.R          13.12    0.00   -6.00
+rot 0.180 hob_upperarm.L      -82.79    1.47    0.00
+rot 0.180 hob_upperarm.R       28.53    0.00  -10.00
+rot 0.240 hob_chest            -0.91   10.73    0.00
+rot 0.240 hob_foot.L           -6.02    0.00    0.00
+rot 0.240 hob_foot.R          -19.08    0.00    0.00
+rot 0.240 hob_forearm.L       -13.82    0.00    0.00
+rot 0.240 hob_hand.L          -21.91    0.00    0.00
+rot 0.240 hob_head             -6.00  -11.67    0.00
+key 0.240 hob_hips             0.0000   0.9241  -0.1200      0.00    7.20    0.00
+rot 0.240 hob_shin.L           34.00    0.00    0.00
+rot 0.240 hob_shin.R           14.00    0.00    0.00
+rot 0.240 hob_thigh.L         -26.47    0.00    6.00
+rot 0.240 hob_thigh.R           9.85    0.00   -6.00
+rot 0.240 hob_upperarm.L      -74.64    6.91    0.00
+rot 0.240 hob_upperarm.R       23.09    0.00  -10.00
+rot 0.300 hob_chest            -4.00   20.00    0.00
+rot 0.300 hob_foot.L           -8.00    0.00    0.00
+rot 0.300 hob_foot.R          -17.60    0.00    0.00
+rot 0.300 hob_forearm.L       -20.00    0.00    0.00
+rot 0.300 hob_hand.L          -25.00    0.00    0.00
+rot 0.300 hob_head             -6.00  -16.00    0.00
+key 0.300 hob_hips             0.0000   0.9241  -0.1200      0.00   14.00    0.00
+rot 0.300 hob_shin.L           34.00    0.00    0.00
+rot 0.300 hob_shin.R           14.00    0.00    0.00
+rot 0.300 hob_thigh.L         -24.00    0.00    6.00
+rot 0.300 hob_thigh.R           8.00    0.00   -6.00
+rot 0.300 hob_upperarm.L      -65.00   10.00    0.00
+rot 0.300 hob_upperarm.R       20.00    0.00  -10.00
+rot 0.360 hob_chest            -4.00   20.00    0.00
+rot 0.360 hob_foot.L           -8.00    0.00    0.00
+rot 0.360 hob_foot.R          -17.60    0.00    0.00
+rot 0.360 hob_forearm.L       -20.00    0.00    0.00
+rot 0.360 hob_hand.L          -25.00    0.00    0.00
+rot 0.360 hob_head             -6.00  -16.00    0.00
+key 0.360 hob_hips             0.0000   0.9241  -0.1200      0.00   14.00    0.00
+rot 0.360 hob_shin.L           34.00    0.00    0.00
+rot 0.360 hob_shin.R           14.00    0.00    0.00
+rot 0.360 hob_thigh.L         -24.00    0.00    6.00
+rot 0.360 hob_thigh.R           8.00    0.00   -6.00
+rot 0.360 hob_upperarm.L      -56.67   10.00    0.00
+rot 0.360 hob_upperarm.R       20.00    0.00  -10.00
+rot 0.420 hob_chest            -4.00   20.00    0.00
+rot 0.420 hob_foot.L           -8.00    0.00    0.00
+rot 0.420 hob_foot.R          -17.60    0.00    0.00
+rot 0.420 hob_forearm.L       -20.00    0.00    0.00
+rot 0.420 hob_hand.L          -25.00    0.00    0.00
+rot 0.420 hob_head             -6.00  -16.00    0.00
+key 0.420 hob_hips             0.0000   0.9241  -0.1200      0.00   14.00    0.00
+rot 0.420 hob_shin.L           34.00    0.00    0.00
+rot 0.420 hob_shin.R           14.00    0.00    0.00
+rot 0.420 hob_thigh.L         -24.00    0.00    6.00
+rot 0.420 hob_thigh.R           8.00    0.00   -6.00
+rot 0.420 hob_upperarm.L      -48.33   10.00    0.00
+rot 0.420 hob_upperarm.R       20.00    0.00  -10.00
+rot 0.480 hob_chest            -4.00   20.00    0.00
+rot 0.480 hob_foot.L           -8.00    0.00    0.00
+rot 0.480 hob_foot.R          -17.60    0.00    0.00
+rot 0.480 hob_forearm.L       -20.00    0.00    0.00
+rot 0.480 hob_hand.L          -25.00    0.00    0.00
+rot 0.480 hob_head             -6.00  -16.00    0.00
+key 0.480 hob_hips             0.0000   0.9241  -0.1200      0.00   14.00    0.00
+rot 0.480 hob_shin.L           34.00    0.00    0.00
+rot 0.480 hob_shin.R           14.00    0.00    0.00
+rot 0.480 hob_thigh.L         -24.00    0.00    6.00
+rot 0.480 hob_thigh.R           8.00    0.00   -6.00
+rot 0.480 hob_upperarm.L      -40.00   10.00    0.00
+rot 0.480 hob_upperarm.R       20.00    0.00  -10.00

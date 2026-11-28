@@ -1,0 +1,9 @@
+# Markers (empties) in a243047b-deaths-bungalow.blend, in engine coordinates (y up, metres).
+# Made by tools/blend_heightfield.py, for placing things in the level file.
+
+marker hub_arrival              0.00    0.70     0.50
+marker memory_wall            -16.00    0.65     8.00
+marker mission_portal          23.00    1.02    23.40
+marker rest_bungalow           -2.00    1.25    -5.00
+marker soul_restoration       -17.00    0.74    -6.00
+marker vendor                  15.00    1.00    -6.00

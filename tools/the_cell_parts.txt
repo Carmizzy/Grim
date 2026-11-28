@@ -1,0 +1,13 @@
+# The Cell (the_cell.blend): the arena we test in, as one static model.
+# Every visible piece rides on the single bone "map"; the collision mesh
+# (COL_*) is read by tools/blend_collision.py instead.
+#
+#   python tools/parts_to_grim.py the_cell.blend tools/the_cell_parts.txt assets/platformer/maps/the_cell/the_cell.mesh assets/platformer/maps/the_cell/bones.txt
+#   python tools/blend_collision.py the_cell.blend assets/platformer/maps/the_cell/collision.txt
+
+scale 1.0
+lods off
+prefix cell_
+glow flame runes
+skip COL_*
+bone map - 0,0,0 *

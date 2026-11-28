@@ -1,0 +1,46 @@
+# Which of the Soul Bat's pieces ride on which bone, for tools/parts_to_grim.py.
+# Soul_Bat.blend has no armature (every piece is its own object under
+# SoulBat_Model_Root), so the bones are made here. Re-run after changing
+# this file or the .blend:
+#   python tools/parts_to_grim.py Soul_Bat.blend tools/soul_bat_parts.txt \
+#       assets/platformer/enemies/soul_bat/soul_bat.mesh assets/platformer/enemies/soul_bat/bones.txt
+
+origin SoulBat_Model_Root
+scale  1.0
+prefix bat_
+glow   eyes ember                 # its molten soul eyes and the wings' leading edge
+vertex_colors vertex gradient     # the crimson wing membranes and the eye gradient are painted on
+skip   Studio_Floor
+
+#    name          parent        pivot                 pieces (first bone that matches wins)
+# Each wing: the upper arm (with the membrane between the last finger and the
+# body), the wrist (with the thumb), and four fingers fanning from the wrist,
+# each carrying the membrane panel behind it, so the wing can fold and spread
+# like a fan.
+bone body          -             Body_Torso            Body_Torso Body_BackHaunch Body_Shoulder.?
+bone head          body          0,-0.06,0.06          Head_Skull Head_OuterBrow.? Head_PlumCrownCap Head_RearCrownSpine Head_SweptHorn.? Head_CheekPoint.? Head_TemplePoint.? Head_NoseShadow Eye_* Tooth_Upper*
+bone jaw           head          0,-0.08,0.02          Head_LowerJaw Mouth_* Tooth_Lower*
+bone tail          body          0,0.07,-0.09          Body_ShortTail Body_TailMembrane
+bone wing_arm.L    body          Body_Shoulder.L       Wing_UpperArm.L Wing_Membrane_Panel4.L Wing_TrailingHem4.L
+bone wing_hand.L   wing_arm.L    Wing_WristJoint.L     Wing_WristJoint.L Wing_HookedThumb.L
+bone finger1.L    wing_hand.L   Wing_WristJoint.L     Wing_Finger1.L Wing_LeadingScarletHighlight.L Wing_Membrane_Panel1.L Wing_TrailingHem1.L
+bone finger2.L    wing_hand.L   Wing_WristJoint.L     Wing_Finger2.L Wing_Membrane_Panel2.L Wing_TrailingHem2.L
+bone finger3.L    wing_hand.L   Wing_WristJoint.L     Wing_Finger3.L Wing_Membrane_Panel3.L Wing_TrailingHem3.L
+bone finger4.L    wing_hand.L   Wing_WristJoint.L     Wing_Finger4.L
+bone wing_arm.R    body          Body_Shoulder.R       Wing_UpperArm.R Wing_Membrane_Panel4.R Wing_TrailingHem4.R
+bone wing_hand.R   wing_arm.R    Wing_WristJoint.R     Wing_WristJoint.R Wing_HookedThumb.R
+bone finger1.R    wing_hand.R   Wing_WristJoint.R     Wing_Finger1.R Wing_LeadingScarletHighlight.R Wing_Membrane_Panel1.R Wing_TrailingHem1.R
+bone finger2.R    wing_hand.R   Wing_WristJoint.R     Wing_Finger2.R Wing_Membrane_Panel2.R Wing_TrailingHem2.R
+bone finger3.R    wing_hand.R   Wing_WristJoint.R     Wing_Finger3.R Wing_Membrane_Panel3.R Wing_TrailingHem3.R
+bone finger4.R    wing_hand.R   Wing_WristJoint.R     Wing_Finger4.R
+# Each foot: the ankle (with the rear toe) and the three front toes with
+# their hooked claws, which clench as it dives to bite.
+bone leg.L         body          Body_Hip.L            Body_Hip.L Leg_DarkUpper.L
+bone foot.L         leg.L         Foot_IvoryAnkle.L     Foot_IvoryAnkle.L Foot_RearToe.L
+bone toes.L         foot.L        0.057,-0.007,-0.204  Foot_Toe?.L Foot_HookedClaw?.L
+bone leg.R         body          Body_Hip.R            Body_Hip.R Leg_DarkUpper.R
+bone foot.R         leg.R         Foot_IvoryAnkle.R     Foot_IvoryAnkle.R Foot_RearToe.R
+bone toes.R         foot.R        -0.057,-0.007,-0.204  Foot_Toe?.R Foot_HookedClaw?.R
+# Points the game looks up.
+socket bite   jaw   0,-0.2,-0.06    # the front of its mouth: what hurts Grim
+socket soul   body  0,0,0           # where the soul it carries sits

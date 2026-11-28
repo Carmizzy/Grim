@@ -1,0 +1,14 @@
+# What is floor in Death's Bungalow, for tools/blend_heightfield.py.
+# Everything not listed here is in the way where it stands at body height.
+
+walk   Island_Terrain* Island_Cliffs* Plaza__* Paths__* Garden_Beds*
+walk   Bungalow_Deck* Vendor_Deck* Dock_Planks* Portal_Platform* Upgrade_Stonework__Stone_2
+
+# Not solid: the sea and the sky round the island, roofs and string lights
+# overhead, and the portal's glowing surface (Grim walks into it).
+ignore Ocean* Shore_Foam* Backdrop_* Bungalow_Roof* Porch_Roof* Vendor_Roof* Porch_String_Lights*
+ignore Portal_Magic* Portal_Runes*
+
+cell   0.25
+step   0.5
+margin 2

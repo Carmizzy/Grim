@@ -1,0 +1,15 @@
+# Markers (empties) in e8f12c6f-the-cell.blend, in engine coordinates (y up, metres).
+# Made by tools/blend_collision.py, for placing things in the level file.
+
+marker enemy_00                33.00    0.00     0.00
+marker enemy_01                23.33    0.00   -23.33
+marker enemy_02                 0.00    0.00   -33.00
+marker enemy_03               -23.33    0.00   -23.33
+marker enemy_04               -33.00    0.00     0.00
+marker enemy_05               -23.33    0.00    23.33
+marker enemy_06                 0.00    0.00    33.00
+marker enemy_07                23.33    0.00    23.33
+marker entry_gate               0.00    0.00    35.70
+marker player_start             0.00    0.00    19.00
+marker reset_station          -20.00    0.00    22.00
+marker training_center          0.00    0.00     0.00
