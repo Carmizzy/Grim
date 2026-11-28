@@ -155,8 +155,24 @@ void Animator::setRig(const Rig* rig) {
     currentName_.clear();
     time_ = 0;
     blend_ = 1.0f;
+    pose_.clear();
     if (rig_) rig_->sample(-1, 0, pose_);
     from_ = pose_;
+    // Nothing of the previous rig should linger into the next draw.
+    prev_ = pose_;
+}
+
+bool Animator::poseSettled() const {
+    if (prev_.size() != pose_.size()) return false;
+    for (size_t i = 0; i < pose_.size(); ++i) {
+        Vec3 d = prev_[i].pos - pose_[i].pos;
+        if (d.x * d.x + d.y * d.y + d.z * d.z > 1e-8f) return false;
+        const Quat& a = prev_[i].rot;
+        const Quat& b = pose_[i].rot;
+        float dot = a.w * b.w + a.x * b.x + a.y * b.y + a.z * b.z;
+        if (std::fabs(dot) < 0.9999f) return false;
+    }
+    return true;
 }
 
 void Animator::play(const std::string& name, bool restart) {

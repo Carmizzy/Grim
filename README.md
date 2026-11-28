@@ -214,6 +214,14 @@ when you save it:
                  enemies. Its entry gate leads back to the hub.
                  `tuning.txt`'s `level` line picks the level the game starts
                  in; `level1.txt` is the old graveyard with its climb.
+- A stage exit is a line in a level, `exit x y z radius LEVEL`. Walk into
+  it and the game loads that level file (a short fade). Souls you have
+  collected, and your health, come with you. `stage_exit_a.txt` is an
+  opt-in test room the game does not load on its own: set `tuning.txt`'s
+  `level` line to `stage_exit_a.txt`, walk forward to the pale posts, and
+  you fade into `stage_exit_b.txt`. Set the line back to
+  `deaths_bungalow.txt` when you are done. Death's Bungalow and The Cell
+  do not have one of these yet.
 - `maps/`      : map models and their collision (`the_cell/`)
 - `horde.txt`  : horde mode's rounds
 - `grim.txt`   : Grim's skeleton, which scythe he carries, and his animations

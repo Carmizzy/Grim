@@ -18,7 +18,7 @@ using namespace preview;
 
 int main(int argc, char** argv) {
     if (argc < 4) {
-        std::fprintf(stderr, "usage: scene_preview <assets/platformer> <hurt|roll|kinds|hit> <out prefix>\n");
+        std::fprintf(stderr, "usage: scene_preview <assets/platformer> <hurt|roll|kinds|hit|exit> <out prefix>\n");
         return 2;
     }
     std::string scenario = argv[2], prefix = argv[3];
@@ -83,7 +83,7 @@ int main(int argc, char** argv) {
             ++have;
         }
     };
-    if (g->demons.empty() && scenario != "horde") {
+    if (g->demons.empty() && scenario != "horde" && scenario != "exit") {
         std::fprintf(stderr, "this level has no enemies to preview (The Cell starts empty): use SCENE_LEVEL=level1.txt\n");
         return 2;
     }
@@ -375,6 +375,26 @@ int main(int argc, char** argv) {
             e.frame(frame, in);
             frameUp();
             if (i % 2 == 0) shot();
+        }
+    } else if (scenario == "exit") {
+        // Walk into a stage exit. SCENE_LEVEL=stage_exit_a.txt: the purple
+        // room fades out and the orange one (stage_exit_b.txt) fades in.
+        g->godMode = true;
+        g->player.teleport(Vec3(0, 1.2f, 5.5f));
+        g->player.facing = 0;
+        g->camera.yaw = PI;
+        g->camera.pitch = 0.22f;
+        g->camera.distance = 8.0f;
+        for (int i = 0; i < 8; ++i) { e.frame(frame, in); shot(); }
+        in.moveY = 1;
+        std::string started = g->levelFile();
+        for (int i = 0; i < 200; ++i) {
+            e.frame(frame, in);
+            if (g->levelFile() != started) {
+                in.moveY = 0;
+                g->camera.yaw = g->player.facing + PI;
+            }
+            if (i % 4 == 0) shot();
         }
     } else {
         std::fprintf(stderr, "unknown scenario %s\n", scenario.c_str());

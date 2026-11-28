@@ -89,6 +89,10 @@ public:
     // Remember the current pose as the previous one. Call at the start of
     // each fixed step, before update() (or instead of it, when frozen).
     void snapshot() { prev_ = pose_; }
+    // True when drawing would start from the pose held now. A rig change
+    // leaves this true so one frame cannot blend in the pose of the rig
+    // this animator just left.
+    bool poseSettled() const;
 
 private:
     const Rig* rig_ = nullptr;

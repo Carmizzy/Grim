@@ -13,6 +13,7 @@
 #                                    (use it to start horde mode; horde.txt)
 #   horde_spawn x y z                a point horde enemies come in at
 #   portal x y z radius LEVEL        walk into it to go to that level
+#   exit   x y z radius LEVEL        a stage exit: walk in to load that level file
 #   arrive FROM x y z [facing]       where Grim appears coming from FROM
 #                                    (otherwise at the spawn)
 #

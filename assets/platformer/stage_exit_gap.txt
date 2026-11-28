@@ -1,0 +1,6 @@
+# Opt-in: an exit that names a level file which is not there.
+
+sky   36 36 48
+spawn 0 1.5 0
+box   0 -0.5 0    16 1 16    70 70 84
+exit  0 1.2 4  1.5  no_such_level.txt

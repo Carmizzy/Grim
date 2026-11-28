@@ -256,11 +256,14 @@ public:
     // one tuning.txt names ("level"), or level1.txt.
     explicit ReaperScene(std::string assetsDir, std::string levelFile = "");
     const std::string& levelFile() const { return levelFile_; }
-    // Going to another level (as a portal does): fades out, loads it, puts
-    // Grim at its arrival point for where he came from, fades back in.
-    // Souls go with him.
+    // Going to another level (a portal or a stage exit): fades out, loads it,
+    // puts Grim at its arrival point for where he came from (or its spawn),
+    // fades back in. Souls and his health go with him.
     void goToLevel(const std::string& file);
     bool travelling() const { return !travelTo_.empty() || fade_ > 0; }
+    // True when the drawn pose starts where he is now. A level swap leaves
+    // this true, so the frame of the swap cannot show the place he just left.
+    bool swapSettled() const;
 
     void frameUpdate(eng::Engine&, float frameDt, const eng::Input&) override;
     void fixedUpdate(eng::Engine&, float dt, const eng::Input&) override;
@@ -416,10 +419,17 @@ private:
         float facing = 0;              // radians
     };
     std::vector<Portal> portals_;
+    std::vector<Portal> exits_;        // stage exits: same shape, the line names the next level
     std::vector<Arrival> arrivals_;
     std::string travelTo_;             // the level being faded out to
     float fade_ = 0;                   // 0 clear .. 1 black
+    // False until he has stood outside every exit and portal. Appearing
+    // inside one (a spawn, or a target that refused him) does not send him on.
+    bool travelArmed_ = false;
+    // Empty if that level file can be loaded. A problem names the reason.
+    std::string levelProblem(const std::string& file) const;
     void finishTravel();
+    void settleTravel();
 
     // Horde mode.
     void updateHorde(float dt);

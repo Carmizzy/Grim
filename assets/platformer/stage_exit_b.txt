@@ -1,0 +1,10 @@
+# Where stage_exit_a.txt's exit goes. Opt-in, same as that file.
+# No exit of its own: he stops here, at this level's spawn.
+
+sky   214 122 72
+spawn 4 1.5 -3  90
+
+box   0 -0.5 0    20 1 16    150 96 64
+box   2 0.8 4     1.2 1.6 1.2   92 150 120
+
+demon soul_hound  -2 0.56 2  1
