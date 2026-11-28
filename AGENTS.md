@@ -343,8 +343,14 @@ Hara without Grim. Her settings are the `hara_*` and `fireball_*` lines in
   (animations it can have: `fly`, `windup`, `lunge`, `hurt`); otherwise the
   stand-in demon, recoloured. `attack=swoop` runs `ReaperScene::updateSwoop`
   (circle, windup, lunge, recover; only the bite hurts, from the `bat_bite`
-  or `bite` socket). Without it a demon hurts on touch. In packs, the first
-  to engage leads; later ones flank (`attackRank`, slots relative to Grim's
+  or `bite` socket). The held pose is `windup=`; `strike=` seconds of the
+  lunge (and `slash_strike=` of a paw swipe) are still the warning, so a
+  demon already on Grim does not connect the instant the pose ends. The
+  swing animation is the picture. A hit or a kill before that cancels the
+  bite. Without `attack=` a demon holds still for `touch_windup`
+  (demons.txt) and only then hurts by touch; a stagger or a kill during
+  that drops it. Those timings are Bobby's call, owner to tune. In packs, the
+  first to engage leads; later ones flank (`attackRank`, slots relative to Grim's
   facing), `max_attackers` limits how many attack at once, and
   `demon_spacing` keeps them apart. `testSoulBatPack` checks all of that.
 - `attack=ranged` runs `ReaperScene::updateRanged`; its comment lists the
@@ -401,7 +407,7 @@ Hara without Grim. Her settings are the `hara_*` and `fireball_*` lines in
   red Soul Bats, wraiths Soul Bats, the tyrant a Soul Bear (20 health) on the
   top platform. Touch damage (kinds with neither swoop nor ranged) no longer
   applies to any real kind; `testCombat` makes the Soul Bat a toucher to keep
-  covering it.
+  covering it. That touch now waits out `touch_windup` first.
 - scene_preview: `ensureKind(name, n)` turns spare level enemies into a kind
   a scenario needs (cats, bears, hounds); run those with
   SCENE_LEVEL=level1.txt. The horde scenario still uses the_cell.txt.

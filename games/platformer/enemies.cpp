@@ -216,16 +216,23 @@ void ReaperScene::updateSwoop(Demon& d, const DemonType& type, float dt) {
             }
         }
         // Its mouth (or, slashing, its paw) against Grim's body (a line from
-        // his knees to his head).
+        // his knees to his head). The first part of the swing is still the
+        // warning: strike= / slash_strike= seconds in, contact does not hurt,
+        // so a demon already on top of him does not connect the instant the
+        // held pose ends. The swing itself (the lunge or slash animation) is
+        // what he reads.
         Vec3 bite = d.slash ? demonSocket(d, d.slash == 1 ? "claw_l" : "claw_r") : demonBitePoint(d);
         Vec3 a = player.pos - Vec3(0, 0.5f, 0), b = player.pos + Vec3(0, 0.8f, 0);
         float u = clampf(dot(bite - a, b - a) / dot(b - a, b - a), 0, 1);
         bool reached = length(bite - (a + (b - a) * u)) < type.biteRadius * type.size + player.half.x;
+        float swing = d.slash ? type.slashTime : type.lungeTime;
+        float tell = d.slash ? type.slashStrike : type.strike;
+        bool striking = swing - d.modeTimer >= tell;
         // A hit on his back (a sneak attack) is worth sneak= times as much.
         Vec3 fromGrim(d.pos.x - player.pos.x, 0, d.pos.z - player.pos.z);
         bool onHisBack = std::sin(player.facing) * fromGrim.x + std::cos(player.facing) * fromGrim.z < -0.3f * length(fromGrim);
         float harm = (d.slash ? type.slashDamage : type.damage) * d.damageScale * (onHisBack ? type.sneak : 1.0f);
-        if (reached && !dead() && hurtGrim(harm, d.pos)) {
+        if (striking && reached && !dead() && hurtGrim(harm, d.pos)) {
             d.cooldown = tuning.demonAttackCooldown;
             d.mode = Demon::Mode::Recover;
             d.modeTimer = type.recover;
@@ -544,6 +551,12 @@ void ReaperScene::updateDemons(float dt) {
             d.stun -= dt;
             d.pos += d.push * dt;
             d.breathing = 0;   // a hit stops its breath
+            // A plain touch's warning does not finish after a flinch. Swoop
+            // and ranged kinds are sent to Recover by the hit itself.
+            if (!type.swoop && !type.ranged && d.mode == Demon::Mode::Windup) {
+                d.mode = Demon::Mode::Chase;
+                d.modeTimer = 0;
+            }
             keepOnGround();
             continue;
         }
@@ -588,16 +601,35 @@ void ReaperScene::updateDemons(float dt) {
             continue;
         }
         rush();
-        // A demon's touch hurts Grim and throws him back; the demon backs off.
-        if (!dead() && dist < tuning.demonTouchRadius * type.size && d.cooldown <= 0) {
-            if (hurtGrim(type.damage * d.damageScale, d.pos)) {
-                d.cooldown = tuning.demonAttackCooldown;
-                Vec3 flat(toPlayer.x, 0, toPlayer.z);
-                float fl = length(flat);
-                d.push = (fl > 0.01f ? flat * (1.0f / fl) : Vec3(0, 0, 1)) * -3.0f;
-                d.stun = 0.8f;
-                continue;
+        // A kind with no attack= still warns before it touches. It holds
+        // still (its windup pose, when it has one) for touch_windup, and the
+        // touch lands only at the end, and only if it is still on him. Grim
+        // walking out, or a hit that staggers or kills it, means no touch.
+        if (d.mode == Demon::Mode::Windup) {
+            if (d.modeTimer > 0) d.modeTimer -= dt;
+            d.animSpeed = 1.0f;
+            demonPlay(d, "windup", false);
+            if (length(Vec3(toPlayer.x, 0, toPlayer.z)) > 0.05f)
+                d.facing = std::atan2(toPlayer.x, toPlayer.z);
+            if (d.modeTimer <= 0) {
+                d.mode = Demon::Mode::Chase;
+                bool onHim = !dead() && dist < tuning.demonTouchRadius * type.size && d.cooldown <= 0;
+                if (onHim && hurtGrim(type.damage * d.damageScale, d.pos)) {
+                    d.cooldown = tuning.demonAttackCooldown;
+                    Vec3 flat(toPlayer.x, 0, toPlayer.z);
+                    float fl = length(flat);
+                    d.push = (fl > 0.01f ? flat * (1.0f / fl) : Vec3(0, 0, 1)) * -3.0f;
+                    d.stun = 0.8f;
+                }
             }
+            continue;
+        }
+        if (!dead() && dist < tuning.demonTouchRadius * type.size && d.cooldown <= 0) {
+            d.mode = Demon::Mode::Windup;
+            d.modeTimer = tuning.touchWindup;
+            d.animSpeed = 1.0f;
+            demonPlay(d, "windup", true);
+            continue;
         }
         bool chase = !dead() && (dist < tuning.demonAggroRange || d.hunt);
         Vec3 goal = chase ? player.pos : d.home;

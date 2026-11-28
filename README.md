@@ -73,8 +73,11 @@ her (F3 switches her off to try it) and, later, Hara without Grim.
 
 ### Health and damage
 
-Grim's health bar is top left. Demons hurt him when they touch him; after a
-hit he flashes and cannot be hurt again for a moment. If his health runs out
+Grim's health bar is top left. Demons warn before they hit: a rear, a crouch,
+a claw drawn back, a raised paw, or a jaw opening on a shot. The hit does not
+land during that pose, nor in the first moment of the swing, so standing in
+one's face while it rears is safe — roll, or hit it and the attack breaks
+off. After a hit he flashes and cannot be hurt again for a moment. If his health runs out
 he is back at the start, full health, after two seconds. The dodge roll
 (B) passes straight through demons: he cannot be hurt for most of it. It can
 also cut off the end of an attack once the blade has passed.
@@ -98,9 +101,11 @@ bar. The kinds of enemy, weakest first:
 | Red Soul Bear (your model) | soul_bear_red | 20 | the same, and 8 per back fireball |
 
 The **Soul Bat** flies at head height, circling a few metres off Grim. When
-it rears back with its wings up and jaw open, it is about to lunge: roll
-(B) out of the way, or hit it first, which breaks off the attack. Only its
-bite hurts; touching it does not. (The stand-ins, brute, wraith and tyrant,
+it rears back with its wings up and jaw open, it is about to lunge: the
+dive starts, and the bite comes a short moment into that dive, not the
+instant the rear ends. Roll (B) out of the way, or hit it first, which
+breaks off the attack — including during the start of the dive, before the
+bite. Only its bite hurts; touching it does not. (The stand-ins, brute, wraith and tyrant,
 are gone: every enemy in the game now has its own model. A new kind added to
 `demons.txt` without a model is drawn as the stand-in until its model
 arrives.)

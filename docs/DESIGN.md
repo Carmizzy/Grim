@@ -377,8 +377,11 @@ fireball, keeps 9 m off, 0.7 s aim.
    Art direction given by the owner: Maximo (PS2): chunky spooky-cartoon
    characters, dark blue-green moonlit scenes, fog. Next art steps: a mood
    pass (palette, fog, moonlight) and models for demons and scenery.
-2. Real enemy design (attacks with wind-ups, ranged demons, a boss). A blade
-   trail for attacks, and sound.
+2. Real enemy design (attacks with wind-ups, ranged demons, a boss). Wind-ups
+   are in: each attack's warning pose, then `strike=` / `slash_strike=`
+   (demons.txt) before a bite or slash can connect, and `touch_windup` before
+   a plain touch. Ranged demons and the horde boss are in. Still open: a
+   blade trail, and sound.
 3. Scripted scenes (camera and characters following a script), used first for
    the demon-eats-a-soul introduction.
 4. Death's apartment as stage one, with Death kicking Grim out. Needs:
