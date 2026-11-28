@@ -1,0 +1,16 @@
+# The horde altar (Horde_Altar.blend): a static prop, one rigid mesh on the single bone "altar".
+# The altar stands where the level's `altar x y z` line says (the floor, the middle of The Cell),
+# so the model's origin is the floor under its middle. The look is the assistant's own design
+# (the owner approved the draft render; the model is not wired into the level yet).
+# Collision is the COL_Altar box in the .blend; tools/blend_collision.py can read it, but the engine
+# still adds the same box itself for an `altar` line.
+#
+#   python tools/parts_to_grim.py path\to\Horde_Altar.blend tools/horde_altar_parts.txt assets/platformer/maps/horde_altar/horde_altar.mesh assets/platformer/maps/horde_altar/bones.txt
+
+scale 1.0
+lods off
+prefix altar_
+glow flame runes
+skip COL_*
+socket soul_fire altar Socket_Soul_Fire
+bone altar - 0,0,0 *
