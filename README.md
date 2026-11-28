@@ -214,6 +214,10 @@ when you save it:
                  enemies. Its entry gate leads back to the hub.
                  `tuning.txt`'s `level` line picks the level the game starts
                  in; `level1.txt` is the old graveyard with its climb.
+                 That test level also has one moving platform (a
+                 `platform` line and the `point` lines under it): a tan
+                 slab in the back-right corner of the grass. It is not in
+                 the hub or The Cell.
 - `maps/`      : map models and their collision (`the_cell/`)
 - `horde.txt`  : horde mode's rounds
 - `grim.txt`   : Grim's skeleton, which scythe he carries, and his animations

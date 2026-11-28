@@ -37,6 +37,7 @@ void Character::teleport(const Vec3& p) {
 void Character::update(float dt, const CharacterInput& in, const CollisionWorld& world,
                        const CharacterTuning& t) {
     justJumped = justDoubleJumped = justLanded = false;
+    bool standing = grounded;   // before a jump clears it; a platform carry uses this
 
     // --- Horizontal movement: steer the current velocity toward the wanted one.
     Vec3 wish(in.moveX, 0, in.moveZ);
@@ -85,6 +86,19 @@ void Character::update(float dt, const CharacterInput& in, const CollisionWorld&
         canCut_ = false;
     }
 
+    // Standing on a moving platform. Done before gravity so he leaves from
+    // where the platform is now. A jump is not a carry: he keeps the
+    // platform's sideways speed, and its upward speed, and rises off it.
+    // Downward speed is not added, so jumping off a falling platform still
+    // goes up. Bobby's call.
+    if (in.riding && (justJumped || justDoubleJumped)) {
+        vel.x += in.rideVel.x;
+        vel.z += in.rideVel.z;
+        if (in.rideVel.y > 0) vel.y += in.rideVel.y;
+    } else if (in.riding && standing) {
+        world.moveBox(pos, half, in.rideDelta, in.rideIndex);
+    }
+
     // --- Gravity and collision.
     vel.y = std::max(vel.y - t.gravity * dt, -t.maxFallSpeed);
     bool wasGrounded = grounded;
@@ -101,6 +115,10 @@ void Character::update(float dt, const CharacterInput& in, const CollisionWorld&
         grounded = false;
     }
     if (hit.hitCeiling && vel.y > 0) vel.y = 0;
+    // A platform that moved into him (he was not standing on it, or a wall
+    // stopped the carry short of its full move) pushes him out. The push
+    // stops at other solid things, so he is not shoved through a wall.
+    world.pushOutOfPlatforms(pos, half);
 }
 
 } // namespace eng

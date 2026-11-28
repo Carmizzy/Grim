@@ -4,7 +4,7 @@
 //
 //   scene_preview <assets/platformer folder> <scenario> <output prefix>
 //
-// Scenarios: hurt, roll, kinds, hit, perch, fire, swing, bat, pack, ranged
+// Scenarios: hurt, roll, kinds, hit, perch, fire, swing, bat, pack, ranged, platform
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -18,7 +18,7 @@ using namespace preview;
 
 int main(int argc, char** argv) {
     if (argc < 4) {
-        std::fprintf(stderr, "usage: scene_preview <assets/platformer> <hurt|roll|kinds|hit> <out prefix>\n");
+        std::fprintf(stderr, "usage: scene_preview <assets/platformer> <hurt|roll|kinds|hit|platform> <out prefix>\n");
         return 2;
     }
     std::string scenario = argv[2], prefix = argv[3];
@@ -83,7 +83,7 @@ int main(int argc, char** argv) {
             ++have;
         }
     };
-    if (g->demons.empty() && scenario != "horde") {
+    if (g->demons.empty() && scenario != "horde" && scenario != "platform") {
         std::fprintf(stderr, "this level has no enemies to preview (The Cell starts empty): use SCENE_LEVEL=level1.txt\n");
         return 2;
     }
@@ -375,6 +375,24 @@ int main(int argc, char** argv) {
             e.frame(frame, in);
             frameUp();
             if (i % 2 == 0) shot();
+        }
+    } else if (scenario == "platform") {
+        // The graveyard's moving slab, with Grim standing on it. Demons are
+        // already switched off above. A handful of frames as it rises.
+        if (g->world.platforms.empty()) {
+            std::fprintf(stderr, "this level has no moving platform (the demo is in level1.txt: SCENE_LEVEL=level1.txt)\n");
+            return 2;
+        }
+        const eng::MovingPlatform& p = g->world.platforms[0];
+        g->player.teleport(p.center + Vec3(0, p.half.y + g->player.half.y + 0.05f, 0));
+        // Low and to the side, so the rise reads against the grass and the
+        // tombstones instead of the camera climbing with him.
+        g->camera.yaw = 1.35f;
+        g->camera.pitch = 0.12f;
+        g->camera.distance = 16.0f;
+        for (int i = 0; i < 180; ++i) {
+            e.frame(frame, in);
+            if (i % 30 == 0) shot();
         }
     } else {
         std::fprintf(stderr, "unknown scenario %s\n", scenario.c_str());

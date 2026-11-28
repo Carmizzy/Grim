@@ -3,6 +3,10 @@
 #   spawn  x y z                     where Grim starts (y is his middle)
 #   sky    r g b                     sky colour
 #   box    x y z   sx sy sz   r g b  a solid block: centre, size, colour
+#   platform SX SY SZ  R G B  SPEED PAUSE
+#   point  x y z                     one point of the platform's path (at least two).
+#                                    SPEED is metres per second, PAUSE is seconds
+#                                    it waits at each point, then it comes back.
 #   demon  type x y z  [souls]       a demon: its kind (see demons.txt), where
 #                                    it hovers, and how many souls it holds
 #
@@ -84,3 +88,13 @@ demon soul_hound   1.5 0.56 -6.5
 demon soul_hound   2   0.56 -10     # with the swarm
 demon soul_hound   4   0.56 -10
 demon soul_hound   8.5 0.56 2.5     # with the three on the right
+
+# A moving platform, only in this test level (not in the hub or The Cell).
+# Bobby's call: a tan slab in the back-right corner of the grass. It rises,
+# slides, and comes back, pausing at each point. From the start (around
+# x 0, z 10) that corner is about x 16, z 18: turn so the stone steps are
+# behind you and walk to the right. F1 prints Grim's position.
+platform  4 0.5 4   196 154 96   1.5  0.75
+point     16 -0.25 18
+point     16  2.75 18
+point     10  2.75 18

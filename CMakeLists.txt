@@ -34,7 +34,7 @@ add_executable(rig_preview tools/rig_preview.cpp)
 target_link_libraries(rig_preview PRIVATE engine_core)
 
 # --- Scene preview tool: runs the game with scripted input and saves frames.
-#     scene_preview <assets/platformer> <hurt|roll|kinds|hit> <out prefix>
+#     scene_preview <assets/platformer> <hurt|roll|kinds|hit|platform> <out prefix>
 add_executable(scene_preview tools/scene_preview.cpp)
 target_link_libraries(scene_preview PRIVATE reaper_game)
 
