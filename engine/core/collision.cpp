@@ -77,11 +77,22 @@ bool overlaps(const Vec3& pos, const Vec3& half, const AABB& b) {
 }
 } // namespace
 
-MoveResult CollisionWorld::moveBox(Vec3& pos, const Vec3& half, const Vec3& delta) const {
+MoveResult CollisionWorld::moveBox(Vec3& pos, const Vec3& half, const Vec3& delta, int ignorePlatform) const {
     MoveResult result;
     float biggest = std::max({std::fabs(delta.x), std::fabs(delta.y), std::fabs(delta.z)});
     int steps = std::max(1, static_cast<int>(std::ceil(biggest / kMaxStep)));
     Vec3 d = delta * (1.0f / static_cast<float>(steps));
+    // Static boxes and platforms are the same shape. The platform a rider is
+    // being carried on is skipped: it has already moved, and he is being
+    // moved with it, so it must not count as a wall in his way.
+    auto eachBox = [&](auto&& fn) {
+        for (const AABB& b : boxes) fn(b);
+        for (int i = 0; i < static_cast<int>(platforms.size()); ++i) {
+            if (i == ignorePlatform) continue;
+            const MovingPlatform& p = platforms[static_cast<size_t>(i)];
+            fn(AABB{p.center, p.half});
+        }
+    };
 
     for (int s = 0; s < steps; ++s) {
         // One axis at a time: move, then push back out of anything entered.
@@ -94,11 +105,12 @@ MoveResult CollisionWorld::moveBox(Vec3& pos, const Vec3& half, const Vec3& delt
                 pos.x = was;
                 result.hitWall = true;
             }
-            for (const AABB& b : boxes)
+            eachBox([&](const AABB& b) {
                 if (overlaps(pos, half, b)) {
                     pos.x = d.x > 0 ? b.center.x - b.half.x - half.x : b.center.x + b.half.x + half.x;
                     result.hitWall = true;
                 }
+            });
         }
         if (d.z != 0) {
             float was = pos.z;
@@ -107,11 +119,12 @@ MoveResult CollisionWorld::moveBox(Vec3& pos, const Vec3& half, const Vec3& delt
                 pos.z = was;
                 result.hitWall = true;
             }
-            for (const AABB& b : boxes)
+            eachBox([&](const AABB& b) {
                 if (overlaps(pos, half, b)) {
                     pos.z = d.z > 0 ? b.center.z - b.half.z - half.z : b.center.z + b.half.z + half.z;
                     result.hitWall = true;
                 }
+            });
         }
         if ((d.x != 0 || d.z != 0) && !solids.empty() && pushOut(pos, half, std::max(half.x, half.z), solids))
             result.hitWall = true;
@@ -137,7 +150,7 @@ MoveResult CollisionWorld::moveBox(Vec3& pos, const Vec3& half, const Vec3& delt
                         result.hitGround = true;
                     }
                 }
-            for (const AABB& b : boxes)
+            eachBox([&](const AABB& b) {
                 if (overlaps(pos, half, b)) {
                     if (d.y > 0) {
                         pos.y = b.center.y - b.half.y - half.y;
@@ -147,6 +160,7 @@ MoveResult CollisionWorld::moveBox(Vec3& pos, const Vec3& half, const Vec3& delt
                         result.hitGround = true;
                     }
                 }
+            });
         }
     }
     return result;
@@ -172,6 +186,13 @@ bool CollisionWorld::groundBelow(const Vec3& pos, const Vec3& half, float& outY)
         if (s.ymax > feet + 0.05f || !s.touches(pos.x, pos.z, r)) continue;
         if (!found || s.ymax > outY) { outY = s.ymax; found = true; }
     }
+    for (const MovingPlatform& p : platforms) {
+        if (std::fabs(pos.x - p.center.x) >= half.x + p.half.x) continue;
+        if (std::fabs(pos.z - p.center.z) >= half.z + p.half.z) continue;
+        float top = p.center.y + p.half.y;
+        if (top > feet + 0.05f) continue;
+        if (!found || top > outY) { outY = top; found = true; }
+    }
     return found;
 }
 
@@ -184,6 +205,9 @@ bool CollisionWorld::solidAt(const Vec3& p) const {
     for (const AABB& b : boxes)
         if (std::fabs(p.x - b.center.x) < b.half.x && std::fabs(p.y - b.center.y) < b.half.y &&
             std::fabs(p.z - b.center.z) < b.half.z) return true;
+    for (const MovingPlatform& plat : platforms)
+        if (std::fabs(p.x - plat.center.x) < plat.half.x && std::fabs(p.y - plat.center.y) < plat.half.y &&
+            std::fabs(p.z - plat.center.z) < plat.half.z) return true;
     for (const Solid& s : solids)
         if (p.y > s.ymin && p.y < s.ymax && p.x >= s.minX && p.x <= s.maxX && p.z >= s.minZ && p.z <= s.maxZ &&
             s.inside(p.x, p.z)) return true;
@@ -339,6 +363,133 @@ bool CollisionWorld::loadHeightfield(const std::string& path, std::string* error
         return fail("cut short");
     ground = std::move(g);
     return true;
+}
+
+void MovingPlatform::reset() {
+    center = points.empty() ? Vec3() : points.front();
+    prevCenter = center;
+    delta = {};
+    velocity = {};
+    leg = 0;
+    dir = 1;
+    along = 0;
+    wait = 0;
+}
+
+void MovingPlatform::advance(float dt) {
+    Vec3 start = center;
+    delta = {};
+    velocity = {};
+    if (points.size() < 2 || speed <= 1e-6f || dt <= 0) return;
+    float left = dt;
+    // A step can finish a leg, wait out a pause, and start the next leg.
+    // The guard stops a path of zero-length legs from spinning forever.
+    for (int guard = 0; guard < 16 && left > 1e-8f; ++guard) {
+        if (wait > 0) {
+            float use = wait < left ? wait : left;
+            wait -= use;
+            left -= use;
+            continue;
+        }
+        int last = static_cast<int>(points.size()) - 1;
+        int next = leg + dir;
+        if (next < 0 || next > last) {
+            dir = -dir;
+            next = leg + dir;
+            if (next < 0 || next > last) break;
+        }
+        Vec3 a = points[static_cast<size_t>(leg)];
+        Vec3 b = points[static_cast<size_t>(next)];
+        Vec3 ab = b - a;
+        float len = length(ab);
+        if (len < 1e-5f) {
+            leg = next;
+            along = 0;
+            if (next == 0 || next == last) dir = next == 0 ? 1 : -1;
+            wait = pause;
+            continue;
+        }
+        float remain = len - along;
+        if (remain < 0) remain = 0;
+        if (speed * left < remain) {
+            along += speed * left;
+            center = a + ab * (along / len);
+            left = 0;
+        } else {
+            left -= remain / speed;
+            center = b;
+            along = 0;
+            leg = next;
+            // Ends turn around after the pause. Middle points keep going.
+            if (next == 0 || next == last) dir = next == 0 ? 1 : -1;
+            wait = pause;
+        }
+    }
+    delta = center - start;
+    velocity = delta * (1.0f / dt);
+}
+
+void CollisionWorld::holdPlatforms() {
+    for (MovingPlatform& p : platforms) p.prevCenter = p.center;
+}
+
+int CollisionWorld::platformUnder(const Vec3& pos, const Vec3& half) const {
+    int found = -1;
+    float best = 0;
+    float feet = pos.y - half.y;
+    for (int i = 0; i < static_cast<int>(platforms.size()); ++i) {
+        const MovingPlatform& p = platforms[static_cast<size_t>(i)];
+        float top = p.center.y + p.half.y;
+        // Above his feet: he is not standing on it. Too far below: it is a
+        // lower floor, not the one holding him this step.
+        if (top > feet + 0.05f || feet - top > 0.08f) continue;
+        if (std::fabs(pos.x - p.center.x) >= half.x + p.half.x) continue;
+        if (std::fabs(pos.z - p.center.z) >= half.z + p.half.z) continue;
+        if (found >= 0 && top <= best) continue;
+        best = top;
+        found = i;
+    }
+    return found;
+}
+
+PlatformRide CollisionWorld::stepPlatforms(float dt, const Vec3& pos, const Vec3& half, bool grounded) {
+    PlatformRide ride;
+    if (grounded) ride.index = platformUnder(pos, half);
+    for (MovingPlatform& p : platforms) {
+        p.prevCenter = p.center;
+        p.advance(dt);
+    }
+    if (ride.index >= 0) {
+        const MovingPlatform& p = platforms[static_cast<size_t>(ride.index)];
+        ride.riding = true;
+        ride.delta = p.delta;
+        ride.velocity = p.velocity;
+    }
+    return ride;
+}
+
+void CollisionWorld::pushOutOfPlatforms(Vec3& pos, const Vec3& half) const {
+    // A few passes: leaving one platform can leave him inside another.
+    for (int pass = 0; pass < 3; ++pass) {
+        bool any = false;
+        for (int i = 0; i < static_cast<int>(platforms.size()); ++i) {
+            const MovingPlatform& p = platforms[static_cast<size_t>(i)];
+            AABB b{p.center, p.half};
+            if (!overlaps(pos, half, b)) continue;
+            float dx = (half.x + b.half.x) - std::fabs(pos.x - b.center.x);
+            float dy = (half.y + b.half.y) - std::fabs(pos.y - b.center.y);
+            float dz = (half.z + b.half.z) - std::fabs(pos.z - b.center.z);
+            // Out along the shallowest overlap, so a brush on the side
+            // shoves him sideways and a rise from below lifts him.
+            Vec3 push;
+            if (dx <= dy && dx <= dz) push.x = pos.x >= b.center.x ? dx : -dx;
+            else if (dy <= dz) push.y = pos.y >= b.center.y ? dy : -dy;
+            else push.z = pos.z >= b.center.z ? dz : -dz;
+            moveBox(pos, half, push, i);
+            any = true;
+        }
+        if (!any) break;
+    }
 }
 
 } // namespace eng

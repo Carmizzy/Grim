@@ -35,6 +35,15 @@ struct CharacterInput {
     // instead of the tuning values (negative = use the tuning).
     float speed = -1;
     float accel = -1;
+    // Set when he starts the step standing on a moving platform. rideDelta is
+    // how far that platform moved this step; rideVel is its speed. He is
+    // carried by the delta. A jump keeps the sideways speed and any upward
+    // speed, so leaving the platform carries that momentum. rideIndex is the
+    // platform to ignore while being carried (it must not block him).
+    bool riding = false;
+    int rideIndex = -1;
+    Vec3 rideDelta;
+    Vec3 rideVel;
 };
 
 class Character {

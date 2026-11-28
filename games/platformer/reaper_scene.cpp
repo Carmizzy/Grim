@@ -306,6 +306,7 @@ bool ReaperScene::reload() {
     levelBoxes_.clear();
     world.boxes.clear();
     world.solids.clear();
+    world.platforms.clear();
     mapModel_ = nullptr;
     collisionFile_.clear();
     groundFile_.clear();
@@ -317,8 +318,24 @@ bool ReaperScene::reload() {
     hordeQueue_.clear();
     hordeState_ = HordeState::Off;
     demons.clear();
+    int openPlatform = -1;    // the platform whose point lines are still being read
+    int platformLine = 0;
+    auto closePlatform = [&]() {
+        if (openPlatform < 0) return;
+        MovingPlatform& p = world.platforms[static_cast<size_t>(openPlatform)];
+        if (p.points.size() < 2) {
+            if (error_.empty())
+                error_ = levelFile_ + " line " + std::to_string(platformLine) +
+                         ": platform needs at least two point lines";
+            world.platforms.pop_back();
+        } else {
+            p.reset();
+        }
+        openPlatform = -1;
+    };
     for (const DataLine& l : level.lines) {
         const std::string& k = l.key();
+        if (k != "platform" && k != "point") closePlatform();
         if (k == "spawn") {
             spawn_ = vec(l, 1);
             spawnFacing_ = l.tokens.size() > 4 ? radians(l.num(4)) : -1000.0f;
@@ -328,6 +345,41 @@ bool ReaperScene::reload() {
             AABB b{vec(l, 1), vec(l, 4) * 0.5f};
             levelBoxes_.push_back({b, rgb(l, 7)});
             world.boxes.push_back(b);
+        } else if (k == "platform") {
+            // platform SX SY SZ R G B SPEED PAUSE, then point lines: the path.
+            // SPEED is metres per second, PAUSE is seconds waited at each point.
+            closePlatform();
+            platformLine = l.lineNumber;
+            if (l.tokens.size() < 9) {
+                if (error_.empty())
+                    error_ = levelFile_ + " line " + std::to_string(l.lineNumber) +
+                             ": platform needs SX SY SZ R G B SPEED PAUSE";
+            } else {
+                Vec3 size = vec(l, 1);
+                MovingPlatform p;
+                p.half = size * 0.5f;
+                p.color = rgb(l, 4);
+                p.speed = l.num(7);
+                p.pause = l.num(8);
+                if (!(size.x > 0 && size.y > 0 && size.z > 0) || p.speed < 0 || p.pause < 0) {
+                    if (error_.empty())
+                        error_ = levelFile_ + " line " + std::to_string(l.lineNumber) +
+                                 ": platform size must be positive, speed and pause cannot be negative";
+                }
+                world.platforms.push_back(p);
+                openPlatform = static_cast<int>(world.platforms.size()) - 1;
+            }
+        } else if (k == "point") {
+            if (openPlatform < 0) {
+                if (error_.empty())
+                    error_ = levelFile_ + " line " + std::to_string(l.lineNumber) +
+                             ": point needs a platform line first";
+            } else if (l.tokens.size() < 4) {
+                if (error_.empty())
+                    error_ = levelFile_ + " line " + std::to_string(l.lineNumber) + ": point needs X Y Z";
+            } else {
+                world.platforms[static_cast<size_t>(openPlatform)].points.push_back(vec(l, 1));
+            }
         } else if (k == "map") {
             // The level's look: a model drawn where it was made (no bones move).
             mapModel_ = model(l.str(1));
@@ -388,6 +440,7 @@ bool ReaperScene::reload() {
             error_ = levelFile_ + " line " + std::to_string(l.lineNumber) + ": unknown keyword '" + k + "'";
         }
     }
+    closePlatform();
     levelDemons_ = static_cast<int>(demons.size());
     // Horde rules, for a level with an altar.
     hordeRules = HordeRules();
@@ -447,6 +500,8 @@ void ReaperScene::restart() {
         camera.yaw = wrapAngle(spawnFacing_ + PI);   // behind him
     }
     prevPos_ = spawn_;
+    // R puts the platforms back at their first point, with him.
+    for (MovingPlatform& p : world.platforms) p.reset();
     cameraYSet_ = false;
     flip_ = 1.0f;
     current_ = last_ = -1;
@@ -647,6 +702,9 @@ void ReaperScene::snapshot() {
 void ReaperScene::fixedUpdate(Engine&, float dt, const Input& in) {
     clock_ += dt;
     snapshot();
+    // So a step that returns early (a freeze, the horde choice, a fade) draws
+    // platforms where they are, instead of smearing the last move.
+    world.holdPlatforms();
     if (in.restartPressed) restart();
     if (in.debugPressed) debug_ = !debug_;
     if (in.godPressed) godMode = !godMode;
@@ -722,6 +780,10 @@ void ReaperScene::fixedUpdate(Engine&, float dt, const Input& in) {
 
     // Movement is relative to where the camera is looking.
     prevPos_ = player.pos;
+    // Platforms move first, then Grim. If he is standing on one he is carried
+    // by its delta inside player.update, through the same collision as a
+    // normal move, so a wall stops him.
+    PlatformRide ride = world.stepPlatforms(dt, player.pos, player.half, player.grounded);
     Vec3 dir = camera.right() * in.moveX + camera.forward() * in.moveY;
     moveWish_ = dir;
 
@@ -742,6 +804,10 @@ void ReaperScene::fixedUpdate(Engine&, float dt, const Input& in) {
     ci.moveZ = dir.z;
     ci.jumpPressed = in.jumpPressed;
     ci.jumpHeld = in.jumpHeld;
+    ci.riding = ride.riding;
+    ci.rideIndex = ride.index;
+    ci.rideDelta = ride.delta;
+    ci.rideVel = ride.velocity;
     if (const AttackDef* a = currentAttack()) {
         // Attacks plant Grim: he only steps forward at the start of each one.
         float progress = attackClock_ / a->time;

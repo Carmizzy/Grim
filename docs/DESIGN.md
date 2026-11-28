@@ -60,6 +60,8 @@ before any code was written.
   a JSON dependency. Files hot-reload every half second.
 - **Box-only collision.** The level and the character are axis-aligned boxes.
   Simple and reliable, but it means no slopes or rotated platforms yet.
+  Moving platforms are in: still axis-aligned boxes, travelling a path
+  (see below). Slopes are not.
 - **Demons hover at a home spot and fly straight at Grim** when he comes
   close. Touching one knocks Grim back; there is no health or death yet.
 - **The scythe hits everything in reach inside an attack's arc** during its
@@ -233,6 +235,15 @@ before any code was written.
 - **`rig_preview`** draws any animation to an image using the engine's own
   animation code and a software renderer. It is how the assistant checks
   poses without a screen.
+- **Moving platforms.** A level can list a solid slab that travels a path
+  of points and back, waiting at each point. Grim stands on it and is
+  carried; a jump leaves it and keeps its sideways (and upward) speed; it
+  cannot push him through a wall or a ceiling. Bobby's calls: it ping-pongs
+  rather than looping, pauses at every point, only Grim rides (enemies
+  collide but are not carried), and it freezes while the game is waiting
+  (a hit, the horde choice, a fade, Grim dead). The one in the game so far
+  is in the old graveyard test level only, so the hub and The Cell are
+  unchanged. Slopes are still not built.
 
 ## Death's Bungalow (main hub)
 
@@ -385,7 +396,7 @@ fireball, keeps 9 m off, 0.7 s aim.
    dialogue boxes, a non-player character, and a stage exit that loads the
    next level file.
 5. Death's upgrade shop: spend souls on upgrades, and save progress to disk.
-6. Moving platforms and slopes (the camera now keeps out of walls).
+6. Slopes (moving platforms are in; the camera keeps out of walls).
    The Cell: the door to the Hub, torchlight, the altar's model.
 7. Sound and music.
 8. A second tiny game launched from inside Grim, to prove the minigame hook.

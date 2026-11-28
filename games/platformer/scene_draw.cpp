@@ -63,6 +63,11 @@ void ReaperScene::draw(Engine&, Renderer& r, float alpha) {
     }
     for (const LevelBox& b : levelBoxes_)
         r.drawShape(Shape::Box, Mat4::translate(b.box.center) * Mat4::scale(b.box.half * 2.0f), b.color);
+    // Between steps, like Grim: prev at the start of the step, current at the end.
+    for (const MovingPlatform& p : world.platforms) {
+        Vec3 c = lerp(p.prevCenter, p.center, alpha);
+        r.drawShape(Shape::Box, Mat4::translate(c) * Mat4::scale(p.half * 2.0f), p.color);
+    }
 
     float t = static_cast<float>(clock_);
     for (size_t i = 0; i < souls.size(); ++i) {

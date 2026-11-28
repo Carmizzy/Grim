@@ -176,6 +176,23 @@ Hara without Grim. Her settings are the `hara_*` and `fireball_*` lines in
   `solidAt`/`clearTo` are point and line checks (the camera uses `clearTo`
   in `scene_draw.cpp`, coming in at once and easing out). `testSolids`
   covers the maths.
+- Moving platforms (level lines `platform SX SY SZ R G B SPEED PAUSE` then
+  `point X Y Z`, at least two). A solid axis-aligned box. It goes along the
+  points at SPEED metres per second, waits PAUSE seconds at each point, then
+  comes back (Bobby's call: ping-pong, pause at every point including the
+  middle, no loop). `CollisionWorld::stepPlatforms` moves them; Grim is
+  carried when he started the step standing on one, through `moveBox`, so a
+  wall or ceiling stops him and a platform falling through the floor leaves
+  him on the floor. A jump keeps the platform's sideways speed and any
+  upward speed, not its downward speed (Bobby's call). One that slides into
+  him from the side pushes him out, and that push stops at other solids.
+  Enemies are not carried (Bobby's call): they collide with a platform but
+  do not ride it. Platforms freeze while the world waits (hit stop, the
+  horde choice, a level fade, Grim dead) and go back to their first point
+  on restart. They store `prevCenter` and are drawn with the step alpha, and
+  the carry is the same delta, so a rider does not jitter. The demo slab is
+  only in `level1.txt` (the old graveyard, not a place the game starts).
+  `testMovingPlatforms`. Slopes are still not done.
 - `tools/blend_collision.py` splits the `COL_` meshes into connected pieces,
   checks each is an upright prism, and cancels side faces where blocks of
   one piece touch (opposite-facing, area-weighted), so only outlines remain.

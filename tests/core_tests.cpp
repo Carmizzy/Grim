@@ -2547,6 +2547,202 @@ static void testHara() {
     CHECK(g->haraWithGrim);
 }
 
+// Same order as ReaperScene::fixedUpdate: move the platforms, then the character,
+// carrying him when he started the step standing on one.
+static void stepRider(CollisionWorld& w, Character& c, const CharacterTuning& t, float dt, CharacterInput in = {}) {
+    PlatformRide ride = w.stepPlatforms(dt, c.pos, c.half, c.grounded);
+    in.riding = ride.riding;
+    in.rideIndex = ride.index;
+    in.rideDelta = ride.delta;
+    in.rideVel = ride.velocity;
+    c.update(dt, in, w, t);
+}
+
+static MovingPlatform makePlatform(Vec3 half, float speed, float pause, std::vector<Vec3> points) {
+    MovingPlatform p;
+    p.half = half;
+    p.speed = speed;
+    p.pause = pause;
+    p.points = std::move(points);
+    p.reset();
+    return p;
+}
+
+static void testMovingPlatforms() {
+    const float dt = 1.0f / 120.0f;
+
+    // The path is a function of time: same steps, same place, on the line
+    // between its points, waiting at a point for its pause.
+    {
+        CollisionWorld a, b;
+        a.platforms.push_back(makePlatform({1, 0.25f, 1}, 2, 0.5f, {{0, 0, 0}, {2, 0, 0}}));
+        b.platforms.push_back(makePlatform({1, 0.25f, 1}, 2, 0.5f, {{0, 0, 0}, {2, 0, 0}}));
+        for (int i = 0; i < 60; ++i) {   // 0.5 s at 2 m/s: halfway along a 2 m leg
+            a.stepPlatforms(dt, {}, {}, false);
+            b.stepPlatforms(dt, {}, {}, false);
+        }
+        CHECK(approx(a.platforms[0].center.x, 1.0f, 0.02f) && approx(a.platforms[0].center.y, 0) &&
+              approx(a.platforms[0].center.z, 0));
+        CHECK(approx(a.platforms[0].center.x, b.platforms[0].center.x) &&
+              approx(a.platforms[0].center.y, b.platforms[0].center.y));
+        for (int i = 0; i < 60; ++i) a.stepPlatforms(dt, {}, {}, false);   // arrives, and starts its pause
+        CHECK(approx(a.platforms[0].center.x, 2.0f, 0.02f));
+        for (int i = 0; i < 48; ++i) a.stepPlatforms(dt, {}, {}, false);   // 0.4 s into a 0.5 s pause
+        CHECK(approx(a.platforms[0].center.x, 2.0f, 0.02f));
+        Vec3 before = a.platforms[0].center;
+        a.stepPlatforms(dt, {}, {}, false);
+        // Drawn between steps: prev is where this step started.
+        CHECK(approx(a.platforms[0].prevCenter.x, before.x, 0.02f));
+    }
+    // It pauses in the middle of a longer path, then goes on, then comes back.
+    {
+        CollisionWorld w;
+        w.platforms.push_back(makePlatform({1, 0.25f, 1}, 2, 0.25f, {{0, 0, 0}, {1, 0, 0}, {1, 2, 0}}));
+        for (int i = 0; i < 60; ++i) w.stepPlatforms(dt, {}, {}, false);    // 0.5 s to the middle point
+        CHECK(approx(w.platforms[0].center.x, 1, 0.02f) && approx(w.platforms[0].center.y, 0, 0.02f));
+        for (int i = 0; i < 24; ++i) w.stepPlatforms(dt, {}, {}, false);    // still paused
+        CHECK(approx(w.platforms[0].center.y, 0, 0.02f));
+        for (int i = 0; i < 60; ++i) w.stepPlatforms(dt, {}, {}, false);    // pause ends, 0.5 s up the next leg
+        CHECK(approx(w.platforms[0].center.x, 1, 0.05f) && w.platforms[0].center.y > 0.5f);
+    }
+
+    CharacterTuning tuning;
+    // Standing on it: he is carried, and a draw between steps keeps his feet
+    // on the slab (the two moves match, so he does not jitter on top of it).
+    {
+        CollisionWorld w;
+        w.platforms.push_back(makePlatform({1.5f, 0.25f, 1.5f}, 2, 0, {{0, 2, 0}, {6, 2, 0}, {6, 5, 0}}));
+        Character c;
+        c.teleport({0, 2.25f + 0.9f, 0});
+        for (int i = 0; i < 30; ++i) stepRider(w, c, tuning, dt);
+        CHECK(c.grounded);
+        int slipped = 0;
+        for (int i = 0; i < 360; ++i) {   // 3 s: the flat leg, then the rise at the corner
+            Vec3 prevG = c.pos;
+            stepRider(w, c, tuning, dt);
+            const MovingPlatform& p = w.platforms[0];
+            for (float alpha : {0.0f, 0.5f, 1.0f}) {
+                Vec3 g = lerp(prevG, c.pos, alpha);
+                Vec3 pc = lerp(p.prevCenter, p.center, alpha);
+                float feet = g.y - c.half.y;
+                float top = pc.y + p.half.y;
+                if (std::fabs(feet - top) > 0.02f || std::fabs(g.x - pc.x) > 0.02f || std::fabs(g.z - pc.z) > 0.02f)
+                    ++slipped;
+            }
+        }
+        CHECK(slipped == 0 && c.grounded);
+        CHECK(c.pos.x > 2.0f);   // it actually took him somewhere
+    }
+    // Jumping off leaves the slab and keeps its sideways speed. Done early,
+    // while the path is still the flat leg (the ride above goes past the corner).
+    {
+        CollisionWorld w;
+        w.platforms.push_back(makePlatform({1.5f, 0.25f, 1.5f}, 2, 0, {{0, 2, 0}, {8, 2, 0}}));
+        Character c;
+        c.teleport({0, 2.25f + 0.9f, 0});
+        for (int i = 0; i < 40; ++i) stepRider(w, c, tuning, dt);
+        CHECK(c.grounded && c.pos.x > 0.2f);
+        float top = w.platforms[0].center.y + w.platforms[0].half.y;
+        CharacterInput jump;
+        jump.jumpPressed = true;
+        jump.jumpHeld = true;
+        stepRider(w, c, tuning, dt, jump);
+        CHECK(c.justJumped && !c.grounded);
+        CHECK(approx(c.vel.x, 2.0f, 0.2f));          // the leg is along +x at 2 m/s
+        CHECK(c.vel.y > 10.0f);                      // a real jump, not glued down
+        for (int i = 0; i < 15; ++i) stepRider(w, c, tuning, dt);
+        CHECK(!c.grounded);
+        CHECK(c.pos.y - c.half.y > top + 0.3f);
+    }
+
+    // A platform moving into a wall carries him up to the wall and stops.
+    // He stays on the near side.
+    {
+        CollisionWorld w;
+        w.platforms.push_back(makePlatform({1.2f, 0.2f, 1.2f}, 3, 0, {{0, 1, 0}, {8, 1, 0}}));
+        w.boxes.push_back({{3, 1.5f, 0}, {1, 2, 2}});   // left face at x = 2
+        Character c;
+        c.teleport({0, 1.2f + 0.9f, 0});
+        for (int i = 0; i < 240; ++i) stepRider(w, c, tuning, dt);
+        CHECK(c.pos.x + c.half.x <= 2.02f);
+        CHECK(c.pos.x < 2.0f);
+        CHECK(w.platforms[0].center.x > 3.0f);   // the platform itself keeps going
+    }
+    // Rising into a ceiling: his head stops on it.
+    {
+        CollisionWorld w;
+        w.platforms.push_back(makePlatform({1.2f, 0.2f, 1.2f}, 3, 0, {{0, 1, 0}, {0, 8, 0}}));
+        w.boxes.push_back({{0, 5, 0}, {3, 1.5f, 3}});   // bottom face at y = 3.5
+        Character c;
+        c.teleport({0, 1.2f + 0.9f, 0});
+        for (int i = 0; i < 240; ++i) stepRider(w, c, tuning, dt);
+        CHECK(c.pos.y + c.half.y <= 3.52f);
+        CHECK(w.platforms[0].center.y > 4.0f);
+    }
+    // Dropping through the floor leaves him standing on the floor.
+    {
+        CollisionWorld w;
+        w.boxes.push_back({{0, -0.5f, 0}, {6, 0.5f, 6}});
+        w.platforms.push_back(makePlatform({1.2f, 0.2f, 1.2f}, 4, 0, {{0, 2, 0}, {0, -4, 0}}));
+        Character c;
+        c.teleport({0, 2.2f + 0.9f, 0});
+        for (int i = 0; i < 240; ++i) stepRider(w, c, tuning, dt);
+        CHECK(c.grounded && approx(c.pos.y, 0.9f, 0.05f));
+    }
+    // Shoved from the side, he slides until a wall and does not pass through it.
+    {
+        CollisionWorld w;
+        w.boxes.push_back({{0, -0.5f, 0}, {20, 0.5f, 8}});          // floor, top at y = 0
+        w.boxes.push_back({{3.0f, 1.0f, 0}, {0.5f, 2, 2}});         // left face at x = 2.5
+        w.platforms.push_back(makePlatform({1, 0.9f, 1}, 3, 0, {{-3, 0.9f, 0}, {6, 0.9f, 0}}));
+        Character c;
+        c.teleport({0, 0.9f, 0});
+        for (int i = 0; i < 30; ++i) stepRider(w, c, tuning, dt);
+        for (int i = 0; i < 240; ++i) stepRider(w, c, tuning, dt);
+        CHECK(c.pos.x > 0.4f);
+        CHECK(c.pos.x + c.half.x <= 2.52f);
+    }
+
+    // The graveyard test level's slab is wired into the real step: Grim
+    // standing on it is carried, and a jump rises off it faster than it climbs.
+    {
+        Engine e;
+        auto owned = std::make_unique<ReaperScene>(std::string(ASSETS_DIR) + "/platformer", "level1.txt");
+        ReaperScene* g = owned.get();
+        e.push(std::move(owned));
+        if (!g->error().empty()) std::printf("platform data error: %s\n", g->error().c_str());
+        CHECK(g->error().empty());
+        CHECK(g->world.platforms.size() == 1);
+        CHECK(g->world.platforms[0].points.size() == 3);
+        CHECK(approx(g->world.platforms[0].speed, 1.5f) && approx(g->world.platforms[0].pause, 0.75f));
+        for (auto& d : g->demons) d.alive = false;
+        {
+            const MovingPlatform& p = g->world.platforms[0];
+            g->player.teleport(p.center + Vec3(0, p.half.y + g->player.half.y + 0.02f, 0));
+        }
+        Input in;
+        const float frame = 1.0f / 60.0f;
+        for (int i = 0; i < 30; ++i) e.frame(frame, in);
+        CHECK(g->player.grounded);
+        Vec3 p0 = g->player.pos;
+        Vec3 c0 = g->world.platforms[0].center;
+        for (int i = 0; i < 60; ++i) e.frame(frame, in);
+        Vec3 dp = g->player.pos - p0;
+        Vec3 dc = g->world.platforms[0].center - c0;
+        CHECK(approx(dp.x, dc.x, 0.05f) && approx(dp.y, dc.y, 0.05f) && approx(dp.z, dc.z, 0.05f));
+        CHECK(length(dc) > 0.4f && g->player.grounded && g->player.pos.y > 1.2f);
+        float py = g->player.pos.y;
+        float cy = g->world.platforms[0].center.y;
+        in.jumpPressed = true;
+        in.jumpHeld = true;
+        e.frame(frame, in);
+        in.jumpPressed = false;
+        for (int i = 0; i < 8; ++i) e.frame(frame, in);
+        CHECK(g->player.pos.y - py > g->world.platforms[0].center.y - cy + 0.25f);
+        CHECK(!g->player.grounded);
+    }
+}
+
 int main() {
     testMath();
     testQuat();
@@ -2575,6 +2771,7 @@ int main() {
     testSoulBatPack();
     testRangedBats();
     testHara();
+    testMovingPlatforms();
     std::printf("%d checks, %d failed\n", g_checks, g_failed);
     return g_failed == 0 ? 0 : 1;
 }
