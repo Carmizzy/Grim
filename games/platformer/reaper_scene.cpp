@@ -206,6 +206,11 @@ bool ReaperScene::reload() {
     DataFile typeFile;
     if (!typeFile.load(path("demons.txt")) && error_.empty()) error_ = "cannot open " + path("demons.txt");
     for (const DataLine& l : typeFile.lines) {
+        // A kind with no attack= warns this long before a touch hurts.
+        if (l.key() == "touch_windup") {
+            tuning.touchWindup = l.num(1);
+            continue;
+        }
         if (l.key() != "type" || l.size() < 15) {
             if (error_.empty()) error_ = l.where() + ": expected: type name health damage speed size body(r g b) wings(r g b) eyes(r g b)";
             continue;
@@ -240,6 +245,7 @@ bool ReaperScene::reload() {
             else if (key == "shot_size") t.shotSize = f;
             else if (key == "projectile") t.projectile = val;
             else if (key == "windup") t.windup = f;
+            else if (key == "strike") t.strike = f;
             else if (key == "lunge_speed") t.lungeSpeed = f;
             else if (key == "lunge_time") t.lungeTime = f;
             else if (key == "range") t.range = f;
@@ -259,6 +265,7 @@ bool ReaperScene::reload() {
             else if (key == "slash_damage") t.slashDamage = f;
             else if (key == "slash_windup") t.slashWindup = f;
             else if (key == "slash_time") t.slashTime = f;
+            else if (key == "slash_strike") t.slashStrike = f;
             else if (key == "charge_shots") t.chargeShots = static_cast<int>(f);
             else if (key == "charge_shot_at") t.chargeShotAt = f;
             else if (key == "charge_shot_spread") t.chargeShotSpread = f;
@@ -963,9 +970,16 @@ void ReaperScene::hitDemon(Demon& d, const AttackDef& a, const Vec3& facing) {
     d.hp -= a.damage;
     d.flash = 0.12f;
     if (demonTypes[d.type].swoop || demonTypes[d.type].ranged) {   // a hit breaks off its attack
+        // Backs away, including a warning that had not reached its bite yet,
+        // so the swing cannot finish after the flinch.
         d.mode = Demon::Mode::Recover;
         d.modeTimer = demonTypes[d.type].recover;
         d.cooldown = std::fmax(d.cooldown, 0.4f);
+    } else if (d.mode == Demon::Mode::Windup) {
+        // A plain touch's warning. Drop it, so the touch does not land
+        // once the flinch is over.
+        d.mode = Demon::Mode::Chase;
+        d.modeTimer = 0;
     }
     demonPlay(d, "hurt", true);
     d.barTimer = 3.0f;
@@ -1022,11 +1036,8 @@ void ReaperScene::hitDemon(Demon& d, const AttackDef& a, const Vec3& facing) {
         float give = 1.0f / demonTypes[d.type].size;
         d.push = (away * (4.0f + 3.0f * static_cast<float>(a.damage)) + Vec3(0, a.launch, 0)) * give;
         d.stun = a.launch > 0 ? 0.9f : 0.4f;
-        // A hit breaks off an attack it was winding up (or a spit on its way).
-        if (d.mode == Demon::Mode::Windup) {
-            d.mode = Demon::Mode::Chase;
-            d.modeTimer = 0;
-        }
+        // A spit on its way is dropped (the shot has not left yet). A swoop
+        // or ranged attack was already sent to Recover above.
         d.spitIn = -1;
     }
 }

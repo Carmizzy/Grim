@@ -32,6 +32,9 @@ struct GameTuning {
     float hurtStun = 0.3f;          // seconds he flinches and cannot act
     float respawnDelay = 2.0f;      // seconds after dying before he is back at the start
     float demonAttackCooldown = 1.2f; // seconds a demon waits between touches that hurt
+    // A kind with no attack= holds still this long before its touch can hurt
+    // (touch_windup in demons.txt). Bobby's call, owner to tune.
+    float touchWindup = 0.40f;
     int maxAttackers = 2;           // swooping enemies that may wind up or lunge at once (the rest circle)
     int maxRangedAttackers = 2;     // ranged enemies that may be aiming at once
     float demonSpacing = 1.3f;      // swooping enemies keep about this far apart (metres, at size 1)
@@ -72,6 +75,10 @@ struct DemonType {
     std::string model;         // model=FILE: its own rig file (else the stand-in demon, recoloured)
     bool swoop = false;        // attack=swoop: hovers, winds up, lunges to bite (else hurts on touch)
     float windup = 0.45f;      // windup=: seconds of warning before the lunge
+    // strike=: seconds into the lunge before the bite can hurt. The warning
+    // pose is windup=; this is the start of the dive itself, so a demon
+    // already on top of Grim does not connect the instant that pose ends.
+    float strike = 0;
     float lungeSpeed = 9.0f;   // lunge_speed=: metres per second
     float lungeTime = 0.35f;   // lunge_time=: seconds the lunge lasts
     float range = 3.0f;        // range=: how far off it hovers before lunging
@@ -112,6 +119,9 @@ struct DemonType {
     float slashDamage = 0;
     float slashWindup = 0.45f;
     float slashTime = 0.3f;
+    // slash_strike=: seconds into the swipe before the paw can hurt. The
+    // raise is slash_windup=; this is the start of the paw coming down.
+    float slashStrike = 0;
     int chargeShots = 0;
     float chargeShotAt = 0.33f;
     float chargeShotSpread = 1.3f;

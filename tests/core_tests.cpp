@@ -908,10 +908,12 @@ static void testCombat() {
     CHECK(g->player.grounded && approx(g->health, 100));
     auto run = [&](int frames) { for (int i = 0; i < frames; ++i) e.frame(frame, in); };
 
-    // A demon's touch: its kind's damage, the splash, then a grace period.
-    // No kind in the game hurts by touch any more (they bite, slash or shoot),
-    // but the rule stays for a new kind without attack=: for this test the
-    // Soul Bats (demons 0 and 4 here) are made touchers.
+    // A demon's touch: it warns first (touch_windup), then its kind's damage,
+    // the splash, then a grace period. No kind in the game hurts by touch any
+    // more (they bite, slash or shoot), but the rule stays for a new kind
+    // without attack=: for this test the Soul Bats (demons 0 and 4 here) are
+    // made touchers. The same-frame hit had to change: the touch now waits
+    // out the warning, or there is no telegraph.
     int toucher = g->demonTypeIndex("soul_bat");
     g->demonTypes[toucher].swoop = false;
     auto& d = g->demons[4];
@@ -920,21 +922,28 @@ static void testCombat() {
     d.hp = d.maxHp;
     d.stun = 0;
     d.cooldown = 0;
+    d.mode = ReaperScene::Demon::Mode::Chase;
     d.pos = g->player.pos + Vec3(0, 0.2f, 0.5f);         // right in his face
     e.frame(frame, in);
     float dmg = g->demonTypes[toucher].damage;
+    CHECK(d.mode == ReaperScene::Demon::Mode::Windup);
+    CHECK(approx(g->health, 100));                      // touching during the warning does not hurt
+    int quiet = static_cast<int>((g->tuning.touchWindup - 0.05f) * 60.0f);
+    run(quiet > 0 ? quiet : 1);
+    CHECK(d.mode == ReaperScene::Demon::Mode::Windup && approx(g->health, 100));
+    for (int i = 0; i < 20 && approx(g->health, 100); ++i) e.frame(frame, in);
     CHECK(approx(g->health, 100 - dmg));
     CHECK(g->particles.list.size() > 30 && g->screenFlash() > 0.5f && g->invulnerable());
     bool redNumber = false;
     for (const auto& n : g->damageNumbers) if (n.color.r > 200 && n.color.g < 120) redNumber = true;
     CHECK(redNumber);
-    run(10);
     CHECK(g->animation() == "hurt");
     // Another demon right there while he cannot be hurt: no damage.
     auto& d2 = g->demons[0];
     d2.alive = true;
     d2.hp = d2.maxHp;
     d2.stun = d2.cooldown = 0;
+    d2.mode = ReaperScene::Demon::Mode::Chase;
     d2.pos = g->player.pos + Vec3(0.3f, 0, 0);
     e.frame(frame, in);
     CHECK(approx(g->health, 100 - dmg));
@@ -954,12 +963,19 @@ static void testCombat() {
     CHECK(g->rolling());
     run(3);
     CHECK(g->invulnerable() && g->animation() == "roll");
+    // The roll's safe time is shorter than the real warning, so this check
+    // uses a short one: the touch is attempted while he is rolling, and the
+    // i-frames are what stop it.
+    float savedWind = g->tuning.touchWindup;
+    g->tuning.touchWindup = 0.06f;
     d2.alive = true;
     d2.hp = d2.maxHp;
     d2.stun = d2.cooldown = 0;
+    d2.mode = ReaperScene::Demon::Mode::Chase;
     float before = g->health;
     for (int i = 0; i < 12; ++i) { d2.pos = g->player.pos; e.frame(frame, in); }
     CHECK(approx(g->health, before));                    // rolled straight through it
+    g->tuning.touchWindup = savedWind;
     d2.alive = false;
     run(30);
     CHECK(!g->rolling());
@@ -1010,8 +1026,12 @@ static void testCombat() {
     d.alive = true;
     d.hp = d.maxHp;
     d.stun = d.cooldown = 0;
-    d.pos = g->player.pos + Vec3(0, 0.2f, 0.5f);
-    e.frame(frame, in);
+    d.mode = ReaperScene::Demon::Mode::Chase;
+    for (int i = 0; i < 90 && !g->dead(); ++i) {
+        d.pos = g->player.pos + Vec3(0, 0.2f, 0.5f);     // stays on him through the warning
+        d.stun = 0;
+        e.frame(frame, in);
+    }
     CHECK(g->dead() && approx(g->health, 0));
     d.alive = false;
     run(static_cast<int>(g->tuning.respawnDelay * 60) + 10);
@@ -1025,8 +1045,11 @@ static void testCombat() {
     run(100);
     d.alive = true;
     d.stun = d.cooldown = 0;
+    d.mode = ReaperScene::Demon::Mode::Chase;
     d.pos = g->player.pos;
-    run(5);
+    // Long enough for the warning to finish, so it is god mode stopping the
+    // touch and not the wind-up still playing.
+    run(static_cast<int>(g->tuning.touchWindup * 60.0f) + 15);
     CHECK(approx(g->health, g->maxHealth));
 
     // Grim's hits: heavier attacks show bigger numbers; demons of every kind die.
@@ -2547,6 +2570,132 @@ static void testHara() {
     CHECK(g->haraWithGrim);
 }
 
+static void testAttackWindup() {
+    // The swing itself is part of the warning. A Soul Bat with its mouth held
+    // on Grim's chest does no damage during the rear, and none during the
+    // start of the dive (strike=); the bite lands once that time is in.
+    // Staggering or killing it before then cancels the bite. These checks
+    // fail if contact hurts the moment the lunge begins.
+    Engine e;
+    auto owned = std::make_unique<ReaperScene>(std::string(ASSETS_DIR) + "/platformer", "level1.txt");
+    ReaperScene* g = owned.get();
+    e.push(std::move(owned));
+    Input in;
+    const float frame = 1.0f / 60.0f;
+    CHECK(g->error().empty());
+    auto run = [&](int frames) { for (int i = 0; i < frames; ++i) e.frame(frame, in); };
+    for (auto& od : g->demons) od.alive = false;
+    run(30);
+    for (const auto& t : g->demonTypes) {
+        if (t.swoop || t.meleeRange > 0) CHECK(t.strike >= 0.08f);
+        if (t.slashRange > 0) CHECK(t.slashStrike >= 0.08f);
+    }
+    CHECK(approx(g->tuning.touchWindup, 0.40f));
+
+    int bat = g->demonTypeIndex("soul_bat");
+    CHECK(bat >= 0);
+    if (bat < 0) return;
+    auto& d = g->demons[0];
+    CHECK(d.type == bat);
+    const auto& bt = g->demonTypes[bat];
+    auto putMouth = [&]() {
+        Vec3 bite = g->demonBitePoint(d);
+        d.pos += g->player.pos + Vec3(0, 0.2f, 0) - bite;
+        d.prevPos = d.pos;
+        d.lungeDir = Vec3();
+        d.push = Vec3();
+        d.stun = 0;
+    };
+    auto ready = [&]() {
+        d.alive = true;
+        d.hp = d.maxHp = 6;
+        d.cooldown = 0;
+        d.slash = 0;
+        d.animSpeed = 1;
+        d.engaged = 1;
+        putMouth();
+    };
+
+    g->godMode = false;
+    g->health = g->maxHealth = 1000;
+    ready();
+    d.mode = ReaperScene::Demon::Mode::Windup;
+    d.modeTimer = bt.windup;
+    d.anim.play("windup", true);
+    for (int i = 0; i < 18; ++i) {
+        putMouth();
+        e.frame(frame, in);
+    }
+    CHECK(d.mode == ReaperScene::Demon::Mode::Windup && approx(g->health, g->maxHealth));
+
+    // Straight into the dive, mouth still on him.
+    d.mode = ReaperScene::Demon::Mode::Lunge;
+    d.modeTimer = bt.lungeTime;
+    d.anim.play("lunge", true);
+    d.anim.update(0.01f);
+    bool early = false, landed = false;
+    for (int i = 0; i < 40 && !landed; ++i) {
+        putMouth();
+        // Read the timer before the step. A hit sends the demon to Recover,
+        // which overwrites it, so the timer afterwards is not how far the dive got.
+        float elapsed = bt.lungeTime - d.modeTimer;
+        float before = g->health;
+        e.frame(frame, in);
+        if (g->health < before) {
+            if (elapsed + frame < bt.strike - 0.01f) early = true;
+            else landed = true;
+        }
+    }
+    CHECK(!early && landed);
+    CHECK(approx(g->maxHealth - g->health, bt.damage));
+
+    g->godMode = true;
+    run(80);
+    g->godMode = false;
+    g->health = g->maxHealth;
+
+    // A light hit during the dive, before the bite (strike= stretched so the
+    // hit lands first). The bite must not follow.
+    float saved = g->demonTypes[bat].strike;
+    g->demonTypes[bat].strike = 0.50f;
+    ready();
+    d.mode = ReaperScene::Demon::Mode::Lunge;
+    d.modeTimer = bt.lungeTime;
+    d.anim.play("lunge", true);
+    g->player.facing = std::atan2(d.pos.x - g->player.pos.x, d.pos.z - g->player.pos.z);
+    in.attackPressed = true;
+    bool stillDiving = false;
+    for (int i = 0; i < 40; ++i) {
+        putMouth();
+        e.frame(frame, in);
+        in.attackPressed = false;
+        if (d.alive && d.mode == ReaperScene::Demon::Mode::Lunge && bt.lungeTime - d.modeTimer > 0.20f)
+            stillDiving = true;
+    }
+    CHECK(d.hp < 6 && !stillDiving && approx(g->health, g->maxHealth));
+
+    // Killed during the rear: no bite, even after the warning would have ended.
+    g->godMode = true;
+    run(50);
+    g->godMode = false;
+    g->health = g->maxHealth;
+    g->demonTypes[bat].strike = 0.80f;
+    ready();
+    d.hp = d.maxHp = 2;
+    d.mode = ReaperScene::Demon::Mode::Windup;
+    d.modeTimer = bt.windup;
+    d.anim.play("windup", true);
+    g->player.facing = std::atan2(d.pos.x - g->player.pos.x, d.pos.z - g->player.pos.z);
+    in.heavyPressed = true;
+    for (int i = 0; i < 70; ++i) {
+        if (d.alive) putMouth();
+        e.frame(frame, in);
+        in.heavyPressed = false;
+    }
+    CHECK(!d.alive && approx(g->health, g->maxHealth));
+    g->demonTypes[bat].strike = saved;
+}
+
 int main() {
     testMath();
     testQuat();
@@ -2560,6 +2709,7 @@ int main() {
     testGame();
     testCombos();
     testCombat();
+    testAttackWindup();
     testReloadKeepsModels();
     testSoulBat();
     testSoulHound();
