@@ -14,6 +14,19 @@ Color rgb(const DataLine& l, size_t i) {
     return {static_cast<std::uint8_t>(l.num(i, 200)), static_cast<std::uint8_t>(l.num(i + 1, 200)),
             static_cast<std::uint8_t>(l.num(i + 2, 200)), 255};
 }
+
+// The only list of level keywords. reload() handles each one, and
+// levelProblem() (the check before a portal or an exit travels) asks this
+// same function. A new keyword is added here and handled in reload(); a
+// keyword added only in the parser is refused on travel.
+bool levelKeyword(const std::string& k) {
+    static const char* names[] = {
+        "spawn", "sky", "box", "map", "ground", "collision", "demon",
+        "portal", "exit", "arrive", "altar", "horde_spawn"
+    };
+    for (const char* name : names) if (k == name) return true;
+    return false;
+}
 } // namespace
 
 void GameTuning::load(const DataFile& file) {
@@ -394,8 +407,12 @@ bool ReaperScene::reload() {
                     error_ = l.where() + ": unknown demon type '" + l.str(1) + "'";
             }
             demons.push_back(d);
+        } else if (!levelKeyword(k)) {
+            if (error_.empty())
+                error_ = levelFile_ + " line " + std::to_string(l.lineNumber) + ": unknown keyword '" + k + "'";
         } else if (error_.empty()) {
-            error_ = levelFile_ + " line " + std::to_string(l.lineNumber) + ": unknown keyword '" + k + "'";
+            // On the list, but no branch above handled it.
+            error_ = levelFile_ + " line " + std::to_string(l.lineNumber) + ": unhandled keyword '" + k + "'";
         }
     }
     levelDemons_ = static_cast<int>(demons.size());
@@ -504,13 +521,9 @@ std::string ReaperScene::levelProblem(const std::string& file) const {
     DataFile level;
     if (!level.load(path(file))) return "cannot open " + path(file);
     if (!level.error.empty()) return level.error;
-    auto known = [](const std::string& k) {
-        return k == "spawn" || k == "sky" || k == "box" || k == "map" || k == "ground" || k == "portal" ||
-               k == "exit" || k == "arrive" || k == "altar" || k == "horde_spawn" || k == "collision" || k == "demon";
-    };
     for (const DataLine& l : level.lines) {
         const std::string& k = l.key();
-        if (!known(k))
+        if (!levelKeyword(k))
             return file + " line " + std::to_string(l.lineNumber) + ": unknown keyword '" + k + "'";
         if ((k == "portal" || k == "exit") && l.str(5).empty())
             return file + " line " + std::to_string(l.lineNumber) + ": " + k + " needs x y z radius LEVEL";

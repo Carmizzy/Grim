@@ -167,7 +167,12 @@ Hara without Grim. Her settings are the `hara_*` and `fireball_*` lines in
 - Level keywords: `map FILE` (a rig model drawn at the origin, always at full
   detail: `Mat4::identity()`, detail 0), `collision FILE`, `spawn x y z
   [facing degrees]` (facing also puts the camera behind him), `sky`, `box`,
-  `demon`.
+  `demon`, and the ones below (`ground`, `portal`, `exit`, `arrive`,
+  `altar`, `horde_spawn`). They are one list, `levelKeyword()` in
+  `reaper_scene.cpp`. `reload()` handles each name, and `levelProblem()`
+  (the check before a portal or an exit travels) uses that same function.
+  A new keyword is added there and handled in `reload()`. A keyword added
+  only in the parser is refused on travel as an unknown keyword.
 - Collision (`collision.h`): `boxes` (AABBs, the old levels) and `solids`
   (upright prisms: an outline of edges in x/z, holes allowed, ymin..ymax).
   Movers are round seen from above (radius = max(half.x, half.z)): `moveBox`
