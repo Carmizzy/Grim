@@ -167,7 +167,12 @@ Hara without Grim. Her settings are the `hara_*` and `fireball_*` lines in
 - Level keywords: `map FILE` (a rig model drawn at the origin, always at full
   detail: `Mat4::identity()`, detail 0), `collision FILE`, `spawn x y z
   [facing degrees]` (facing also puts the camera behind him), `sky`, `box`,
-  `demon`.
+  `demon`, and the ones below (`ground`, `portal`, `exit`, `arrive`,
+  `altar`, `horde_spawn`). They are one list, `levelKeyword()` in
+  `reaper_scene.cpp`. `reload()` handles each name, and `levelProblem()`
+  (the check before a portal or an exit travels) uses that same function.
+  A new keyword is added there and handled in `reload()`. A keyword added
+  only in the parser is refused on travel as an unknown keyword.
 - Collision (`collision.h`): `boxes` (AABBs, the old levels) and `solids`
   (upright prisms: an outline of edges in x/z, holes allowed, ymin..ymax).
   Movers are round seen from above (radius = max(half.x, half.z)): `moveBox`
@@ -187,6 +192,22 @@ Hara without Grim. Her settings are the `hara_*` and `fireball_*` lines in
   `goToLevel` fades out (0.35 s), `finishTravel` reloads with
   `levelOverride_`, keeps souls and health, and places Grim by `arrivals_`.
   `testBungalow`.
+- A stage exit is the same kind of walk-in trigger for leaving a stage
+  (DESIGN.md next step 4: "a stage exit that loads the next level file").
+  Level line `exit x y z radius LEVEL`: LEVEL is the next level file, so
+  which stage follows which stays data. It works during a horde (the fight
+  belongs to the stage); a portal still does not. Bobby's call: collected
+  souls and his health go with him, and so does the session's best horde
+  round; the stage's enemies, loose souls, shots, the attack he was in and
+  the horde itself do not. He appears at the next level's `arrive` line for
+  the level he left, or at its spawn. A missing file, an unknown keyword, a
+  missing map/ground/collision file or an unknown demon type does not
+  switch: he stays, the error shows, and he has to step out of the trigger
+  before it will try again. Appearing inside an exit (the spawn, or that
+  refused trigger) does not send him on until he has stood outside one.
+  The swap takes a fresh snapshot, so the fade-in cannot draw one frame of
+  the place he left (`swapSettled`). Opt-in rooms `stage_exit_a.txt` and
+  `stage_exit_b.txt` are not loaded by the game. `testStageExit`.
 - Height-map ground (`Heightfield` in collision.h, level line `ground`): for
   maps without a collision mesh. `tools/blend_heightfield.py` rasterises the
   walkable objects' upward faces (4 samples per 0.25 m square, small holes

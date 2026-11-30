@@ -1,0 +1,24 @@
+# Opt-in test room for the stage exit. The game does not load this unless
+# tuning.txt's level line names it (or a test does). It is not a story stage.
+# Bobby's call: a plain room, so the exit can be tried without inventing a level.
+#
+#   exit  x y z radius LEVEL    walk into it to load that level file
+#
+# Walk the way Grim faces (toward +z). The gap between the pale posts is the exit.
+
+sky   48 40 82
+spawn 0 1.5 -6  0
+
+box   0 -0.5 0    30 1 24    64 70 96
+
+# Behind where he starts: something the exit must leave behind.
+demon soul_bat  0 1.2 -8  2
+
+# Off the path, so a test can start a horde and the exit can end it.
+altar  10 0 -2
+horde_spawn  12 0 -2
+
+# The gap between these posts. The trigger sits just this side of them.
+box  -1.6 1.2 8.8   0.6 2.4 0.6   214 206 176
+box   1.6 1.2 8.8   0.6 2.4 0.6   214 206 176
+exit  0 1.2 8  1.2  stage_exit_b.txt

@@ -381,9 +381,12 @@ fireball, keeps 9 m off, 0.7 s aim.
    trail for attacks, and sound.
 3. Scripted scenes (camera and characters following a script), used first for
    the demon-eats-a-soul introduction.
-4. Death's apartment as stage one, with Death kicking Grim out. Needs:
-   dialogue boxes, a non-player character, and a stage exit that loads the
-   next level file.
+4. Death's apartment as stage one, with Death kicking Grim out. The stage
+   exit is in: a level line `exit x y z radius LEVEL` loads the level file
+   it names (see AGENTS.md). Still open, and not built here: dialogue
+   boxes, a non-player character, and the apartment itself. Ask the owner
+   before inventing any of those. Bobby's call on the exit: souls and
+   health carry over; the stage's fight does not.
 5. Death's upgrade shop: spend souls on upgrades, and save progress to disk.
 6. Moving platforms and slopes (the camera now keeps out of walls).
    The Cell: the door to the Hub, torchlight, the altar's model.

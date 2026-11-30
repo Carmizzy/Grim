@@ -12,6 +12,7 @@
 #                                   degrees, 0 = +z)
 #   sky     r g b                   sky colour (also the colour far things fade to)
 #   portal  x y z radius LEVEL      walk into it to go to that level
+#   exit    x y z radius LEVEL      a stage exit: walk in to load that level file
 #   arrive  FROM x y z [facing]     where Grim appears coming back from FROM
 #
 # y is up, metres. The island's markers are in maps/deaths_bungalow/markers.txt:

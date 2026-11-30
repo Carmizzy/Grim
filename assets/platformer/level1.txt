@@ -5,6 +5,7 @@
 #   box    x y z   sx sy sz   r g b  a solid block: centre, size, colour
 #   demon  type x y z  [souls]       a demon: its kind (see demons.txt), where
 #                                    it hovers, and how many souls it holds
+#   exit   x y z radius LEVEL       walk into it to load that level file
 #
 # y is up. One unit is one metre. Grim is 1.8 tall, jumps about 3 high
 # and double-jumps about 5 high. He clears a gap of about 6 with a running jump.

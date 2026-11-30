@@ -1847,6 +1847,121 @@ static void testBungalow() {
     CHECK(length(Vec3(g->player.pos.x - 21.5f, 0, g->player.pos.z - 19.3f)) < 1.0f && g->player.grounded);
 }
 
+static void testStageExit() {
+    // A stage exit is a trigger in the level file. Walking into it loads the
+    // level file that line names. These rooms are opt-in (the game never
+    // starts in them). One step per frame so the check lands on the swap.
+    const float step = 1.0f / 120.0f;
+    Input in;
+    {
+        Engine e;
+        auto owned = std::make_unique<ReaperScene>(std::string(ASSETS_DIR) + "/platformer", "stage_exit_a.txt");
+        ReaperScene* g = owned.get();
+        e.push(std::move(owned));
+        CHECK(g->error().empty());
+        if (!g->error().empty()) std::printf("  %s\n", g->error().c_str());
+        // Short of the posts: standing here must not leave the room.
+        g->player.teleport(Vec3(0, 1.2f, 5));
+        for (int i = 0; i < 20; ++i) e.frame(step, in);
+        CHECK(!g->travelling() && g->levelFile() == "stage_exit_a.txt");
+
+        // A horde belongs to this stage. The exit has to work while it runs,
+        // and end it.
+        g->godMode = true;
+        g->player.teleport(Vec3(10, 1.5f, -2));
+        in.interactPressed = true;
+        e.frame(step, in);
+        in.interactPressed = false;
+        CHECK(g->hordeRunning() && g->hordeRound() == 1);
+
+        g->player.teleport(Vec3(0, 1.2f, 8));
+        in.attackPressed = true;
+        e.frame(step, in);
+        in.attackPressed = false;
+        CHECK(g->travelling() && g->attacking() && g->levelFile() == "stage_exit_a.txt");
+        g->soulsCollected = 11;
+        g->health = 40;
+        g->enemyShots.push_back({});
+        g->enemyShots.back().life = 5;
+        g->fireballs.push_back({});
+        g->fireballs.back().life = 5;
+        g->souls.push_back({});
+        g->souls.back().pos = Vec3(40, 4, 40);
+        g->damageNumbers.push_back({Vec3(0, 2, 0), "9", Color{255, 255, 255, 255}, 0.0f, 26});
+        int guard = 0;
+        while (g->levelFile() == "stage_exit_a.txt" && guard++ < 80) e.frame(step, in);
+        CHECK(g->levelFile() == "stage_exit_b.txt");
+        CHECK(g->error().empty());
+        if (!g->error().empty()) std::printf("  %s\n", g->error().c_str());
+        // The line named this file. He is at its spawn, facing the way it says.
+        CHECK(approx(g->player.pos.x, 4) && approx(g->player.pos.z, -3));
+        CHECK(approx(g->player.facing, 90.0f * PI / 180.0f, 0.02f));
+        // Bobby's call: collected souls and his wounds go with him.
+        CHECK(g->soulsCollected == 11 && approx(g->health, 40));
+        // The stage he left does not: its fight, its loose soul, its shots.
+        CHECK(!g->attacking() && !g->rolling() && !g->hordeRunning() && g->hordeRound() == 0);
+        CHECK(g->enemyShots.empty() && g->fireballs.empty() && g->souls.empty() && g->damageNumbers.empty());
+        CHECK(g->demons.size() == 1 && g->demonTypes[g->demons[0].type].name == "soul_hound");
+        CHECK(g->swapSettled());
+        for (int i = 0; i < 80 && g->travelling(); ++i) e.frame(step, in);
+        CHECK(!g->travelling() && g->levelFile() == "stage_exit_b.txt");
+        CHECK(g->soulsCollected == 11 && approx(g->health, 40));
+    }
+    auto refuse = [&](const char* level, const char* piece) {
+        Engine e;
+        auto owned = std::make_unique<ReaperScene>(std::string(ASSETS_DIR) + "/platformer", level);
+        ReaperScene* g = owned.get();
+        e.push(std::move(owned));
+        CHECK(g->error().empty());
+        g->soulsCollected = 4;
+        g->health = 70;
+        g->player.teleport(Vec3(0, 1.2f, 0));
+        e.frame(step, in);
+        g->player.teleport(Vec3(0, 1.2f, 4));
+        for (int i = 0; i < 100; ++i) e.frame(step, in);
+        CHECK(g->levelFile() == level);
+        CHECK(g->error().find(piece) != std::string::npos);
+        if (g->error().find(piece) == std::string::npos) std::printf("  error: %s\n", g->error().c_str());
+        CHECK(g->soulsCollected == 4 && approx(g->health, 70));
+        for (int i = 0; i < 120 && g->travelling(); ++i) e.frame(step, in);
+        CHECK(!g->travelling());
+        // Still in the room, and not sent off again while he stands there.
+        for (int i = 0; i < 40; ++i) e.frame(step, in);
+        CHECK(!g->travelling() && g->levelFile() == level && !g->world.boxes.empty());
+        CHECK(std::fabs(g->player.pos.z - 4.0f) < 1.5f && g->player.pos.y > 0);
+    };
+    refuse("stage_exit_gap.txt", "no_such_level.txt");
+    refuse("stage_exit_to_bad.txt", "unknown keyword");
+
+    {
+        Engine e;
+        auto owned = std::make_unique<ReaperScene>(std::string(ASSETS_DIR) + "/platformer", "stage_exit_broken.txt");
+        ReaperScene* g = owned.get();
+        e.push(std::move(owned));
+        CHECK(g->error().find("exit needs") != std::string::npos);
+        if (g->error().find("exit needs") == std::string::npos) std::printf("  error: %s\n", g->error().c_str());
+        for (int i = 0; i < 30; ++i) e.frame(step, in);
+        CHECK(!g->travelling() && g->levelFile() == "stage_exit_broken.txt" && !g->world.boxes.empty());
+    }
+    {
+        // Spawning inside an exit must not fling him straight into the next file.
+        Engine e;
+        auto owned = std::make_unique<ReaperScene>(std::string(ASSETS_DIR) + "/platformer", "stage_exit_spawn.txt");
+        ReaperScene* g = owned.get();
+        e.push(std::move(owned));
+        CHECK(g->error().empty());
+        for (int i = 0; i < 40; ++i) e.frame(step, in);
+        CHECK(!g->travelling() && g->levelFile() == "stage_exit_spawn.txt");
+        g->player.teleport(Vec3(0, 1.2f, 4));
+        e.frame(step, in);
+        g->player.teleport(Vec3(0, 1.2f, 0));
+        int guard = 0;
+        while (g->levelFile() == "stage_exit_spawn.txt" && guard++ < 80) e.frame(step, in);
+        CHECK(g->levelFile() == "stage_exit_b.txt");
+        CHECK(g->error().empty());
+    }
+}
+
 static void testSoulCats() {
     Engine e;
     auto owned = std::make_unique<ReaperScene>(std::string(ASSETS_DIR) + "/platformer", "level1.txt");
@@ -2566,6 +2681,7 @@ int main() {
     testSolids();
     testTheCell();
     testBungalow();
+    testStageExit();
     testHorde();
     testRedHound();
     testGoblins();

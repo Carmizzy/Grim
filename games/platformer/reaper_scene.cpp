@@ -4,6 +4,7 @@
 #include <cctype>
 #include <cstdio>
 #include <cstdlib>
+#include <filesystem>
 
 using namespace eng;
 
@@ -12,6 +13,19 @@ Vec3 vec(const DataLine& l, size_t i) { return {l.num(i), l.num(i + 1), l.num(i 
 Color rgb(const DataLine& l, size_t i) {
     return {static_cast<std::uint8_t>(l.num(i, 200)), static_cast<std::uint8_t>(l.num(i + 1, 200)),
             static_cast<std::uint8_t>(l.num(i + 2, 200)), 255};
+}
+
+// The only list of level keywords. reload() handles each one, and
+// levelProblem() (the check before a portal or an exit travels) asks this
+// same function. A new keyword is added here and handled in reload(); a
+// keyword added only in the parser is refused on travel.
+bool levelKeyword(const std::string& k) {
+    static const char* names[] = {
+        "spawn", "sky", "box", "map", "ground", "collision", "demon",
+        "portal", "exit", "arrive", "altar", "horde_spawn"
+    };
+    for (const char* name : names) if (k == name) return true;
+    return false;
 }
 } // namespace
 
@@ -311,11 +325,14 @@ bool ReaperScene::reload() {
     groundFile_.clear();
     world.ground = Heightfield();
     portals_.clear();
+    exits_.clear();
     arrivals_.clear();
     altarSet_ = false;
     hordeSpawns_.clear();
     hordeQueue_.clear();
     hordeState_ = HordeState::Off;
+    hordeRound_ = 0;
+    hordeTimer_ = 0;
     demons.clear();
     for (const DataLine& l : level.lines) {
         const std::string& k = l.key();
@@ -338,14 +355,20 @@ bool ReaperScene::reload() {
             groundFile_ = l.str(1);
             std::string err;
             if (!world.loadHeightfield(path(groundFile_), &err) && error_.empty()) error_ = err;
-        } else if (k == "portal") {
-            // portal x y z radius LEVEL: walking into it goes to that level.
+        } else if (k == "portal" || k == "exit") {
+            // portal / exit: x y z radius LEVEL. Walking into it loads that
+            // level file. The file on the line decides where it goes.
             Portal p;
             p.at = vec(l, 1);
             p.radius = l.num(4, 1.5f);
             p.level = l.str(5);
-            if (p.level.empty() && error_.empty()) error_ = l.where() + ": portal needs x y z radius LEVEL";
-            portals_.push_back(p);
+            if (p.level.empty()) {
+                if (error_.empty()) error_ = l.where() + ": " + k + " needs x y z radius LEVEL";
+            } else if (k == "portal") {
+                portals_.push_back(p);
+            } else {
+                exits_.push_back(p);
+            }
         } else if (k == "arrive") {
             // arrive FROM x y z [facing]: where Grim appears coming from that level.
             Arrival a;
@@ -384,8 +407,12 @@ bool ReaperScene::reload() {
                     error_ = l.where() + ": unknown demon type '" + l.str(1) + "'";
             }
             demons.push_back(d);
+        } else if (!levelKeyword(k)) {
+            if (error_.empty())
+                error_ = levelFile_ + " line " + std::to_string(l.lineNumber) + ": unknown keyword '" + k + "'";
         } else if (error_.empty()) {
-            error_ = levelFile_ + " line " + std::to_string(l.lineNumber) + ": unknown keyword '" + k + "'";
+            // On the list, but no branch above handled it.
+            error_ = levelFile_ + " line " + std::to_string(l.lineNumber) + ": unhandled keyword '" + k + "'";
         }
     }
     levelDemons_ = static_cast<int>(demons.size());
@@ -482,18 +509,64 @@ void ReaperScene::restart() {
     pendingFire_ = false;
     haraAnim_.play("perch", true);
     hitThisSwing_.assign(demons.size(), false);
+    travelArmed_ = false;
 }
 
 void ReaperScene::goToLevel(const std::string& file) {
     if (travelTo_.empty()) travelTo_ = file;
 }
 
+std::string ReaperScene::levelProblem(const std::string& file) const {
+    if (file.empty()) return "no level to load";
+    DataFile level;
+    if (!level.load(path(file))) return "cannot open " + path(file);
+    if (!level.error.empty()) return level.error;
+    for (const DataLine& l : level.lines) {
+        const std::string& k = l.key();
+        if (!levelKeyword(k))
+            return file + " line " + std::to_string(l.lineNumber) + ": unknown keyword '" + k + "'";
+        if ((k == "portal" || k == "exit") && l.str(5).empty())
+            return file + " line " + std::to_string(l.lineNumber) + ": " + k + " needs x y z radius LEVEL";
+        if (k == "map" || k == "ground" || k == "collision") {
+            std::error_code ec;
+            if (l.str(1).empty() || !std::filesystem::exists(path(l.str(1)), ec) || ec)
+                return file + " line " + std::to_string(l.lineNumber) + ": cannot open " + l.str(1);
+        }
+        if (k == "demon") {
+            const std::string& name = l.str(1);
+            bool numeric = !name.empty() && (std::isdigit(static_cast<unsigned char>(name[0])) || name[0] == '-' ||
+                                             name[0] == '+');
+            if (!numeric && demonTypeIndex(name) < 0)
+                return file + " line " + std::to_string(l.lineNumber) + ": unknown demon type '" + name + "'";
+        }
+    }
+    return "";
+}
+
+void ReaperScene::settleTravel() {
+    // This step already snapshotted the level he is leaving. Drawing at alpha
+    // 0 shows that snapshot, so take a new one or the fade-in starts on a
+    // frame of the old place, facing, and pose.
+    prevPos_ = player.pos;
+    snapshot();
+    camReach_ = 1;
+}
+
 void ReaperScene::finishTravel() {
+    std::string dest = travelTo_;
+    travelTo_.clear();
+    // He has to walk out and back in if this target is no good, and a spawn
+    // that sits inside the next level's exit must not chain on its own.
+    travelArmed_ = false;
+    std::string problem = levelProblem(dest);
+    if (!problem.empty()) {
+        error_ = problem;
+        return;
+    }
     std::string from = levelFile_;
     int souls = soulsCollected;
     float hp = health;
-    levelOverride_ = travelTo_;
-    travelTo_.clear();
+    levelOverride_ = dest;
     reload();
     watchFiles();
     soulsCollected = souls;          // his souls go with him...
@@ -501,11 +574,30 @@ void ReaperScene::finishTravel() {
     for (const Arrival& a : arrivals_)
         if (a.from == from) {
             player.teleport(a.at);
-            prevPos_ = a.at;
             player.facing = a.facing;
             camera.yaw = wrapAngle(a.facing + PI);
             break;
         }
+    settleTravel();
+}
+
+bool ReaperScene::swapSettled() const {
+    if (length(prevPos_ - player.pos) > 1e-3f) return false;
+    if (std::fabs(wrapAngle(player.facing - prevFacing_)) > 1e-3f) return false;
+    if (!heroAnim_.poseSettled() || !haraAnim_.poseSettled()) return false;
+    if (mapModel_ && !mapAnim_.poseSettled()) return false;
+    for (const Demon& d : demons) {
+        if (length(d.prevPos - d.pos) > 1e-3f) return false;
+        if (std::fabs(wrapAngle(d.facing - d.prevFacing)) > 1e-3f) return false;
+        if (!d.anim.poseSettled()) return false;
+    }
+    for (const Soul& s : souls)
+        if (length(s.prev - s.pos) > 1e-3f) return false;
+    for (const Fireball& f : fireballs)
+        if (length(f.prev - f.pos) > 1e-3f) return false;
+    for (const EnemyShot& s : enemyShots)
+        if (length(s.prev - s.pos) > 1e-3f) return false;
+    return true;
 }
 
 void ReaperScene::reloadKeepingDemons() {
@@ -710,15 +802,25 @@ void ReaperScene::fixedUpdate(Engine&, float dt, const Input& in) {
         return;
     }
     if (in.interactPressed && nearAltar() && !hordeRunning()) startHorde();
-    // Walking into a portal (not while a horde runs).
-    if (!hordeRunning())
-        for (const Portal& p : portals_) {
-            Vec3 off = player.pos - p.at;
-            if (std::sqrt(off.x * off.x + off.z * off.z) < p.radius && std::fabs(off.y) < 2.5f) {
-                goToLevel(p.level);
-                break;
-            }
-        }
+    // Walk-in triggers. 2.5 m of slack up and down so a marker at his feet
+    // or his chest both count, and a jump through one still catches.
+    auto inside = [](const Portal& p, const Vec3& pos) {
+        float dx = pos.x - p.at.x, dz = pos.z - p.at.z;
+        return std::sqrt(dx * dx + dz * dz) < p.radius && std::fabs(pos.y - p.at.y) < 2.5f;
+    };
+    const Portal* exitHit = nullptr;
+    const Portal* portalHit = nullptr;
+    for (const Portal& p : exits_)
+        if (inside(p, player.pos)) { exitHit = &p; break; }
+    for (const Portal& p : portals_)
+        if (inside(p, player.pos)) { portalHit = &p; break; }
+    if (!exitHit && !portalHit) travelArmed_ = true;
+    else if (travelArmed_) {
+        // An exit leaves the stage even during a horde: the fight belongs to
+        // the stage. A portal does not, so training is not walked out of.
+        if (exitHit) goToLevel(exitHit->level);
+        else if (!hordeRunning()) goToLevel(portalHit->level);
+    }
 
     // Movement is relative to where the camera is looking.
     prevPos_ = player.pos;
