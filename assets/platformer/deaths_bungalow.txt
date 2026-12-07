@@ -21,7 +21,7 @@
 map     maps/deaths_bungalow/deaths_bungalow.txt
 ground  maps/deaths_bungalow/ground.hf
 sky     255 176 128
-spawn   2 1.7 0.5 180                     # by hub_arrival (2 m aside, so the soul fire is not between him and the camera), facing the bungalow
+spawn   21.5 1.9 19.3 229                  # by hub_arrival (2 m aside, so the soul fire is not between him and the camera), facing the bungalow
 
 # The portal at the end of the dock ("THE OTHER SIDE"): its ring stands
 # across the platform at z 22.
