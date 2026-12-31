@@ -23,7 +23,7 @@ Game and story as given by the owner so far:
 
 ## Goals
 
-- Own C++ engine, tested by the owner on a Windows PC (Ryzen 7 3700X, RX 7600).
+- Own C++ engine, tested by the owner on a Windows PC (Ryzen 7 3700X, AMD RX 5700 XT).
 - Rayman-1-style animation: characters are separate floating pieces animated
   by listing where each piece sits over time.
 - Content editable as text while the game runs.
