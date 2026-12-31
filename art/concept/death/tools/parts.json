@@ -1,0 +1,602 @@
+{
+ "Skull_Cranium": [
+  "head_float",
+  "Skull",
+  "Bone | warm ivory"
+ ],
+ "Skull_Cheeks": [
+  "head_float",
+  "Skull",
+  "Bone | warm ivory"
+ ],
+ "Skull_Nasal": [
+  "head_float",
+  "Skull",
+  "Socket | deep shadow"
+ ],
+ "Jaw": [
+  "jaw",
+  "Jaw",
+  "Bone | warm ivory"
+ ],
+ "Jaw_ToothLine0": [
+  "jaw",
+  "Jaw",
+  "Socket | deep shadow"
+ ],
+ "Jaw_ToothLine1": [
+  "jaw",
+  "Jaw",
+  "Socket | deep shadow"
+ ],
+ "Jaw_ToothLine2": [
+  "jaw",
+  "Jaw",
+  "Socket | deep shadow"
+ ],
+ "Jaw_ToothLine3": [
+  "jaw",
+  "Jaw",
+  "Socket | deep shadow"
+ ],
+ "Jaw_MouthLine": [
+  "jaw",
+  "Jaw",
+  "Socket | deep shadow"
+ ],
+ "Shades_LensL": [
+  "head_float",
+  "Sunglasses",
+  "Shades | lens"
+ ],
+ "Shades_RimL": [
+  "head_float",
+  "Sunglasses",
+  "Shades | frame"
+ ],
+ "Shades_TempleL": [
+  "head_float",
+  "Sunglasses",
+  "Shades | frame"
+ ],
+ "Shades_LensR": [
+  "head_float",
+  "Sunglasses",
+  "Shades | lens"
+ ],
+ "Shades_RimR": [
+  "head_float",
+  "Sunglasses",
+  "Shades | frame"
+ ],
+ "Shades_TempleR": [
+  "head_float",
+  "Sunglasses",
+  "Shades | frame"
+ ],
+ "Shades_TopBar": [
+  "head_float",
+  "Sunglasses",
+  "Shades | frame"
+ ],
+ "Eye_BlueFireL": [
+  "head_float",
+  "Eye flames (glow)",
+  "Glow | blue fire outer"
+ ],
+ "Eye_BlueFireTipL": [
+  "head_float",
+  "Eye flames (glow)",
+  "Glow | blue fire outer"
+ ],
+ "Eye_BlueFireCoreL": [
+  "head_float",
+  "Eye flames (glow)",
+  "Glow | blue fire core"
+ ],
+ "Eye_BlueFireR": [
+  "head_float",
+  "Eye flames (glow)",
+  "Glow | blue fire outer"
+ ],
+ "Eye_BlueFireTipR": [
+  "head_float",
+  "Eye flames (glow)",
+  "Glow | blue fire outer"
+ ],
+ "Eye_BlueFireCoreR": [
+  "head_float",
+  "Eye flames (glow)",
+  "Glow | blue fire core"
+ ],
+ "Hat_Crown": [
+  "head_float",
+  "Hat",
+  "Hat | straw"
+ ],
+ "Hat_Band": [
+  "head_float",
+  "Hat",
+  "Hat | band"
+ ],
+ "Hat_Brim": [
+  "head_float",
+  "Hat",
+  "Hat | straw"
+ ],
+ "Shirt_Body": [
+  "torso",
+  "Aloha shirt",
+  "Shirt | lagoon teal"
+ ],
+ "Shirt_CollarOpening": [
+  "torso",
+  "Ribcage (in collar)",
+  "Socket | deep shadow"
+ ],
+ "Rib_Sternum": [
+  "torso",
+  "Ribcage (in collar)",
+  "Bone | warm ivory"
+ ],
+ "Rib_0": [
+  "torso",
+  "Ribcage (in collar)",
+  "Bone | warm ivory"
+ ],
+ "Rib_1": [
+  "torso",
+  "Ribcage (in collar)",
+  "Bone | warm ivory"
+ ],
+ "Rib_2": [
+  "torso",
+  "Ribcage (in collar)",
+  "Bone | warm ivory"
+ ],
+ "Shirt_CollarL": [
+  "torso",
+  "Aloha shirt",
+  "Shirt | lagoon teal"
+ ],
+ "Shirt_CollarR": [
+  "torso",
+  "Aloha shirt",
+  "Shirt | lagoon teal"
+ ],
+ "Shirt_Button0": [
+  "torso",
+  "Aloha shirt",
+  "Shirt | buttons"
+ ],
+ "Shirt_Button1": [
+  "torso",
+  "Aloha shirt",
+  "Shirt | buttons"
+ ],
+ "Shirt_Button2": [
+  "torso",
+  "Aloha shirt",
+  "Shirt | buttons"
+ ],
+ "Shirt_Placket": [
+  "torso",
+  "Aloha shirt",
+  "Socket | deep shadow"
+ ],
+ "Neck_Vertebra0": [
+  "torso",
+  "Neck (vertebrae)",
+  "Bone | warm ivory"
+ ],
+ "Neck_Vertebra1": [
+  "torso",
+  "Neck (vertebrae)",
+  "Bone | warm ivory"
+ ],
+ "Print_F1": [
+  "torso",
+  "Aloha shirt",
+  "Print | hibiscus crimson"
+ ],
+ "Print_F1_pollen": [
+  "torso",
+  "Aloha shirt",
+  "Print | hibiscus pollen"
+ ],
+ "Print_F2": [
+  "torso",
+  "Aloha shirt",
+  "Print | hibiscus crimson"
+ ],
+ "Print_F2_pollen": [
+  "torso",
+  "Aloha shirt",
+  "Print | hibiscus pollen"
+ ],
+ "Print_L1": [
+  "torso",
+  "Aloha shirt",
+  "Print | palm leaf"
+ ],
+ "Print_L2": [
+  "torso",
+  "Aloha shirt",
+  "Print | palm leaf"
+ ],
+ "Print_B1": [
+  "torso",
+  "Aloha shirt",
+  "Print | hibiscus crimson"
+ ],
+ "Print_B1_pollen": [
+  "torso",
+  "Aloha shirt",
+  "Print | hibiscus pollen"
+ ],
+ "Print_B2": [
+  "torso",
+  "Aloha shirt",
+  "Print | hibiscus crimson"
+ ],
+ "Print_B2_pollen": [
+  "torso",
+  "Aloha shirt",
+  "Print | hibiscus pollen"
+ ],
+ "Print_L3": [
+  "torso",
+  "Aloha shirt",
+  "Print | palm leaf"
+ ],
+ "Print_L4": [
+  "torso",
+  "Aloha shirt",
+  "Print | palm leaf"
+ ],
+ "Print_SL": [
+  "torso",
+  "Aloha shirt",
+  "Print | hibiscus crimson"
+ ],
+ "Print_SL_pollen": [
+  "torso",
+  "Aloha shirt",
+  "Print | hibiscus pollen"
+ ],
+ "Print_SLL": [
+  "torso",
+  "Aloha shirt",
+  "Print | palm leaf"
+ ],
+ "Print_SR": [
+  "torso",
+  "Aloha shirt",
+  "Print | hibiscus crimson"
+ ],
+ "Print_SR_pollen": [
+  "torso",
+  "Aloha shirt",
+  "Print | hibiscus pollen"
+ ],
+ "Print_SLR": [
+  "torso",
+  "Aloha shirt",
+  "Print | palm leaf"
+ ],
+ "Sleeve.R": [
+  "upper_arm.R",
+  "Shirt sleeve",
+  "Shirt | lagoon teal"
+ ],
+ "Print_Sleeve.R": [
+  "upper_arm.R",
+  "Shirt sleeve",
+  "Print | hibiscus crimson"
+ ],
+ "Print_Sleeve.R_pollen": [
+  "upper_arm.R",
+  "Shirt sleeve",
+  "Print | hibiscus pollen"
+ ],
+ "Humerus.R": [
+  "upper_arm.R",
+  "Arm bones",
+  "Bone | warm ivory"
+ ],
+ "Elbow.R": [
+  "forearm.R",
+  "Arm bones",
+  "Bone | warm ivory"
+ ],
+ "Forearm-1.R": [
+  "forearm.R",
+  "Arm bones",
+  "Bone | warm ivory"
+ ],
+ "Forearm1.R": [
+  "forearm.R",
+  "Arm bones",
+  "Bone | warm ivory"
+ ],
+ "Wrist.R": [
+  "hand.R",
+  "Hand",
+  "Bone | warm ivory"
+ ],
+ "Palm.R": [
+  "hand.R",
+  "Hand",
+  "Bone | warm ivory"
+ ],
+ "Finger_1.R": [
+  "finger_1.R",
+  "Hand",
+  "Bone | warm ivory"
+ ],
+ "Finger_2.R": [
+  "finger_2.R",
+  "Hand",
+  "Bone | warm ivory"
+ ],
+ "Finger_3.R": [
+  "finger_3.R",
+  "Hand",
+  "Bone | warm ivory"
+ ],
+ "Finger_4.R": [
+  "finger_4.R",
+  "Hand",
+  "Bone | warm ivory"
+ ],
+ "Thumb.R": [
+  "thumb.R",
+  "Hand",
+  "Bone | warm ivory"
+ ],
+ "Sleeve.L": [
+  "upper_arm.L",
+  "Shirt sleeve",
+  "Shirt | lagoon teal"
+ ],
+ "Print_Sleeve.L": [
+  "upper_arm.L",
+  "Shirt sleeve",
+  "Print | hibiscus crimson"
+ ],
+ "Print_Sleeve.L_pollen": [
+  "upper_arm.L",
+  "Shirt sleeve",
+  "Print | hibiscus pollen"
+ ],
+ "Humerus.L": [
+  "upper_arm.L",
+  "Arm bones",
+  "Bone | warm ivory"
+ ],
+ "Elbow.L": [
+  "forearm.L",
+  "Arm bones",
+  "Bone | warm ivory"
+ ],
+ "Forearm-1.L": [
+  "forearm.L",
+  "Arm bones",
+  "Bone | warm ivory"
+ ],
+ "Forearm1.L": [
+  "forearm.L",
+  "Arm bones",
+  "Bone | warm ivory"
+ ],
+ "Wrist.L": [
+  "hand.L",
+  "Hand",
+  "Bone | warm ivory"
+ ],
+ "Palm.L": [
+  "hand.L",
+  "Hand",
+  "Bone | warm ivory"
+ ],
+ "Finger_1.L": [
+  "finger_1.L",
+  "Hand",
+  "Bone | warm ivory"
+ ],
+ "Finger_2.L": [
+  "finger_2.L",
+  "Hand",
+  "Bone | warm ivory"
+ ],
+ "Finger_3.L": [
+  "finger_3.L",
+  "Hand",
+  "Bone | warm ivory"
+ ],
+ "Finger_4.L": [
+  "finger_4.L",
+  "Hand",
+  "Bone | warm ivory"
+ ],
+ "Thumb.L": [
+  "thumb.L",
+  "Hand",
+  "Bone | warm ivory"
+ ],
+ "Shorts_Waist": [
+  "hips",
+  "Shorts (waist)",
+  "Shorts | khaki"
+ ],
+ "Shorts_Leg.R": [
+  "thigh.R",
+  "Shorts leg",
+  "Shorts | khaki"
+ ],
+ "Shorts_Cuff.R": [
+  "thigh.R",
+  "Shorts leg",
+  "Shorts | seam"
+ ],
+ "Shorts_Pocket.R": [
+  "thigh.R",
+  "Shorts leg",
+  "Shorts | seam"
+ ],
+ "Femur_Stub.R": [
+  "thigh.R",
+  "Leg bones",
+  "Bone | warm ivory"
+ ],
+ "Knee.R": [
+  "shin.R",
+  "Leg bones",
+  "Bone | warm ivory"
+ ],
+ "Tibia.R": [
+  "shin.R",
+  "Leg bones",
+  "Bone | warm ivory"
+ ],
+ "Ankle.R": [
+  "foot.R",
+  "Foot bones",
+  "Bone | warm ivory"
+ ],
+ "FootBones.R": [
+  "foot.R",
+  "Foot bones",
+  "Bone | warm ivory"
+ ],
+ "Toe0.R": [
+  "foot.R",
+  "Foot bones",
+  "Bone | warm ivory"
+ ],
+ "Toe1.R": [
+  "foot.R",
+  "Foot bones",
+  "Bone | warm ivory"
+ ],
+ "Toe2.R": [
+  "foot.R",
+  "Foot bones",
+  "Bone | warm ivory"
+ ],
+ "Toe3.R": [
+  "foot.R",
+  "Foot bones",
+  "Bone | warm ivory"
+ ],
+ "Toe4.R": [
+  "foot.R",
+  "Foot bones",
+  "Bone | warm ivory"
+ ],
+ "Sandal_Sole.R": [
+  "foot.R",
+  "Sandal",
+  "Sandal | sole"
+ ],
+ "Sandal_Strap-1.R": [
+  "foot.R",
+  "Sandal",
+  "Sandal | strap"
+ ],
+ "Sandal_Strap1.R": [
+  "foot.R",
+  "Sandal",
+  "Sandal | strap"
+ ],
+ "Sandal_Post.R": [
+  "foot.R",
+  "Sandal",
+  "Sandal | strap"
+ ],
+ "Shorts_Leg.L": [
+  "thigh.L",
+  "Shorts leg",
+  "Shorts | khaki"
+ ],
+ "Shorts_Cuff.L": [
+  "thigh.L",
+  "Shorts leg",
+  "Shorts | seam"
+ ],
+ "Shorts_Pocket.L": [
+  "thigh.L",
+  "Shorts leg",
+  "Shorts | seam"
+ ],
+ "Femur_Stub.L": [
+  "thigh.L",
+  "Leg bones",
+  "Bone | warm ivory"
+ ],
+ "Knee.L": [
+  "shin.L",
+  "Leg bones",
+  "Bone | warm ivory"
+ ],
+ "Tibia.L": [
+  "shin.L",
+  "Leg bones",
+  "Bone | warm ivory"
+ ],
+ "Ankle.L": [
+  "foot.L",
+  "Foot bones",
+  "Bone | warm ivory"
+ ],
+ "FootBones.L": [
+  "foot.L",
+  "Foot bones",
+  "Bone | warm ivory"
+ ],
+ "Toe0.L": [
+  "foot.L",
+  "Foot bones",
+  "Bone | warm ivory"
+ ],
+ "Toe1.L": [
+  "foot.L",
+  "Foot bones",
+  "Bone | warm ivory"
+ ],
+ "Toe2.L": [
+  "foot.L",
+  "Foot bones",
+  "Bone | warm ivory"
+ ],
+ "Toe3.L": [
+  "foot.L",
+  "Foot bones",
+  "Bone | warm ivory"
+ ],
+ "Toe4.L": [
+  "foot.L",
+  "Foot bones",
+  "Bone | warm ivory"
+ ],
+ "Sandal_Sole.L": [
+  "foot.L",
+  "Sandal",
+  "Sandal | sole"
+ ],
+ "Sandal_Strap-1.L": [
+  "foot.L",
+  "Sandal",
+  "Sandal | strap"
+ ],
+ "Sandal_Strap1.L": [
+  "foot.L",
+  "Sandal",
+  "Sandal | strap"
+ ],
+ "Sandal_Post.L": [
+  "foot.L",
+  "Sandal",
+  "Sandal | strap"
+ ]
+}

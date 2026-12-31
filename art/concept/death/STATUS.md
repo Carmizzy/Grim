@@ -1,6 +1,6 @@
 # Death concept — status
 
-This is a pause note for Death's concept work, so it can be picked up later. Grim is paused, not canceled.
+This project is now handed to Codex. Dean's work on the Death concept is saved here so Codex can continue it.
 
 ## Request
 
@@ -14,7 +14,13 @@ Carmine asked for a concept of Grim's dad, Death, based on Grim's current model,
 - `death-sheet-1-turnaround.png` — front, side and back turnaround
 - `death-sheet-2-colors-and-details.png` — color key, eye and sunglasses close-ups, owner spec vs Dean's calls
 
-These are the v1 sheets Carmine reviewed. No 3D blockout files, no v2 sheets, and no Grim reference renders are included. 3D modelling is Brock's job.
+These three images are the v1 concept Carmine reviewed.
+
+- `refs/` — renders of Grim's existing model, used as reference for Death's design.
+- `superseded/` — superseded 3D blockout experiments: the v2 sheets, comparisons with Grim, and both Blender blockouts. Carmine said 3D modelling is Brock's job. These files are kept only for the record and are not the approved concept. See `superseded/README.md`.
+- `tools/` — the original scripts that built, rendered, and composed the earlier concept sheets, plus `parts.json`, saved for reference. See `tools/README.md`.
+
+All PNG and Blender files are stored with Git LFS.
 
 ## Feedback so far
 
@@ -37,6 +43,6 @@ Outfit and colors that were not specified in the request, including a teal aloha
 - Hat
 - Bare vs covered limbs
 
-## Pause
+## Handoff
 
-Work paused 2026-12-06 while Dean is on another project.
+Work paused on 2026-12-06 while Dean was on another project. The project is now handed to Codex, and Dean's work is saved here.
