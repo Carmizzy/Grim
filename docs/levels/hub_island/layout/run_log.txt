@@ -1,0 +1,13 @@
+CURRENT {'deck': np.float64(33.9), 'fire': np.float64(26.3), 'vendor': np.float64(26.9), 'soul': np.float64(46.9), 'memory': np.float64(40.3), 'end_to_end': 64.4, 'reach_area': 1454.5, 'walk_area': np.float64(1457.5), 'land_area': None}
+A Land footprint 72 x 56 m (today 53 x 46), land 3121 m2 (today ~1,700). Walkable ~2527 m2 (today 1,457, +73%); The Cell ~4,200 m2.
+A Pier 13 m long (today ~14). Spawn -> bungalow deck 34 m = 3.8 s at run_speed 9 (today 34 m = 3.8 s).
+A Spawn -> vendor 39 m (4.4 s), soul restoration 60 m (6.7 s), memory wall 53 m (5.9 s), plaza fire 26 m (2.9 s).
+A Longest walk end to end 78 m = 8.6 s (today 64 m = 7.2 s). Skull-volcano backdrop gap to shore 32 m (today ~39 m).
+B Land footprint 76 x 57 m (today 53 x 46), land 3151 m2 (today ~1,700). Walkable ~2578 m2 (today 1,457, +77%); The Cell ~4,200 m2.
+B Pier 24 m long (today ~14). Spawn -> bungalow deck 52 m = 5.7 s at run_speed 9 (today 34 m = 3.8 s).
+B Spawn -> vendor 47 m (5.2 s), soul restoration 71 m (7.8 s), memory wall 66 m (7.3 s), plaza fire 43 m (4.8 s).
+B Longest walk end to end 90 m = 10.0 s (today 64 m = 7.2 s). Skull-volcano backdrop gap to shore 21 m (today ~39 m).
+C Land footprint 82 x 62 m (today 53 x 46), land 3537 m2 (today ~1,700). Walkable ~2836 m2 (today 1,457, +95%); The Cell ~4,200 m2.
+C Pier 10 m long (today ~14). Spawn -> bungalow deck 63 m = 7.0 s at run_speed 9 (today 34 m = 3.8 s).
+C Spawn -> vendor 41 m (4.6 s), soul restoration 82 m (9.1 s), memory wall 91 m (10.1 s), plaza fire 55 m (6.1 s).
+C Longest walk end to end 106 m = 11.8 s (today 64 m = 7.2 s). Skull-volcano backdrop gap to shore 16 m (today ~39 m).
