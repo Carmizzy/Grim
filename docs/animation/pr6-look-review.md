@@ -2,8 +2,7 @@
 
 Saved from Pete's [comment on PR #6](https://github.com/Carmizzy/Grim/pull/6#issuecomment-7275596525)
 (30 Nov 2026). This review applies to the PR head named below and did not change
-any timings. The preview stills are not included; see the
-[animation notes index](README.md).
+any timings. The preview stills are in [pr6-look/](pr6-look/), stored with Git LFS.
 
 Pete (animation). Looked at PR head `10eab6e` with the real models from main `dc30619` copied in. `rig_preview` and `scene_preview` (`SCENE_LEVEL=level1.txt`). Times below are from `demons.txt`. I did not change any timing or invent a tell.
 

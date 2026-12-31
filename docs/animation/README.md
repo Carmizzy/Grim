@@ -8,13 +8,10 @@ records; they don't change the game.
 |---|---|
 | [soul-bear-pass-plan.md](soul-bear-pass-plan.md) | The planned skeleton refinement for the Soul Bear and red Soul Bear. Paused; no code written. Includes the owner's decision that the ears are "Fixed to the head" and the unanswered questions for Claude. |
 | [pr6-look-review.md](pr6-look-review.md) | Pete's visual review of the enemy attack wind-ups in [PR #6](https://github.com/Carmizzy/Grim/pull/6): Soul Bat, Soul Hound, Soul Goblin, and the Soul Bear's paw slash and charge. |
+| [pr6-look/](pr6-look/) | The 289 PNG preview stills from that review (about 8.2 MB), stored with Git LFS. Install Git LFS and run `git lfs pull` to get the images. |
 
 ## Not included
 
-- **PR #6 preview stills.** The 289 PNG stills (about 8.2 MB in total) were left
-  out. They exceed the size limit for this handoff, and `.gitattributes` stores
-  every image format used here, including PNG and JPG, with Git LFS, which was
-  not available when these notes were prepared. The review itself is saved.
 - **Handbook copies.** The team handbook is already in
   [`docs/TEAM.md`](../TEAM.md); its local copy and an onboarding summary were
   not duplicated here.
