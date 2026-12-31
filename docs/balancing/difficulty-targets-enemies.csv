@@ -1,0 +1,13 @@
+Kind,HP,Attacks (damage),Light,Heavy,Hara,Grim survives
+Soul Bat,2,Bite 8,2,1,2,12 bites
+Red Soul Bat,2,"Fireball 10, melee bite 10",2,1,2,9 each
+Soul Hound,3,Bite 14,3,2,3,7 bites
+Red Soul Hound,3,Fireball 14,3,2,3,7 fireballs
+Soul Goblin,15,Slash 5,15,6,15,19 slashes
+Red Soul Goblin,15,Fireball 5,15,6,15,19 fireballs
+Soul Hobgoblin,30,Slash 10,30,12,30,9 slashes
+Red Soul Hobgoblin,30,Fireball 10,30,12,30,9 fireballs
+Soul Cat,8,"Pounce 8, sneak on his back 12",8,4,8,"12 pounces, 8 sneaks"
+Red Soul Cat,8,Breath 6,8,4,8,16 breaths
+Soul Bear,20,"Charge bite 12, paw slash 9",20,8,20,"8 bites, 11 slashes"
+Red Soul Bear,20,"Charge bite 12, paw slash 9, back fireball 8",20,8,20,"8 bites, 11 slashes, 12 fireballs"
